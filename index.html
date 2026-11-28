@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>之七 | 個人委託與作品集</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts：Noto Sans TC、Noto Serif TC 與 Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- 載入 Font Awesome 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            sunset: '#FB9966',   // 夕陽暖橘
+            pool: '#66BAB7',     // 池水青綠
+            deepsea: '#005CAF',  // 深海藍
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       夢核 / 池核 (Dreamcore / Poolcore) 視覺樣式變數與背景層
+       ========================================================================== */
+    :root {
+      --color-sunset: #FB9966;
+      --color-pool: #66BAB7;
+      --color-deepsea: #005CAF;
+    }
+
+    body {
+      background: linear-gradient(135deg, #FB9966 0%, #66BAB7 46%, #005CAF 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #ffffff;
+    }
+
+    /* 泳池瓷磚微網格線 (Poolcore Tiles) */
+    .pool-grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.2) 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    /* 夢核柔焦漂浮水波光暈 (Dreamcore Aura Orbs) */
+    .dream-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, -28px) scale(1.08); }
+    }
+
+    /* 高對比深水毛玻璃主容器 */
+    .glass-surface {
+      background: rgba(8, 28, 56, 0.44);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 14px 42px rgba(0, 35, 75, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* 淺水波光毛玻璃卡片 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 8px 26px rgba(0, 42, 84, 0.16);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(251, 153, 102, 0.75);
+      box-shadow: 0 12px 32px rgba(251, 153, 102, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* 三色漸層重點按鈕 */
+    .btn-pool-gradient {
+      background: linear-gradient(120deg, #FB9966 0%, #66BAB7 52%, #005CAF 100%);
+      background-size: 200% auto;
+      transition: all 0.35s ease;
+    }
+
+    .btn-pool-gradient:hover {
+      background-position: right center;
+      box-shadow: 0 0 24px rgba(251, 153, 102, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* 頭像水波脈動光環 */
+    .avatar-ripple {
+      animation: rippleGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes rippleGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(102, 186, 183, 0.65), 0 0 28px rgba(251, 153, 102, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(102, 186, 183, 0), 0 0 36px rgba(251, 153, 102, 0.3); }
+    }
+
+    /* 同站分頁切換平滑淡入動畫 */
+    .route-view {
+      display: none;
+      animation: viewFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .route-view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 作品輪放區靠下的半透明導覽按鈕 */
+    .hero-translucent-btn {
+      background: rgba(8, 28, 56, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .hero-translucent-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(251, 153, 102, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 25, 58, 0.28);
+    }
+
+    /* 自訂捲軸樣式 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 92, 175, 0.25); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(251, 153, 102, 0.8); }
+
+    /* 左側標題與副標題直式排版 */
+    .vertical-title-group {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+
+    .vertical-subtitle {
+      writing-mode: vertical-rl;
+      text-orientation: sideways;
+    }
+
+    .vertical-caption {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sunset selection:text-white relative overflow-x-hidden">
+
+  <!-- 背景層：泳池瓷磚格線與夢核光暈 -->
+  <div class="pool-grid-bg"></div>
+  <div class="dream-orb w-96 h-96 bg-sunset -top-20 -left-16"></div>
+  <div class="dream-orb w-[30rem] h-[30rem] bg-pool top-1/3 -right-24" style="animation-delay: -5s;"></div>
+  <div class="dream-orb w-96 h-96 bg-deepsea -bottom-24 left-1/4" style="animation-delay: -10s;"></div>
+
+  <!-- ========================================================================
+       頂部多頁導覽列 (雙模式同站分頁切換)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 glass-surface border-b border-white/20">
+    <div class="w-full px-4 sm:px-8 h-16 flex items-center justify-between">
+      <!-- 品牌識別 (支援自訂 Logo 圖片) -->
+      <a href="#/" data-route="/" class="flex items-center gap-3 group">
+        <div id="site-logo-box" class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center bg-white/15 border border-white/30 shadow-sm group-hover:scale-105 transition">
+          <!-- 由 JS 渲染自訂 Logo 或預設三色幾何水波徽章 -->
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white">之七</span>
+          <span class="font-display italic text-xs sm:text-sm text-white/75 tracking-widest hidden sm:inline">NANA STUDIO</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
+        <a href="#/" data-route="/" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
+          首頁
+        </a>
+        <a href="#/portfolio" data-route="/portfolio" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
+          作品展示
+        </a>
+        <a href="#/terms" data-route="/terms" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
+          委託須知
+        </a>
+        <a href="#/pricing" data-route="/pricing" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
+          價目表
+        </a>
+        <a href="#/queue" data-route="/queue" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
+          排單查詢
+        </a>
+        <a href="#/commission" data-route="/commission" class="nav-item ml-2 px-4 py-2 rounded-full btn-pool-gradient text-white font-bold shadow-md border border-white/30">
+          委託申請
+        </a>
+      </nav>
+
+      <!-- 手機版選單開關 -->
+      <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-xl text-white hover:bg-white/15 transition" aria-label="切換選單">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+      <!-- 手機版折疊導覽 -->
+    <div id="mobile-menu" class="hidden md:hidden glass-surface border-t border-white/20 px-4 pt-2 pb-4 space-y-1.5">
+      <a href="#/" data-route="/" class="nav-item block py-2.5 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">首頁</a>
+      <a href="#/portfolio" data-route="/portfolio" class="nav-item block py-2.5 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">作品展示</a>
+      <a href="#/terms" data-route="/terms" class="nav-item block py-2.5 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">委託須知</a>
+      <a href="#/pricing" data-route="/pricing" class="nav-item block py-2.5 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">價目表</a>
+      <a href="#/queue" data-route="/queue" class="nav-item block py-2.5 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">排單查詢</a>
+      <a href="#/commission" data-route="/commission" class="block py-2.5 px-4 rounded-xl btn-pool-gradient text-white text-center font-bold mt-2 shadow">
+        委託申請
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       主內容容器 (六個獨立同站分頁視圖 - 全寬鋪滿)
+       ======================================================================== -->
+  <main class="relative z-10 w-full max-w-none px-3 sm:px-6 py-5 sm:py-6">
+
+    <!-- =====================================================================
+         分頁 1：首頁 (#/) — 全寬貼邊配置：左側整條主視覺、右上作品輪放、右下頭像＋名稱＋社群＋介紹／申請
+         ===================================================================== -->
+    <section id="view-home" class="route-view active">
+      <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-5 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
+        <!-- 左側：靠左貼邊、上下鋪滿的整條直向主視覺 + 下半部置中放大半透明四個主要按鈕 -->
+        <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 flex flex-col min-h-[360px] lg:min-h-[calc(100vh-4rem)] relative">
+          <div id="hero-banner-box" class="w-full h-full flex-1 relative overflow-hidden bg-gradient-to-b from-sunset via-pool to-deepsea">
+            <!-- 由 JS 渲染左側主視覺 -->
+          </div>
+          <!-- 左側主視覺下半部置中區域：直式排列、水平置中且維持放大尺寸的四個半透明按鈕 -->
+          <div class="absolute inset-x-0 bottom-8 sm:bottom-12 z-20 flex items-end justify-center px-5 pointer-events-none">
+            <div class="flex flex-col items-center gap-3.5 pointer-events-auto">
+              <a href="#/portfolio" data-route="/portfolio" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-sm sm:text-base font-bold tracking-wider min-w-[148px]">
+                作品展示
+              </a>
+              <a href="#/terms" data-route="/terms" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-sm sm:text-base font-bold tracking-wider min-w-[148px]">
+                委託須知
+              </a>
+              <a href="#/pricing" data-route="/pricing" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-sm sm:text-base font-bold tracking-wider min-w-[148px]">
+                價目表
+              </a>
+              <a href="#/queue" data-route="/queue" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-sm sm:text-base font-bold tracking-wider min-w-[148px]">
+                排單查詢
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 右側：上方「作品輪放」＋ 下方「頭像／名稱／社群／介紹與申請」 -->
+        <div class="flex-1 min-w-0 flex flex-col gap-5 p-3 sm:p-6">
+          <!-- 右上方：作品輪放區（高度略收斂，讓下方介紹區往上延伸一點） -->
+          <div class="glass-surface rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-between flex-1 min-h-[295px] sm:min-h-[350px]">
+            <!-- 輪放作品畫面層 -->
+            <div id="hero-slideshow-stage" class="relative w-full flex-1 min-h-[245px] sm:min-h-[300px] overflow-hidden">
+              <!-- 由 JS 動態渲染輪放作品 -->
+            </div>
+
+            <!-- 輪放左右切換按鈕 -->
+            <button
+              type="button"
+              onclick="stepHeroSlide(-1)"
+              aria-label="上一張輪放作品"
+              class="hero-translucent-btn w-9 h-9 rounded-full flex items-center justify-center absolute top-4 left-4 z-20"
+            >
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button
+              type="button"
+              onclick="stepHeroSlide(1)"
+              aria-label="下一張輪放作品"
+              class="hero-translucent-btn w-9 h-9 rounded-full flex items-center justify-center absolute top-4 right-4 z-20"
+            >
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+
+          <!-- 右下方：左側正方形頭像 + 右側名稱、社群列、個人介紹與委託申請（無塊狀外框） -->
+          <div class="px-2 py-3 sm:px-3 sm:py-4 shrink-0 flex items-center min-h-[224px] sm:min-h-[256px]">
+            <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 sm:gap-7 w-full">
+              <!-- 放大頭像（無塊狀邊框與光環方塊，最小 176x176px，桌機 208x208px，遠大於 80x80px） -->
+              <div id="artist-avatar-box" class="w-44 h-44 sm:w-52 sm:h-52 shrink-0 overflow-hidden flex items-center justify-center">
+                <!-- 由 JS 渲染頭像 -->
+              </div>
+
+              <!-- 名稱、社群列、介紹與委託申請 -->
+              <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <h1 id="artist-name" class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white drop-shadow">
+                    之七
+                  </h1>
+                  <span id="artist-status-badge" class="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-pool/35 text-white border border-pool/75 shadow-[0_0_16px_rgba(102,186,183,0.45)]">
+                    <span class="w-2 h-2 rounded-full bg-sunset animate-ping"></span>
+                    <span id="artist-status-text">開放接單中</span>
+                  </span>
+                </div>
+
+                <!-- 社群聯繫列（Twitter、Twitch、Discord、Email） -->
+                <div id="artist-contacts" class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <!-- 由 JS 渲染 -->
+                </div>
+
+                <!-- 精簡個人介紹與委託申請入口 -->
+                <div class="pt-2.5 border-t border-white/15 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                  <p id="artist-intro-text" class="text-xs sm:text-[13px] text-white/85 leading-relaxed line-clamp-3 max-w-3xl">
+                    <!-- 由 JS 渲染介紹文字 -->
+                  </p>
+                  <a href="#/commission" data-route="/commission" class="py-3 px-6 rounded-2xl btn-pool-gradient border border-white/40 shadow-lg text-sm sm:text-base font-bold text-white shrink-0 inline-flex items-center justify-center gap-2 self-center xl:self-auto">
+                    <i class="fa-regular fa-paper-plane"></i> 委託申請
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         分頁 2：作品展示 (#/portfolio) — 純放圖與介紹
+         ===================================================================== -->
+    <section id="view-portfolio" class="route-view">
+      <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-5 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
+        <!-- 左側作品篩選與卡片區 -->
+        <div class="flex-1 min-w-0 p-3 sm:p-6 space-y-6 order-2 lg:order-1">
+          <div class="glass-surface rounded-3xl p-5 sm:p-6">
+            <!-- 簡潔項目分類標籤 -->
+            <div id="portfolio-filter-bar" class="flex flex-wrap gap-2">
+              <!-- 由 JS 依據 commissionItems 動態生成 -->
+            </div>
+          </div>
+
+          <!-- 若選中特定委託項目，顯示該項目的快捷價目與申請橫幅 -->
+          <div id="portfolio-active-item-banner" class="hidden glass-surface rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-pool/50"></div>
+
+          <!-- 純圖片與作品介紹卡片網格 -->
+          <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 右側直向主標題欄 -->
+        <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-5 order-1 lg:order-2">
+          <div class="flex flex-col items-end">
+            <!-- 右側為大標題，左側為直式小說明 -->
+            <div class="flex flex-row items-start gap-2.5 sm:gap-3">
+              <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider max-h-[230px] sm:max-h-[260px] mt-10">
+                精選插畫、角色立繪與委託成品，依委託項目分類瀏覽。
+              </p>
+              <h1 class="vertical-title-group font-serif text-3xl sm:text-4xl font-bold text-white tracking-widest leading-tight mt-4">
+                作品展示
+              </h1>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <a href="#/commission" data-route="/commission" class="w-full py-3 px-4 rounded-2xl btn-pool-gradient text-white text-center text-xs sm:text-sm font-bold shadow border border-white/30 inline-flex items-center justify-center gap-2">
+              <i class="fa-regular fa-paper-plane"></i> 前往委託申請
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         分頁 3：價目表 (#/pricing) — 獨立分頁，無編號，點擊項目檢視大圖與委託人資訊
+         ===================================================================== -->
+    <section id="view-pricing" class="route-view">
+      <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-5 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
+        <!-- 左側價目卡片網格 -->
+        <div class="flex-1 min-w-0 p-3 sm:p-6 order-2 lg:order-1">
+          <div class="glass-surface rounded-3xl p-6 sm:p-8">
+            <!-- 價目項目卡片網格（點擊開啟大圖與詳情 Modal） -->
+            <div id="pricing-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              <!-- 由 JS 動態渲染價目卡片 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側直向主標題欄 -->
+        <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-5 order-1 lg:order-2">
+          <div class="flex flex-col items-end">
+            <!-- 右側為大標題，左側為直式小說明 -->
+            <div class="flex flex-row items-start gap-2.5 sm:gap-3">
+              <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider max-h-[210px] sm:max-h-[240px] mt-10">
+                點擊任一委託項目可查看大圖成品展示、項目說明與專屬加購選項。
+              </p>
+              <h1 class="vertical-title-group font-serif text-3xl sm:text-4xl font-bold text-white tracking-widest leading-tight mt-4">
+                價目表
+              </h1>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <a href="#/commission" data-route="/commission" class="w-full py-3 px-4 rounded-2xl btn-pool-gradient text-white text-center text-xs sm:text-sm font-bold shadow border border-white/30 inline-flex items-center justify-center gap-2">
+              <i class="fa-regular fa-paper-plane"></i> 前往委託申請
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         分頁 4：委託須知 (#/terms) — 獨立分頁，無編號，付款方式移至委託流程後方
+         ===================================================================== -->
+    <section id="view-terms" class="route-view">
+      <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-5 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
+        <!-- 左側須知內容區 -->
+        <div class="flex-1 min-w-0 p-3 sm:p-6 space-y-6 order-2 lg:order-1">
+          <!-- 區塊：委託前請注意（精巧小區塊翻頁 + 放大字級） -->
+          <div id="sec-tos" class="glass-surface rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3 border-b border-white/20 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-sunset/30 border border-sunset/70 text-white flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                </span>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-white">委託前請注意</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="tos-page-indicator" class="text-xs font-mono font-bold text-sunset mr-1">1 / 4</span>
+                <button
+                  type="button"
+                  onclick="renderTosPagedView(activeTosPageIndex - 1)"
+                  aria-label="上一則注意事項"
+                  class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center text-xs transition"
+                >
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="renderTosPagedView(activeTosPageIndex + 1)"
+                  aria-label="下一則注意事項"
+                  class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center text-xs transition"
+                >
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="tos-list-container" class="min-h-[120px]">
+              <!-- 由 JS 渲染精巧小區塊注意事項卡片 -->
+            </div>
+          </div>
+
+          <!-- 區塊：委託流程（無編號） -->
+          <div id="sec-process" class="glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3 border-b border-white/20 pb-3.5">
+              <span class="w-8 h-8 rounded-xl bg-pool/30 border border-pool/70 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-route"></i>
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">委託流程</h2>
+            </div>
+            <div id="process-steps-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <!-- 由 JS 渲染流程步驟 -->
+            </div>
+          </div>
+
+          <!-- 區塊：支援付款方式（已移至委託流程後方，並整合付款說明） -->
+          <div id="sec-payment" class="glass-surface rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3 border-b border-white/20 pb-3.5">
+              <span class="w-8 h-8 rounded-xl bg-sunset/30 border border-sunset/70 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-credit-card"></i>
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">支援付款方式</h2>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+              <div class="space-y-1.5 max-w-2xl">
+                <h3 class="font-serif text-base sm:text-lg font-bold text-sunset">付款說明</h3>
+                <p id="payment-deposit-note" class="text-xs sm:text-sm text-white/85 leading-relaxed">
+                  支援郵局、台新匯款、台灣Pay 與 PayPal（海外手續費另計）。報價確認後需於 3 日內支付 50% 訂金方正式保留排單名額，完稿確認後支付剩餘 50% 尾款。
+                </p>
+              </div>
+              <div id="terms-payment-methods" class="flex flex-wrap gap-2.5 shrink-0">
+                <!-- 由 JS 依據 SITE_CONFIG.paymentMethods 渲染 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 區塊：委託授權（無編號） -->
+          <div id="sec-license" class="glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3 border-b border-white/20 pb-3.5">
+              <span class="w-8 h-8 rounded-xl bg-deepsea/70 border border-white/40 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">委託授權</h2>
+            </div>
+            <div id="license-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- 由 JS 渲染授權等級與倍率 -->
+            </div>
+          </div>
+
+          <!-- 區塊：非商用與商用規範（無編號） -->
+          <div id="sec-usage-rules" class="glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3 border-b border-white/20 pb-3.5">
+              <span class="w-8 h-8 rounded-xl bg-pool/30 border border-pool/70 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">非商用與商用規範</h2>
+            </div>
+            <div id="usage-rules-container" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <!-- 由 JS 渲染非商用 vs 商用對照規範 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側直向主標題欄 + 區塊快速跳轉 -->
+        <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-5 order-1 lg:order-2">
+          <div class="flex flex-col items-end">
+            <!-- 右側為大標題，左側為直式小說明 -->
+            <div class="flex flex-row items-start gap-2.5 sm:gap-3">
+              <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider max-h-[210px] sm:max-h-[240px] mt-10">
+                委託前請先詳閱以下須知、製作流程與授權規範，確認無誤後即可前往填寫委託單。
+              </p>
+              <h1 class="vertical-title-group font-serif text-3xl sm:text-4xl font-bold text-white tracking-widest leading-tight mt-4">
+                委託須知
+              </h1>
+            </div>
+          </div>
+
+          <!-- 區塊快速跳轉按鈕列與前往價目表按鈕（往上緊湊排列） -->
+          <div class="space-y-3 pt-1">
+            <div class="flex flex-wrap lg:flex-col gap-2">
+              <button type="button" onclick="scrollToSection('sec-tos')" class="px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-white text-left">委託前請注意</button>
+              <button type="button" onclick="scrollToSection('sec-process')" class="px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-white text-left">委託流程</button>
+              <button type="button" onclick="scrollToSection('sec-payment')" class="px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-white text-left">支援付款方式</button>
+              <button type="button" onclick="scrollToSection('sec-license')" class="px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-white text-left">委託授權</button>
+              <button type="button" onclick="scrollToSection('sec-usage-rules')" class="px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-white text-left">非商用與商用規範</button>
+            </div>
+
+            <a href="#/pricing" data-route="/pricing" class="w-full py-2.5 px-4 rounded-xl glass-card text-xs sm:text-sm font-medium text-white flex items-center justify-center gap-2">
+              <i class="fa-solid fa-tags text-pool"></i> 前往查看價目表
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         分頁 5：排單查詢 (#/queue) — 完全對齊「之七 委託進度表」並支援即時同步
+         ===================================================================== -->
+    <section id="view-queue" class="route-view space-y-6">
+      <div class="glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 flex-1">
+            <!-- 左側為小說明 -->
+            <p class="text-xs sm:text-sm text-white/80 order-2 sm:order-1">
+              直接同步「之七 委託進度表」試算表進度，輸入委託人名稱或品項即可即時查詢。
+            </p>
+            <!-- 右側為大標題 -->
+            <div class="text-left sm:text-right order-1 sm:order-2 shrink-0">
+              <div class="flex flex-wrap items-center justify-start sm:justify-end gap-2.5">
+                <span id="queue-source-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-medium bg-pool/30 border border-pool/60 text-white">
+                  <span id="queue-sync-dot" class="w-2 h-2 rounded-full bg-sunset"></span>
+                  <span id="queue-source-text">目前顯示：2026 示範排單資料</span>
+                </span>
+              </div>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">之七 委託進度查詢表</h1>
+            </div>
+          </div>
+
+          <!-- 搜尋框與手動同步刷新按鈕 -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+            <div class="relative w-full sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-white/65 text-sm"></i>
+              <input
+                type="text"
+                id="queue-search-input"
+                placeholder="搜尋委託人、品項或進度..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/15 border border-white/30 text-white placeholder-white/60 text-sm focus:outline-none focus:border-sunset transition"
+              />
+            </div>
+            <button
+              type="button"
+              onclick="manualRefreshQueue()"
+              class="px-4 py-2.5 rounded-full glass-card text-xs sm:text-sm font-medium text-white flex items-center justify-center gap-2 shrink-0"
+              title="從 Google 試算表抓取最新排單進度"
+            >
+              <i id="queue-refresh-icon" class="fa-solid fa-arrows-rotate text-sunset"></i>
+              <span>同步最新進度</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 進度狀態篩選器 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/15">
+          <div id="queue-status-filters" class="flex flex-wrap gap-2">
+            <button data-status="all" class="q-status-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-deepsea shadow transition">全部</button>
+            <button data-status="排單中" class="q-status-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-white">排單中</button>
+            <button data-status="草稿中" class="q-status-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-white">草稿中</button>
+            <button data-status="完稿中" class="q-status-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-white">完稿中</button>
+            <button data-status="已完成" class="q-status-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-white">已完成</button>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-white/75">
+            <span id="queue-last-updated"></span>
+            <span id="queue-count-label">共顯示 0 筆委託紀錄</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 排單進度資料表（完全對齊試算表公開欄位，並自動隱藏私密聯絡資訊） -->
+      <div class="glass-surface rounded-3xl overflow-hidden">
+          <table class="w-full text-left border-collapse min-w-[1080px]">
+            <thead>
+              <tr class="bg-deepsea/55 border-b border-white/25 text-xs font-bold text-white tracking-wider whitespace-nowrap">
+                <th class="py-3.5 px-4">月</th>
+                <th class="py-3.5 px-4">委託人</th>
+                <th class="py-3.5 px-4">委託品項</th>
+                <th class="py-3.5 px-4">委託日期</th>
+                <th class="py-3.5 px-4">預計工期</th>
+                <th class="py-3.5 px-4">開始繪製日</th>
+                <th class="py-3.5 px-4">完成日</th>
+                <th class="py-3.5 px-4">使用用途</th>
+                <th class="py-3.5 px-4">付款狀態</th>
+                <th class="py-3.5 px-4 min-w-[165px]">進度</th>
+                <th class="py-3.5 px-4">備註</th>
+              </tr>
+            </thead>
+            <tbody id="queue-table-body" class="divide-y divide-white/10 text-xs sm:text-sm">
+              <!-- 由 JS 動態渲染 -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 無搜尋結果提示 -->
+        <div id="queue-empty-state" class="hidden py-12 px-4 text-center space-y-2">
+          <i class="fa-regular fa-folder-open text-2xl text-white/50"></i>
+          <p class="text-sm text-white/80">找不到符合條件的排單紀錄，請嘗試其他委託人名稱或切換狀態篩選。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         分頁 5：委託申請 (#/commission) — 完整規格表單 + 安全 Discord 管道
+         ===================================================================== -->
+    <section id="view-commission" class="route-view space-y-6 w-full">
+      <div class="glass-surface rounded-3xl p-6 sm:p-10 w-full">
+        <div class="w-full space-y-8">
+          <div class="border-b border-white/20 pb-5">
+            <span class="font-display italic text-sm tracking-widest uppercase text-sunset">Commission Request</span>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">委託申請表單</h1>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              請先確認委託須知與授權規範並填寫需求，送出後將透過加密安全中繼管道傳送至繪師的 Discord 接單頻道。
+            </p>
+          </div>
+
+          <!-- 1. 委託須知與授權規範確認區塊（必填勾選） -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border border-sunset/50">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-file-signature text-sunset"></i> 委託須知與授權規範確認
+              </h2>
+              <a href="#/terms" data-route="/terms" class="text-xs text-pool hover:underline font-medium">
+                前往查看完整委託須知與規範頁面 ↗
+              </a>
+            </div>
+
+            <div class="bg-deepsea/45 rounded-xl p-4 text-xs text-white/85 space-y-2 max-h-36 overflow-y-auto border border-white/15 leading-relaxed">
+              <p>• <strong>付款與排單</strong>：確認報價後需於 3 日內支付 50% 訂金方保留排單名額，完稿確認後支付剩餘 50% 尾款。</p>
+              <p>• <strong>修改規範</strong>：草稿階段提供 2 次免費構圖微調；線稿與底色階段僅接受局部細節調整，定案後大幅更動需酌收修改費。</p>
+              <p>• <strong>版權與用途</strong>：非商用委託僅限個人收藏與標註繪師之社群展示；實況營利、周邊販售或商業用途請務必選擇對應授權倍率。嚴禁擅自二改或用於 AI 訓練。</p>
+            </div>
+
+            <label class="flex items-start gap-3 cursor-pointer select-none pt-1">
+              <input
+                type="checkbox"
+                id="form-agree-tos"
+                class="mt-1 w-4 h-4 rounded accent-sunset cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm font-bold text-white">
+                我已詳細閱讀並同意上述「委託須知」與「授權規範」 <span class="text-sunset">*</span>
+              </span>
+            </label>
+          </div>
+
+          <form id="commission-form" class="grid grid-cols-1 lg:grid-cols-3 gap-8" novalidate>
+            <!-- 左側表單欄位 (2 欄) -->
+            <div class="lg:col-span-2 space-y-5">
+              <!-- 2-1 & 2-2: 委託人稱呼／暱稱（必填） & 聯絡方式（必填） -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-client-name" class="block text-xs font-bold text-white/90 mb-1.5">
+                    委託人稱呼／暱稱 <span class="text-sunset">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="form-client-name"
+                    required
+                    placeholder="請輸入您的稱呼或暱稱"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="form-client-contact" class="block text-xs font-bold text-white/90 mb-1.5">
+                    聯絡方式（Discord / Twitter / Email / 其他） <span class="text-sunset">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="form-client-contact"
+                    required
+                    placeholder="例如：Discord: username#0000 或其他聯絡方式"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
+                  />
+                </div>
+              </div>
+
+              <!-- 2-3 & 2-4: 委託品項（選單） & 使用用途（選單） -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-item-type" class="block text-xs font-bold text-white/90 mb-1.5">
+                    委託品項 <span class="text-sunset">*</span>
+                  </label>
+                  <select
+                    id="form-item-type"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
+                  >
+                    <!-- 由 JS 依據 SITE_CONFIG.commissionItems 動態填入 -->
+                  </select>
+                </div>
+
+                <div>
+                  <label for="form-usage-type" class="block text-xs font-bold text-white/90 mb-1.5">
+                    使用用途 <span class="text-sunset">*</span>
+                  </label>
+                  <select
+                    id="form-usage-type"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
+                  >
+                    <!-- 由 JS 依據 SITE_CONFIG.licenses 動態填入 -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- 動態加購選項區（依選擇的委託品項自動切換對應加購項目） -->
+              <div id="form-addons-wrapper" class="glass-card rounded-2xl p-4 space-y-2.5">
+                <span class="block text-xs font-bold text-white/90">
+                  此項目可選加購項目（選填）
+                </span>
+                <div id="form-addons-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <!-- 由 JS 依據選中的委託品項動態渲染加購勾選框 -->
+                </div>
+              </div>
+
+              <!-- 2-5 & 2-7: 付款方式（選單） & 是否公開繪製 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-payment-method" class="block text-xs font-bold text-white/90 mb-1.5">
+                    付款方式 <span class="text-sunset">*</span>
+                  </label>
+                  <select
+                    id="form-payment-method"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
+                  >
+                    <!-- 由 JS 依據 SITE_CONFIG.paymentMethods 動態填入 -->
+                  </select>
+                </div>
+
+                <div>
+                  <label for="form-public-permission" class="block text-xs font-bold text-white/90 mb-1.5">
+                    是否公開繪製 <span class="text-sunset">*</span>
+                  </label>
+                  <select
+                    id="form-public-permission"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
+                  >
+                    <option value="可公開繪製過程與成品" class="text-slate-900">可公開繪製過程與成品</option>
+                    <option value="僅可公開完稿成品（不公開過程/直播）" class="text-slate-900">僅可公開完稿成品（不公開過程/直播）</option>
+                    <option value="暫緩公開（配合特定日期後可公開）" class="text-slate-900">暫緩公開（配合特定日期後可公開）</option>
+                    <option value="完全不公開（需另加買斷/保密費）" class="text-slate-900">完全不公開（需另加買斷/保密費）</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 2-6: 角色與設定說明（必填） -->
+              <div>
+                <label for="form-description" class="block text-xs font-bold text-white/90 mb-1.5">
+                  角色與設定說明（可附上設定集或參考圖雲端連結） <span class="text-sunset">*</span>
+                </label>
+                <textarea
+                  id="form-description"
+                  rows="4"
+                  required
+                  placeholder="請詳述角色外觀特徵、服裝配件、期望動作與畫面氛圍，並附上參考圖雲端連結..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
+                ></textarea>
+              </div>
+
+              <!-- 2-8 & 2-9: 期望交期／檔期需求（選填） & 其他備註（選填） -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-deadline" class="block text-xs font-bold text-white/90 mb-1.5">
+                    期望交期／檔期需求（選填）
+                  </label>
+                  <input
+                    type="text"
+                    id="form-deadline"
+                    placeholder="例如：無急件、或希望 12 月底前完成"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="form-notes" class="block text-xs font-bold text-white/90 mb-1.5">
+                    其他備註（選填）
+                  </label>
+                  <input
+                    type="text"
+                    id="form-notes"
+                    placeholder="畫布尺寸特殊需求或其他補充事項"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側即時預估金額試算小卡 (1 欄) -->
+            <div class="lg:col-span-1">
+              <div class="glass-card rounded-2xl p-6 space-y-5 sticky top-24">
+                <div class="border-b border-white/20 pb-3.5">
+                  <span class="font-display italic text-xs tracking-widest uppercase text-pool">Estimate Calculator</span>
+                  <h2 class="font-serif text-lg font-bold text-white mt-0.5">即時預估金額試算</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-white/85">
+                  <div class="flex justify-between">
+                    <span>品項基礎起跳價</span>
+                    <span id="calc-base-price" class="font-bold text-white">NT$ 1,500</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>加購項目小計</span>
+                    <span id="calc-addons-price" class="font-bold text-pool">+ NT$ 0</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>使用用途授權倍率</span>
+                    <span id="calc-multiplier" class="font-bold text-sunset">× 1.0</span>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/20 flex items-baseline justify-between">
+                  <span class="text-xs text-white/90">預估總計</span>
+                  <div class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                    NT$ <span id="calc-total-price">1,500</span>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-white/70 leading-relaxed">
+                  ※ 此金額為基礎試算，正式報價將由繪師評估設定複雜度後於私訊確認。
+                </p>
+
+                <div id="form-validation-msg" class="hidden p-3 rounded-xl bg-sunset/35 border border-sunset text-white text-xs leading-relaxed"></div>
+
+                <button
+                  type="submit"
+                  id="form-submit-btn"
+                  class="w-full py-3 rounded-xl btn-pool-gradient text-white font-bold text-sm shadow-lg border border-white/35 flex items-center justify-center gap-2"
+                >
+                  <i class="fa-regular fa-paper-plane"></i> 送出委託申請
+                </button>
+
+                <button
+                  type="button"
+                  onclick="resetCommissionForm()"
+                  class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white/85 text-xs font-medium flex items-center justify-center gap-2 transition"
+                >
+                  <i class="fa-solid fa-rotate-left"></i> 清空重填表單
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       價目項目詳情 Modal：超大尺寸展示圖輪播 + 委託人稱呼/推特 + 項目介紹與加購選項
+       ======================================================================== -->
+  <div id="pricing-detail-modal" class="fixed inset-0 z-50 hidden bg-deepsea/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-surface rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/35">
+      <!-- 加大型展示圖區塊 -->
+      <div class="relative bg-deepsea/65">
+        <div id="pmodal-gallery-stage" class="w-full h-80 sm:h-[460px] md:h-[520px] flex items-center justify-center overflow-hidden relative">
+          <!-- 大尺寸展示主圖由 JS 渲染 -->
+        </div>
+        <button onclick="closePricingDetailModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-deepsea/80 hover:bg-sunset text-white flex items-center justify-center border border-white/30 shadow-lg transition" aria-label="關閉詳情">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <!-- 多張成品切換按鈕列（顯示委託人暱稱或推特，無「展示圖」字樣） -->
+        <div id="pmodal-gallery-thumbs" class="flex flex-wrap items-center justify-center gap-2.5 py-3.5 px-4 bg-deepsea/65 border-t border-white/15">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 項目詳細介紹、規格與專屬加購選項 -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/20 pb-4">
+          <div>
+            <h3 id="pmodal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white"></h3>
+          </div>
+          <div class="text-left sm:text-right">
+            <span class="text-xs text-white/75 block">基礎起跳價</span>
+            <span id="pmodal-price" class="font-serif text-2xl sm:text-3xl font-bold text-sunset"></span>
+          </div>
+        </div>
+
+        <!-- 項目介紹 -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pool">項目介紹與交付規格</h4>
+          <p id="pmodal-description" class="text-sm sm:text-base text-white/90 leading-relaxed"></p>
+          <div id="pmodal-meta-badges" class="flex flex-wrap gap-2 pt-2 text-xs">
+            <!-- 工期與修改次數徽章 -->
+          </div>
+        </div>
+
+        <!-- 該項目專屬加購選項 -->
+        <div class="space-y-3 pt-4 border-t border-white/15">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sunset">此項目專屬加購選項</h4>
+          <div id="pmodal-addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 由 JS 渲染加購清單 -->
+          </div>
+        </div>
+
+        <!-- 底部操作按鈕 -->
+        <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row gap-3">
+          <button id="pmodal-apply-btn" type="button" class="flex-1 py-3.5 px-5 rounded-xl btn-pool-gradient text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-regular fa-paper-plane"></i> 選擇此項目填寫委託表單
+          </button>
+          <button type="button" onclick="closePricingDetailModal()" class="py-3.5 px-6 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition">
+            返回價目表
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       燈箱 Modal：檢視作品大圖與詳細說明
+       ======================================================================== -->
+  <div id="artwork-lightbox" class="fixed inset-0 z-50 hidden bg-deepsea/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-surface rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/30">
+      <div id="lightbox-visual" class="w-full h-72 sm:h-96 flex items-center justify-center relative overflow-hidden">
+        <!-- 大圖或 SVG 佔位圖 -->
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="lightbox-category" class="text-xs font-bold px-3 py-0.5 rounded-full bg-sunset/35 border border-sunset/70 text-white"></span>
+              <span id="lightbox-year" class="text-xs text-white/75 font-mono"></span>
+            </div>
+            <h3 id="lightbox-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-2"></h3>
+          </div>
+          <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition" aria-label="關閉燈箱">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p id="lightbox-desc" class="text-sm text-white/85 leading-relaxed"></p>
+        <div class="pt-3 flex justify-between items-center text-xs text-white/75 border-t border-white/15">
+          <span id="lightbox-spec"></span>
+          <a href="#/commission" data-route="/commission" onclick="closeLightbox()" class="text-sunset font-bold hover:underline">
+            委託同類型品項 ➔
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       委託申請預覽 Modal
+       ======================================================================== -->
+  <div id="commission-preview-modal" class="fixed inset-0 z-50 hidden bg-deepsea/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-surface rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-white/35 space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-full bg-pool/35 border border-pool text-white flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 id="preview-modal-title" class="font-serif text-xl font-bold text-white">委託申請明細已產生</h3>
+        <p id="preview-modal-desc" class="text-xs text-white/80">您可複製下方完整內容透過 Discord 或 Email 傳送給之七。</p>
+      </div>
+
+      <div class="bg-deepsea/55 p-4 rounded-2xl border border-white/20">
+        <pre id="preview-summary-text" class="text-xs text-white/95 whitespace-pre-wrap font-sans leading-relaxed max-h-60 overflow-y-auto"></pre>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="preview-copy-btn" type="button" onclick="copyCommissionSummary()" class="flex-1 py-2.5 px-4 rounded-xl btn-pool-gradient text-white text-sm font-bold shadow flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy"></i> 一鍵複製委託明細
+        </button>
+        <button type="button" onclick="closePreviewModal()" class="py-2.5 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部操作提示 Toast -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden glass-surface text-white px-4 py-3 rounded-2xl shadow-xl border border-sunset/70 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <i class="fa-solid fa-sparkles text-sunset"></i>
+    <span id="toast-text">已複製到剪貼簿</span>
+  </div>
+
+  <!-- ========================================================================
+       JavaScript 核心設定與互動邏輯
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * SITE_CONFIG：集中管理全站設定、Logo、頭像、橫幅、價目與加購、付款與串接
+     * ========================================================================
+     */
+    const SITE_CONFIG = {
+      // 主題色票定義
+      theme: {
+        sunset: "#FB9966",
+        pool: "#66BAB7",
+        deepsea: "#005CAF"
+      },
+
+      // 繪師個人檔案與自訂圖片設定（支援填入本機相對路徑如 "./images/logo.png" 或外部網址）
+      artist: {
+        name: "之七",
+        statusText: "開放接單中",
+        intro: "日系插畫與角色委託繪師，擅長夕陽暖橘與深海池水交錯的夢核、池核光影氛圍，以及角色神情、服裝層次與敘事細節描繪。歡迎原創角色（OC）、實況／VTuber 視覺、雙人互動插畫與 Q 版立繪委託，期待與您一起把腦海中的畫面化為完整作品。",
+        logoUrl: "",   // 網站 Logo 圖片路徑（留空顯示預設水波徽章）
+        bannerUrl: "", // 左側主視覺路徑（留空顯示夢核池核直向主視覺）
+        avatarUrl: "", // 首頁正方形頭像路徑（建議 1:1 正方形圖檔）
+        // 社群連結配置（Twitter、Twitch、Discord、Email）
+        contacts: [
+          { type: "link", label: "Twitter", icon: "fa-brands fa-x-twitter", url: "https://x.com" },
+          { type: "link", label: "Twitch", icon: "fa-brands fa-twitch", url: "https://www.twitch.tv" },
+          { type: "copy", label: "Discord", copyValue: "nana_07", copyName: "Discord ID (nana_07)", icon: "fa-brands fa-discord" },
+          { type: "copy", label: "Email", copyValue: "nana07.art@example.com", copyName: "Email (nana07.art@example.com)", icon: "fa-regular fa-envelope" }
+        ]
+      },
+
+      // 外部服務安全串接設定區
+      integrations: {
+        // 1. Google 試算表「發布到網路」產生的 CSV 連結（填入後網頁排單表將自動與試算表同步）
+        googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSeGpmH4_JEDtu-i7W5-Ncx9HpcvC9o1rmM9lEYQ96-WHKSeJk1WQ29_bYF-doeD6EWd4B4RFqsCV60/pub?gid=0&single=true&output=csv",
+        // 2. 安全 Discord 中繼管道（請填入 Google Apps Script Web App 網址，由 GAS 後端安全轉發至 Discord Webhook 並寫入試算表，避免前端暴露 Webhook 金鑰）
+        discordRelayGasUrl: "https://script.google.com/macros/s/AKfycbxP4Dka8IkDgdTUYkoRL2R2v6xprkl62sCe6XuLPjRo3UG9ALlff6fwAdqzBoWtuosO/exec",
+        // 3. 送出表單時是否自動複製明細到剪貼簿（預設 true，方便沒有設定中繼網址時也能立即貼上私訊）
+        autoCopyOnSubmit: true
+      },
+
+      // 支援付款方式（未來可自由在此增減，將同步更新價目表與委託表單選單）
+      paymentMethods: [
+        "郵局",
+        "台新匯款",
+        "台灣Pay",
+        "PayPal"
+      ],
+
+      // 委託項目清單（galleryImages 改為標示委託人暱稱或推特帳號）
+      commissionItems: [
+        {
+          id: "bust",
+          name: "精緻頭像 / 胸上",
+          price: 1500,
+          turnaround: "7 ~ 10 天",
+          revisions: "草稿 2 次 / 底色 1 次",
+          description: "繪製範圍至角色鎖骨與胸口位置，著重臉部神情刻畫、眼神通透感與夢幻光影氛圍。完成後將提供 300dpi 高解析 PNG 成品與基礎光影背景版本，適合用於社群大頭貼或個人頭像展示。",
+          galleryImages: [
+            { commissioner: "委託人：白川霧 (@shirakawa_kiri)", url: "", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+            { commissioner: "委託人：@mizu_shio07", url: "", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" }
+          ],
+          addons: [
+            { id: "bust_exp", name: "表情差分（單個）", price: 250 },
+            { id: "bust_hand", name: "增加單手入鏡動作", price: 300 },
+            { id: "bust_complex", name: "複雜頭飾／繁複蕾絲配件", price: 350 }
+          ]
+        },
+        {
+          id: "halfbody",
+          name: "氛圍半身立繪",
+          price: 2500,
+          turnaround: "10 ~ 14 天",
+          revisions: "草稿 2 次 / 線稿底色 2 次",
+          description: "繪製範圍至角色腰部或大腿處，包含豐富的手部姿態設計與隨身小物互動，能完整展現角色氣質與服裝上半身剪裁。交付時同時提供「透明去背 PNG」與「氛圍光影背景版」。",
+          galleryImages: [
+            { commissioner: "委託人：林知夏 (@chinatsu_art)", url: "", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+            { commissioner: "委託人：@aoi_corridor", url: "", gradient: "from-[#005CAF] to-[#66BAB7]" }
+          ],
+          addons: [
+            { id: "half_exp", name: "表情差分（單個）", price: 300 },
+            { id: "half_pet", name: "小型吉祥物／寵物入鏡", price: 500 },
+            { id: "half_bg", name: "簡易幾何／水波景深背景", price: 600 }
+          ]
+        },
+        {
+          id: "fullbody",
+          name: "角色全身立繪",
+          price: 4000,
+          turnaround: "14 ~ 21 天",
+          revisions: "草稿 2 次 / 線稿底色 2 次",
+          description: "完整呈現角色從頭飾到鞋履的全身服裝設計與動態比例，非常適合作為原創角色（OC）設定集、TRPG 跑團立繪或角色介紹頁面主視覺。提供 2500 × 4200 px 高解析去背圖檔。",
+          galleryImages: [
+            { commissioner: "委託人：星野朔夜 (@sakuya_hoshino)", url: "", gradient: "from-[#66BAB7] to-[#005CAF]" },
+            { commissioner: "委託人：@chronos_deepsea", url: "", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" }
+          ],
+          addons: [
+            { id: "full_weapon", name: "大型武器／繁複隨身道具", price: 800 },
+            { id: "full_outfit", name: "簡易外套／配件穿脫差分", price: 700 },
+            { id: "full_exp", name: "表情差分組（3 種表情）", price: 750 }
+          ]
+        },
+        {
+          id: "illustration",
+          name: "雙人互動插圖",
+          price: 5000,
+          turnaround: "21 ~ 30 天",
+          revisions: "草稿 3 次 / 線稿底色 2 次",
+          description: "雙人角色互動構圖與敘事性氛圍插畫，結合夢核柔焦光暈與細膩環境光影，適合原創 CP 紀念、夢向插圖、生日賀圖或小說／音樂封面主視覺。",
+          galleryImages: [
+            { commissioner: "委託人：@natsume_promise", url: "", gradient: "from-[#FB9966] to-[#66BAB7]" },
+            { commissioner: "委託人：海月汐 (@kurage_shio)", url: "", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
+          ],
+          addons: [
+            { id: "illu_detail_bg", name: "完整室內／建築細節背景", price: 1500 },
+            { id: "illu_extra_char", name: "追加第三位角色", price: 2200 },
+            { id: "illu_variant", name: "日夜／光影氛圍差分版", price: 800 }
+          ]
+        },
+        {
+          id: "chibi",
+          name: "軟萌 Q 版全身",
+          price: 900,
+          turnaround: "5 ~ 7 天",
+          revisions: "草稿 2 次 / 底色 1 次",
+          description: "2 至 2.5 頭身可愛比例全身繪製，保留角色標誌性髮型與服飾特色並做 Q 萌化簡化，線條圓潤柔和。附透明去背 PNG 檔，適合做為社群貼圖、頭像或個人收藏小立牌。",
+          galleryImages: [
+            { commissioner: "委託人：Kuroki (@kuroki_chibi)", url: "", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "委託人：@pool_bubble_99", url: "", gradient: "from-[#66BAB7] to-[#FB9966]" }
+          ],
+          addons: [
+            { id: "chibi_pair", name: "升級雙人互動 Q 版組合", price: 800 },
+            { id: "chibi_item", name: "專屬主題小物件／手持物", price: 200 },
+            { id: "chibi_bleed", name: "周邊印刷出血版與刀模框", price: 150 }
+          ]
+        }
+      ],
+
+      // 作品集資料清單（categoryId 對應 commissionItems 的 id）
+      portfolio: [
+        {
+          id: 101,
+          title: "黃昏深水區的回聲",
+          categoryId: "bust",
+          year: "2026",
+          spec: "2200 × 2600 px ｜ 個人委託",
+          desc: "以夕陽暖橘與深海藍交錯的光影呈現角色半身構圖，強調水面折射的透明感與柔和空氣感。",
+          imageUrl: "",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 102,
+          title: "玻璃溫室與潮汐",
+          categoryId: "bust",
+          year: "2025",
+          spec: "2000 × 2000 px ｜ 個人委託",
+          desc: "高對比黃昏光暈與冷調陰影半身頭像，著重眼神高光與髮絲流動感。",
+          imageUrl: "",
+          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 103,
+          title: "午後水波光影半身",
+          categoryId: "halfbody",
+          year: "2026",
+          spec: "2400 × 3200 px ｜ 個人委託",
+          desc: "半身姿態與手部光影細節描繪，搭配透明水波紋理背景。",
+          imageUrl: "",
+          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+        },
+        {
+          id: 104,
+          title: "藍調泳池畔的旅人",
+          categoryId: "fullbody",
+          year: "2026",
+          spec: "2500 × 4200 px ｜ 個人委託",
+          desc: "原創角色全身立繪設計，包含多層次服裝細節與透明去背 PNG 檔案交付。",
+          imageUrl: "",
+          gradient: "from-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 105,
+          title: "深海時計觀測者",
+          categoryId: "fullbody",
+          year: "2025",
+          spec: "2400 × 4000 px ｜ 角色設定",
+          desc: "TRPG 與原創世界觀角色立繪，完整呈現服飾剪裁、材質光澤與隨身道具。",
+          imageUrl: "",
+          gradient: "from-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 106,
+          title: "夏末午後的無聲約定",
+          categoryId: "illustration",
+          year: "2026",
+          spec: "3840 × 2400 px ｜ 雙人插圖",
+          desc: "雙人互動情境插畫，描繪室內泳池邊的逆光時刻與寧靜懷舊的夢核氛圍。",
+          imageUrl: "",
+          gradient: "from-[#FB9966] to-[#66BAB7]"
+        },
+        {
+          id: 107,
+          title: "泳圈漂浮日常 Q 版",
+          categoryId: "chibi",
+          year: "2026",
+          spec: "1800 × 1800 px ｜ Q 版立繪",
+          desc: "二頭身軟萌比例全身 Q 版，附透明去背檔，適合個人頭貼或周邊小立牌製作。",
+          imageUrl: "",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        }
+      ],
+
+      // ======================================================================
+      // 「委託須知」五大區塊資料（無編號，支付方式位於委託流程後方）
+      // ======================================================================
+      commissionNotices: [
+        {
+          title: "擅長與不接類型",
+          icon: "fa-solid fa-palette",
+          content: "擅長日系原創角色（OC）、二創同人、夢向雙人互動與氛圍光影插畫；暫不接純機械裝甲、寫實肖像、R18 成人向及急件（7 日內交稿）。"
+        },
+        {
+          title: "直播繪製與公開發布",
+          icon: "fa-solid fa-video",
+          content: "大部分繪製將會在直播上進行，如有不公開需求請事先告知。且有明確要求我方不公開等事項，請在聯絡時提出，若沒有提出將會發布在我方個人版面。"
+        },
+        {
+          title: "修改次數與追加費用",
+          icon: "fa-solid fa-pen-nib",
+          content: "草稿階段可免費微調構圖與動作 2 次；線稿與底色階段僅接受局部細節與配色調整 2 次。若於線稿完成後要求大幅更改姿勢，將視情況酌收修改費。"
+        },
+        {
+          title: "工期與溝通回覆約定",
+          icon: "fa-regular fa-clock",
+          content: "預計工期自「開始繪製日」起算；各階段確認圖寄出後，若委託人超過 3 日未回覆，完成日將依序順延。草稿確認後若因個人因素取消委託，訂金恕不退還。"
+        }
+      ],
+
+      // 委託流程（已移除所有數字編號）
+      commissionProcess: [
+        { title: "提交委託申請", desc: "填寫委託表單或私訊提供角色設定圖、參考資料與期望氛圍說明。" },
+        { title: "需求討論與正式報價", desc: "繪師評估角色複雜度與使用用途後，提供正式報價與預計排單月份。" },
+        { title: "支付訂金與排單", desc: "確認報價無誤並支付 50% 訂金後，正式登錄至排單進度表。" },
+        { title: "草稿繪製與確認", desc: "開始繪製後提供構圖草稿確認（可調整動作、表情與構圖，限 2 次）。" },
+        { title: "線稿底色與細化", desc: "草稿定案後進入線稿與上色階段，提供底色確認（限 2 次微調）。" },
+        { title: "尾款支付與完稿交付", desc: "支付剩餘 50% 尾款後，透過雲端硬碟交付無浮水印高解析完整圖檔。" }
+      ],
+
+      licenses: [
+        {
+          id: "personal",
+          name: "個人收藏授權",
+          multiplier: 1.0,
+          badge: "基礎報價 × 1.0",
+          desc: "適用於個人社群頭像、個人頁面背景展示、手機電腦桌布，以及無營利目的之個人自留印製。"
+        },
+        {
+          id: "vtuber",
+          name: "實況 / VTuber 頻道授權",
+          multiplier: 1.5,
+          badge: "基礎報價 × 1.5",
+          desc: "適用於 Twitch / YouTube 直播畫面、待機室、片頭片尾過場動畫及頻道社群宣傳貼文（不含營利實體周邊）。"
+        },
+        {
+          id: "commercial",
+          name: "商業買斷授權",
+          multiplier: 2.0,
+          badge: "基礎報價 × 2.0 起",
+          desc: "適用於營利性實體或數位商品販售、商業活動主視覺、書籍封面及品牌推廣用途。"
+        }
+      ],
+
+      usageRegulations: {
+        nonCommercial: {
+          title: "非商用委託規範",
+          tag: "個人收藏 / 非營利分享",
+          allowed: [
+            "可於個人社群平台公開展示、作為大頭貼或封面橫幅（需標註繪師「之七」）。",
+            "可裁切局部作為社群頭像，或加上基礎濾鏡／排版文字用於個人紀念。",
+            "可自行印製少量實體紀念物（如明信片、壓克力立牌）純供個人收藏或無償贈友。"
+          ],
+          prohibited: [
+            "嚴禁任何形式之營利販售、募資回饋品、付費會員專屬內容或商業廣告用途。",
+            "嚴禁重製描改、塗抹繪師簽名浮水印，或將作品餵入任何 AI 繪圖模型訓練。",
+            "著作人格權與財產權仍歸繪師所有，繪師保有加上浮水印公開展示之權利。"
+          ]
+        },
+        commercial: {
+          title: "商用委託規範",
+          tag: "實況營利 / 商品販售 / 買斷",
+          allowed: [
+            "可依約定授權範圍用於頻道營利直播、周邊商品印製販售或商業專案宣傳。",
+            "可依印刷或排版需求進行尺寸縮放與商業設計合成（需於委託時事先告知用途）。",
+            "若需延後公開（配合活動或出道發布日）或買斷不公開，可於報價階段一併約定。"
+          ],
+          prohibited: [
+            "超出原約定授權範圍之用途（例如原僅申請實況使用，後續欲印製周邊販售）需另行補差額擴充授權。",
+            "嚴禁將圖檔轉售予第三方或用於 AI 訓練資料庫。",
+            "除非另有全權買斷合約，繪師仍保有於作品公開後收錄至個人作品集之權利。"
+          ]
+        }
+      },
+
+      // 2026 示範排單資料（對齊「之七 委託進度表」欄位，隱藏敏感個資）
+      queueData: [
+        {
+          month: "11月",
+          client: "白川霧",
+          item: "雙人互動插圖",
+          orderDate: "2026/10/28",
+          etaDuration: "21 天",
+          startDate: "2026/11/05",
+          finishDate: "2026/11/26",
+          usage: "個人收藏",
+          paymentStatus: "已付清",
+          status: "已完成",
+          progressPercent: 100,
+          note: "已交付雲端原檔"
+        },
+        {
+          month: "11月",
+          client: "星野朔夜",
+          item: "角色全身立繪",
+          orderDate: "2026/11/03",
+          etaDuration: "18 天",
+          startDate: "2026/11/14",
+          finishDate: "預計 12/02",
+          usage: "實況 / VTuber",
+          paymentStatus: "已付訂金",
+          status: "完稿中",
+          progressPercent: 85,
+          note: "光影細化階段"
+        },
+        {
+          month: "11月",
+          client: "林知夏",
+          item: "氛圍半身立繪",
+          orderDate: "2026/11/10",
+          etaDuration: "14 天",
+          startDate: "2026/11/22",
+          finishDate: "預計 12/06",
+          usage: "個人收藏",
+          paymentStatus: "已付訂金",
+          status: "草稿中",
+          progressPercent: 40,
+          note: "草稿待委託人確認"
+        },
+        {
+          month: "12月",
+          client: "Kuroki",
+          item: "精緻頭像 / 胸上",
+          orderDate: "2026/11/18",
+          etaDuration: "10 天",
+          startDate: "預計 12/07",
+          finishDate: "預計 12/17",
+          usage: "個人收藏",
+          paymentStatus: "已付款",
+          status: "排單中",
+          progressPercent: 15,
+          note: "設定資料已齊全"
+        },
+        {
+          month: "12月",
+          client: "海月汐",
+          item: "軟萌 Q 版全身 ×2",
+          orderDate: "2026/11/24",
+          etaDuration: "10 天",
+          startDate: "預計 12/15",
+          finishDate: "預計 12/25",
+          usage: "個人收藏",
+          paymentStatus: "未付款",
+          status: "排單中",
+          progressPercent: 10,
+          note: "雙人配件設計中"
+        }
+      ]
+    };
+
+    // 全域狀態
+    let currentRoute = "/";
+    let activeHomeItemId = SITE_CONFIG.commissionItems[0].id;
+    let activePortfolioCategory = "all";
+    let activePricingModalItemId = SITE_CONFIG.commissionItems[0].id;
+    let activeTosPageIndex = 0;
+    let activeQueueList = [...SITE_CONFIG.queueData];
+    let currentQueueStatusFilter = "all";
+    let currentQueueSearchQuery = "";
+    let heroSlideIndex = 0;
+    let heroSlideTimer = null;
+
+    function getCommissionItemById(itemId) {
+      return SITE_CONFIG.commissionItems.find(item => item.id === itemId) || SITE_CONFIG.commissionItems[0];
+    }
+
+    /**
+     * ========================================================================
+     * 初始化與雙模式同站路由控制
+     * ========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBrandLogo();
+      renderHomeHeroAndProfile();
+      initHeroSlideshow();
+      initPortfolioPage();
+      renderPricingAndTerms();
+      initCommissionForm();
+      initQueuePage();
+
+      // 攔截所有 data-route 點擊事件
+      document.addEventListener("click", (e) => {
+        const routeTrigger = e.target.closest("[data-route]");
+        if (routeTrigger) {
+          e.preventDefault();
+          const targetRoute = routeTrigger.getAttribute("data-route");
+          navigateTo(targetRoute);
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        const hashRoute = getRouteFromHash();
+        if (hashRoute !== currentRoute) {
+          navigateTo(hashRoute, false);
+        }
+      });
+
+      navigateTo(getRouteFromHash(), false);
+
+      document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+    });
+
+    function getRouteFromHash() {
+      try {
+        const rawHash = window.location.hash.replace("#", "");
+        return rawHash || "/";
+      } catch (e) {
+        return "/";
+      }
+    }
+
+    function navigateTo(targetRoute, syncUrlHash = true) {
+      const routeMap = {
+        "/": "view-home",
+        "/portfolio": "view-portfolio",
+        "/pricing": "view-pricing",
+        "/terms": "view-terms",
+        "/queue": "view-queue",
+        "/commission": "view-commission"
+      };
+
+      const normalizedRoute = routeMap[targetRoute] ? targetRoute : "/";
+      currentRoute = normalizedRoute;
+      const targetViewId = routeMap[normalizedRoute];
+
+      document.querySelectorAll(".route-view").forEach(el => el.classList.remove("active"));
+      const activeView = document.getElementById(targetViewId);
+      if (activeView) activeView.classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(link => {
+        if (link.dataset.route === normalizedRoute) {
+          link.classList.add("bg-white/25", "text-white", "font-bold", "shadow-sm");
+        } else {
+          link.classList.remove("bg-white/25", "text-white", "font-bold", "shadow-sm");
+        }
+      });
+
+      if (syncUrlHash) {
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", "#" + normalizedRoute);
+          } else {
+            window.location.hash = normalizedRoute;
+          }
+        } catch (err) {
+          // 沙盒安全限制下忽略網址列同步
+        }
+      }
+
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (mobileMenu) mobileMenu.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 1. Logo 與首頁渲染（正方形頭像 + Twitter/Twitch/Discord/Email + 依項目委託展示）
+     * ========================================================================
+     */
+    function renderBrandLogo() {
+      const logoBox = document.getElementById("site-logo-box");
+      if (SITE_CONFIG.artist.logoUrl) {
+        logoBox.innerHTML = `<img src="${SITE_CONFIG.artist.logoUrl}" alt="${SITE_CONFIG.artist.name} Logo" class="w-full h-full object-contain" />`;
+      } else {
+        logoBox.innerHTML = `
+          <svg viewBox="0 0 40 40" class="w-full h-full">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FB9966" />
+                <stop offset="50%" stop-color="#66BAB7" />
+                <stop offset="100%" stop-color="#005CAF" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" fill="url(#logoGrad)" />
+            <circle cx="20" cy="14" r="6" fill="#FFF8F0" opacity="0.9" />
+            <path d="M0 25 Q10 21 20 25 T40 25 L40 40 L0 40 Z" fill="#005CAF" opacity="0.45" />
+          </svg>
+        `;
+      }
+    }
+
+    function renderHomeHeroAndProfile() {
+      const { artist } = SITE_CONFIG;
+      document.getElementById("artist-name").textContent = artist.name;
+      document.getElementById("artist-status-text").textContent = artist.statusText;
+      const introEl = document.getElementById("artist-intro-text");
+      if (introEl) introEl.textContent = artist.intro || "";
+
+      // 左側主視覺 (Hero Visual)
+      const bannerBox = document.getElementById("hero-banner-box");
+      if (artist.bannerUrl) {
+        bannerBox.innerHTML = `
+          <img src="${artist.bannerUrl}" alt="${artist.name} 主視覺" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#081c38]/65 via-transparent to-transparent"></div>
+        `;
+      } else {
+        bannerBox.innerHTML = `
+          <svg viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="heroDreamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FB9966" />
+                <stop offset="50%" stop-color="#66BAB7" />
+                <stop offset="100%" stop-color="#005CAF" />
+              </linearGradient>
+              <radialGradient id="sunsetOrb" cx="35%" cy="22%" r="55%">
+                <stop offset="0%" stop-color="#FFF5EB" stop-opacity="0.9" />
+                <stop offset="55%" stop-color="#FB9966" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#FB9966" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="420" height="760" fill="url(#heroDreamGrad)" />
+            <rect width="420" height="760" fill="url(#sunsetOrb)" />
+            <circle cx="155" cy="175" r="68" fill="#FFF8F0" opacity="0.88" />
+            <circle cx="155" cy="175" r="108" fill="#FFFFFF" opacity="0.16" />
+            <path d="M0 440 Q105 405 210 440 T420 440 L420 760 L0 760 Z" fill="#005CAF" opacity="0.35" />
+            <path d="M0 530 Q105 498 210 530 T420 530 L420 760 L0 760 Z" fill="#66BAB7" opacity="0.45" />
+            <path d="M0 625 Q105 602 210 625 T420 625 L420 760 L0 760 Z" fill="#081C38" opacity="0.45" />
+            <ellipse cx="155" cy="485" rx="92" ry="7" fill="#FB9966" opacity="0.7" />
+            <ellipse cx="285" cy="565" rx="84" ry="6" fill="#FFFFFF" opacity="0.35" />
+          </svg>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#081c38]/65 via-transparent to-transparent"></div>
+        `;
+      }
+
+      // 正方形頭像
+      const avatarBox = document.getElementById("artist-avatar-box");
+      if (artist.avatarUrl) {
+        avatarBox.innerHTML = `<img src="${artist.avatarUrl}" alt="${artist.name}" class="w-full h-full object-cover" />`;
+      } else {
+        avatarBox.innerHTML = `
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <defs>
+              <linearGradient id="nanaPoolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FB9966" />
+                <stop offset="50%" stop-color="#66BAB7" />
+                <stop offset="100%" stop-color="#005CAF" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#nanaPoolGrad)" />
+            <circle cx="100" cy="68" r="32" fill="#FFF5EB" opacity="0.92" />
+            <path d="M0 118 Q50 105 100 118 T200 118 L200 200 L0 200 Z" fill="#005CAF" opacity="0.45" />
+            <path d="M0 142 Q50 130 100 142 T200 142 L200 200 L0 200 Z" fill="#66BAB7" opacity="0.6" />
+            <ellipse cx="100" cy="158" rx="46" ry="5" fill="#FB9966" opacity="0.75" />
+          </svg>
+        `;
+      }
+
+      // 社群按鈕：Twitter、Twitch、Discord、Email
+      document.getElementById("artist-contacts").innerHTML = artist.contacts.map(item => {
+        if (item.type === "link") {
+          return `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl glass-card text-white text-xs sm:text-sm font-medium flex items-center gap-2">
+              <i class="${item.icon} text-sunset"></i> ${item.label}
+            </a>
+          `;
+        }
+        return `
+          <button type="button" onclick="copyTextToClipboard('${item.copyValue}', '${item.copyName}')" class="px-4 py-2 rounded-xl glass-card text-white text-xs sm:text-sm font-medium flex items-center gap-2">
+            <i class="${item.icon} text-sunset"></i> ${item.label}
+            <i class="fa-regular fa-copy text-[11px] opacity-75"></i>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // 右上方「作品輪放」初始化與切換控制
+    function initHeroSlideshow() {
+      if (!SITE_CONFIG.portfolio || SITE_CONFIG.portfolio.length === 0) return;
+      renderHeroSlide(0);
+      if (heroSlideTimer) clearInterval(heroSlideTimer);
+      heroSlideTimer = setInterval(() => {
+        stepHeroSlide(1);
+      }, 5000);
+    }
+
+    function stepHeroSlide(delta) {
+      const total = SITE_CONFIG.portfolio.length;
+      if (total === 0) return;
+      heroSlideIndex = (heroSlideIndex + delta + total) % total;
+      renderHeroSlide(heroSlideIndex);
+    }
+
+    function renderHeroSlide(index) {
+      const slides = SITE_CONFIG.portfolio;
+      if (!slides || slides.length === 0) return;
+      heroSlideIndex = ((index % slides.length) + slides.length) % slides.length;
+      const art = slides[heroSlideIndex];
+      const parentItem = getCommissionItemById(art.categoryId);
+      const stage = document.getElementById("hero-slideshow-stage");
+
+      const visualContent = art.imageUrl
+        ? `<img src="${art.imageUrl}" alt="${art.title}" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full bg-gradient-to-br ${art.gradient} flex items-center justify-center">
+             <svg viewBox="0 0 320 200" class="w-64 h-44 sm:w-80 sm:h-52 opacity-90">
+               <circle cx="160" cy="75" r="40" fill="#FFFFFF" opacity="0.22" />
+               <circle cx="160" cy="75" r="24" fill="#FFF5EB" opacity="0.86" />
+               <path d="M15 145 Q88 125 160 145 T305 145 L305 200 L15 200 Z" fill="#005CAF" opacity="0.4" />
+               <path d="M15 168 Q88 150 160 168 T305 168 L305 200 L15 200 Z" fill="#FFFFFF" opacity="0.26" />
+             </svg>
+           </div>`;
+
+      stage.innerHTML = `
+        <div onclick="openLightbox(${art.id})" class="w-full h-full cursor-pointer relative group">
+          ${visualContent}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#081c38]/80 via-[#081c38]/15 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-7 sm:right-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pointer-events-none">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-1.5">
+                ${parentItem ? parentItem.name : "委託作品"}
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white drop-shadow group-hover:text-sunset transition">
+                ${art.title}
+              </h2>
+            </div>
+            <span class="text-xs text-white/80 font-mono hidden sm:inline">點擊查看大圖</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ========================================================================
+     * 2. 作品展示渲染（依委託項目分類篩選）與燈箱互動
+     * ========================================================================
+     */
+    function initPortfolioPage() {
+      renderPortfolio("all");
+    }
+
+    function renderPortfolio(categoryId) {
+      activePortfolioCategory = categoryId;
+
+      // 動態渲染依委託項目分類的篩選按鈕列
+      const filterBar = document.getElementById("portfolio-filter-bar");
+      const allBtn = `
+        <button type="button" onclick="renderPortfolio('all')" class="px-4 py-2 rounded-full text-xs sm:text-sm transition ${
+          categoryId === "all" ? "bg-white text-deepsea font-bold shadow" : "glass-card text-white font-medium"
+        }">全部項目</button>
+      `;
+      const itemBtns = SITE_CONFIG.commissionItems.map(item => `
+        <button type="button" onclick="renderPortfolio('${item.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm transition ${
+          categoryId === item.id ? "bg-white text-deepsea font-bold shadow" : "glass-card text-white font-medium"
+        }">${item.name}</button>
+      `).join("");
+      filterBar.innerHTML = allBtn + itemBtns;
+
+      // 若選中特定委託項目，顯示該項目的快捷價目與申請橫幅
+      const activeBanner = document.getElementById("portfolio-active-item-banner");
+      if (categoryId !== "all") {
+        const itemObj = getCommissionItemById(categoryId);
+        activeBanner.classList.remove("hidden");
+        activeBanner.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-lg font-bold text-white">${itemObj.name}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sunset/35 border border-sunset text-white">NT$ ${itemObj.price.toLocaleString()} 起</span>
+            </div>
+            <p class="text-xs text-white/80 mt-1 line-clamp-1">${itemObj.description}</p>
+          </div>
+          <button type="button" onclick="jumpToCommissionWithItem('${itemObj.id}')" class="px-4 py-2 rounded-xl btn-pool-gradient text-white text-xs sm:text-sm font-bold shrink-0">
+            委託此項目
+          </button>
+        `;
+      } else {
+        activeBanner.classList.add("hidden");
+        activeBanner.innerHTML = "";
+      }
+
+      // 篩選作品卡片（純放圖片與標題介紹）
+      const list = categoryId === "all"
+        ? SITE_CONFIG.portfolio
+        : SITE_CONFIG.portfolio.filter(item => item.categoryId === categoryId);
+
+      document.getElementById("portfolio-grid").innerHTML = list.map(art => `
+        <div onclick="openLightbox(${art.id})" class="group cursor-pointer glass-card rounded-2xl overflow-hidden flex flex-col">
+          ${createArtVisualHTML(art, "h-60")}
+          <div class="p-5 flex-1 flex flex-col justify-center">
+            <h3 class="font-serif text-lg font-bold text-white group-hover:text-sunset transition">${art.title}</h3>
+            <p class="text-xs sm:text-sm text-white/85 mt-2 leading-relaxed">${art.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * 產生作品卡片的視覺區塊 HTML（優先使用自訂圖片，若無則使用夢核池核漸層 SVG）
+     * @param {Object} art - 作品資料物件
+     * @param {string} heightClass - 高度 Tailwind 類別（例如 "h-60"）
+     * @returns {string} 視覺區塊 HTML 字串
+     */
+    function createArtVisualHTML(art, heightClass = "h-60") {
+      try {
+        const safeHeight = heightClass || "h-60";
+        if (art && art.imageUrl) {
+          return `
+            <div class="${safeHeight} w-full relative overflow-hidden bg-deepsea/50">
+              <img
+                src="${art.imageUrl}"
+                alt="${art.title || "作品展示"}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br ${art.gradient || "from-sunset via-pool to-deepsea"} items-center justify-center">
+                <svg viewBox="0 0 240 160" class="w-40 h-28 opacity-90">
+                  <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
+                  <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
+                  <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
+                </svg>
+              </div>
+            </div>
+          `;
+        }
+
+        const gradientClass = (art && art.gradient) || "from-sunset via-pool to-deepsea";
+        return `
+          <div class="${safeHeight} w-full relative overflow-hidden bg-gradient-to-br ${gradientClass} flex items-center justify-center">
+            <svg viewBox="0 0 240 160" class="w-44 h-32 opacity-90 group-hover:scale-105 transition duration-500">
+              <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
+              <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
+              <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
+              <path d="M15 134 Q68 120 120 134 T225 134 L225 160 L15 160 Z" fill="#FFFFFF" opacity="0.24" />
+            </svg>
+          </div>
+        `;
+      } catch (err) {
+        return `<div class="${heightClass || "h-60"} w-full bg-gradient-to-br from-sunset via-pool to-deepsea"></div>`;
+      }
+    }
+
+    function openLightbox(artId) {
+      const art = SITE_CONFIG.portfolio.find(item => item.id === artId);
+      if (!art) return;
+      const parentItem = getCommissionItemById(art.categoryId);
+
+      const visualEl = document.getElementById("lightbox-visual");
+      if (art.imageUrl) {
+        visualEl.className = "w-full h-72 sm:h-96 flex items-center justify-center relative bg-deepsea/60";
+        visualEl.innerHTML = `<img src="${art.imageUrl}" alt="${art.title}" class="max-h-full max-w-full object-contain" />`;
+      } else {
+        visualEl.className = `w-full h-72 sm:h-96 flex items-center justify-center relative bg-gradient-to-br ${art.gradient}`;
+        visualEl.innerHTML = `
+          <svg viewBox="0 0 240 180" class="w-60 h-48">
+            <circle cx="120" cy="68" r="38" fill="#FFFFFF" opacity="0.22" />
+            <circle cx="120" cy="68" r="22" fill="#FFF5EB" opacity="0.85" />
+            <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
+            <path d="M10 152 Q65 135 120 152 T230 152 L230 180 L10 180 Z" fill="#FFFFFF" opacity="0.28" />
+          </svg>
+        `;
+      }
+
+      document.getElementById("lightbox-category").textContent = parentItem ? parentItem.name : "委託作品";
+      document.getElementById("lightbox-year").textContent = `完成年份：${art.year}`;
+      document.getElementById("lightbox-title").textContent = art.title;
+      document.getElementById("lightbox-desc").textContent = art.desc;
+      document.getElementById("lightbox-spec").textContent = art.spec;
+      document.getElementById("artwork-lightbox").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("artwork-lightbox").classList.add("hidden");
+    }
+
+    /**
+     * ========================================================================
+     * 3. 價目表與委託須知渲染（分頁獨立、無編號、點擊項目檢視大圖與加購）
+     * ========================================================================
+     */
+    function renderPricingAndTerms() {
+      // 渲染價目表卡片（簡潔卡片，點擊開啟大圖與項目介紹 Modal）
+      document.getElementById("pricing-cards-grid").innerHTML = SITE_CONFIG.commissionItems.map(item => {
+        const previewImg = (item.galleryImages && item.galleryImages[0]) || { gradient: "from-sunset via-pool to-deepsea", url: "" };
+        const thumbVisual = previewImg.url
+          ? `<img src="${previewImg.url}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+          : `<div class="w-full h-full bg-gradient-to-br ${previewImg.gradient} flex items-center justify-center">
+               <svg viewBox="0 0 240 160" class="w-40 h-28 opacity-90 group-hover:scale-105 transition duration-500">
+                 <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
+                 <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
+                 <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
+               </svg>
+             </div>`;
+
+        return `
+          <div onclick="openPricingDetailModal('${item.id}')" class="group cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-48 relative overflow-hidden bg-deepsea/50">
+                ${thumbVisual}
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-deepsea/75 backdrop-blur-md border border-white/25 text-xs font-medium text-white">
+                  點擊查看大圖與詳情
+                </span>
+              </div>
+              <div class="p-6 space-y-2">
+                <h3 class="font-serif text-xl font-bold text-white group-hover:text-sunset transition">${item.name}</h3>
+                <div class="font-serif text-2xl font-bold text-sunset">
+                  NT$ ${item.price.toLocaleString()} <span class="text-xs font-sans font-normal text-white/75">起</span>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 text-[11px] text-white/80">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10">工期：${item.turnaround}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10">${item.revisions}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <div class="w-full py-2.5 rounded-xl bg-white/15 group-hover:bg-sunset text-white text-center text-xs sm:text-sm font-bold transition">
+                檢視成品展示與加購項目
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 渲染「委託須知」條目（無編號）
+      // 渲染「委託須知」條目為翻頁式並放大字級
+      renderTosPagedView();
+
+      // 渲染「委託流程」（無編號）
+      document.getElementById("process-steps-container").innerHTML = SITE_CONFIG.commissionProcess.map(step => `
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-serif text-base sm:text-lg font-bold text-white">${step.title}</h3>
+          <p class="text-xs sm:text-sm text-white/85 leading-relaxed">${step.desc}</p>
+        </div>
+      `).join("");
+
+      // 渲染「支援付款方式」（位於委託流程後方，含付款說明）
+      const paymentNotice = SITE_CONFIG.commissionNotices.find(n => n.title.includes("付款"));
+      const depositNoteEl = document.getElementById("payment-deposit-note");
+      if (depositNoteEl && paymentNotice && paymentNotice.content) {
+        depositNoteEl.textContent = paymentNotice.content;
+      }
+
+      document.getElementById("terms-payment-methods").innerHTML = SITE_CONFIG.paymentMethods.map(method => `
+        <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium text-white">
+          ${method}
+        </span>
+      `).join("");
+
+      // 渲染「委託授權」
+      document.getElementById("license-cards-container").innerHTML = SITE_CONFIG.licenses.map(lic => `
+        <div class="glass-card rounded-2xl p-5 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-white">${lic.name}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-sunset/35 border border-sunset text-xs font-bold text-white shrink-0">
+                ${lic.badge}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed">${lic.desc}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // 渲染「非商用與商用規範」
+      const { nonCommercial, commercial } = SITE_CONFIG.usageRegulations;
+      document.getElementById("usage-rules-container").innerHTML = [nonCommercial, commercial].map(reg => `
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-white">${reg.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-pool/30 border border-pool/60 text-xs font-medium text-white shrink-0">
+              ${reg.tag}
+            </span>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-emerald-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i> 允許使用範圍
+            </h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-white/85 list-disc list-inside leading-relaxed">
+              ${reg.allowed.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <h4 class="text-xs font-bold text-sunset flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-xmark"></i> 禁止使用與限制
+            </h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-white/85 list-disc list-inside leading-relaxed">
+              ${reg.prohibited.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 渲染委託前請注意翻頁式畫面（共 4 則注意事項，支援上一則／下一則與頁碼切換）
+    function renderTosPagedView(targetIndex = activeTosPageIndex) {
+      const notices = SITE_CONFIG.commissionNotices || [];
+      const container = document.getElementById("tos-list-container");
+      const indicator = document.getElementById("tos-page-indicator");
+      if (!container || notices.length === 0) return;
+
+      const total = notices.length;
+      activeTosPageIndex = ((targetIndex % total) + total) % total;
+      const current = notices[activeTosPageIndex];
+
+      if (indicator) {
+        indicator.textContent = `${activeTosPageIndex + 1} / ${total}`;
+      }
+
+      const dotsHtml = notices.map((n, idx) => `
+        <button
+          type="button"
+          onclick="renderTosPagedView(${idx})"
+          aria-label="切換至第 ${idx + 1} 則注意事項：${n.title}"
+          class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
+            idx === activeTosPageIndex
+              ? "bg-sunset text-white shadow"
+              : "bg-white/15 text-white/85 hover:bg-white/25"
+          }"
+        >${idx + 1}</button>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 border border-white/25">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3">
+            <div class="flex items-center gap-3">
+              <i class="${current.icon} text-sunset text-lg sm:text-xl"></i>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${current.title}</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${dotsHtml}
+            </div>
+          </div>
+          <p class="text-base sm:text-lg text-white/90 leading-relaxed">${current.content}</p>
+        </div>
+      `;
+    }
+
+    // 開啟價目項目詳情 Modal（超大尺寸展示圖輪播 + 委託人暱稱/推特 + 項目介紹 + 專屬加購選項）
+    function openPricingDetailModal(itemId) {
+      const item = getCommissionItemById(itemId);
+      if (!item) return;
+      activePricingModalItemId = item.id;
+
+      document.getElementById("pmodal-title").textContent = item.name;
+      document.getElementById("pmodal-price").textContent = `NT$ ${item.price.toLocaleString()} 起`;
+      document.getElementById("pmodal-description").textContent = item.description;
+
+      document.getElementById("pmodal-meta-badges").innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-white/15 text-white"><i class="fa-regular fa-clock mr-1.5 text-pool"></i>預計工期：${item.turnaround}</span>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-white"><i class="fa-solid fa-rotate-left mr-1.5 text-sunset"></i>修改次數：${item.revisions}</span>
+      `;
+
+      // 渲染加購選項清單
+      document.getElementById("pmodal-addons-list").innerHTML = item.addons.map(addon => `
+        <div class="p-3.5 rounded-xl bg-white/10 border border-white/20 flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm text-white font-medium">${addon.name}</span>
+          <span class="text-xs sm:text-sm font-bold text-sunset shrink-0">+ NT$ ${addon.price.toLocaleString()}</span>
+        </div>
+      `).join("");
+
+      // 渲染展示圖與切換器
+      renderPricingModalGallery(item, 0);
+
+      // 綁定「選擇此項目填寫委託表單」按鈕
+      const applyBtn = document.getElementById("pmodal-apply-btn");
+      applyBtn.onclick = () => {
+        closePricingDetailModal();
+        jumpToCommissionWithItem(item.id);
+      };
+
+      document.getElementById("pricing-detail-modal").classList.remove("hidden");
+    }
+
+    function renderPricingModalGallery(itemOrId, activeIndex = 0) {
+      const item = typeof itemOrId === "string"
+        ? getCommissionItemById(itemOrId)
+        : (itemOrId || getCommissionItemById(activePricingModalItemId));
+      const images = item.galleryImages || [];
+      const safeIndex = images.length > 0 ? Math.min(Math.max(activeIndex, 0), images.length - 1) : 0;
+      const currentImg = images[safeIndex] || { commissioner: item.name, url: "", gradient: "from-sunset via-pool to-deepsea" };
+      const stage = document.getElementById("pmodal-gallery-stage");
+
+      if (currentImg.url) {
+        stage.innerHTML = `
+          <img src="${currentImg.url}" alt="${currentImg.commissioner}" class="w-full h-full object-contain" />
+          <span class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-white shadow">
+            ${currentImg.commissioner}
+          </span>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="w-full h-full bg-gradient-to-br ${currentImg.gradient} flex flex-col items-center justify-center relative">
+            <svg viewBox="0 0 240 180" class="w-72 h-56 sm:w-80 sm:h-64">
+              <circle cx="120" cy="68" r="36" fill="#FFFFFF" opacity="0.22" />
+              <circle cx="120" cy="68" r="20" fill="#FFF5EB" opacity="0.85" />
+              <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
+            </svg>
+            <span class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-white shadow">
+              ${currentImg.commissioner}
+            </span>
+          </div>
+        `;
+      }
+
+      const thumbsEl = document.getElementById("pmodal-gallery-thumbs");
+      thumbsEl.innerHTML = images.map((img, idx) => `
+        <button
+          type="button"
+          onclick="renderPricingModalGallery('${item.id}', ${idx})"
+          class="px-4 py-1.5 rounded-full text-xs sm:text-sm transition ${
+            idx === safeIndex
+              ? "bg-sunset text-white font-bold shadow"
+              : "bg-white/15 text-white/85 hover:bg-white/25"
+          }"
+        >
+          ${img.commissioner}
+        </button>
+      `).join("");
+    }
+
+    function closePricingDetailModal() {
+      document.getElementById("pricing-detail-modal").classList.add("hidden");
+    }
+
+    function jumpToCommissionWithItem(itemId) {
+      const select = document.getElementById("form-item-type");
+      select.value = itemId;
+      renderFormAddonsForItem(itemId);
+      updateCommissionEstimate();
+      navigateTo("/commission");
+    }
+
+    /**
+     * ========================================================================
+     * 4. 排單查詢渲染與 Google 試算表即時同步
+     * ========================================================================
+     */
+    function initQueuePage() {
+      const searchInput = document.getElementById("queue-search-input");
+      searchInput.addEventListener("input", (e) => {
+        currentQueueSearchQuery = e.target.value.trim().toLowerCase();
+        renderQueueTable();
+      });
+
+      document.querySelectorAll(".q-status-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".q-status-btn").forEach(b => {
+            b.className = "q-status-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-white";
+          });
+          btn.className = "q-status-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-deepsea shadow transition";
+          currentQueueStatusFilter = btn.dataset.status;
+          renderQueueTable();
+        });
+      });
+
+      if (SITE_CONFIG.integrations.googleSheetCsvUrl) {
+        syncQueueFromGoogleSheet();
+      } else {
+        renderQueueTable();
+      }
+    }
+
+    async function manualRefreshQueue() {
+      const icon = document.getElementById("queue-refresh-icon");
+      icon.classList.add("fa-spin");
+      if (SITE_CONFIG.integrations.googleSheetCsvUrl) {
+        await syncQueueFromGoogleSheet();
+      } else {
+        await new Promise(r => setTimeout(r, 400));
+        renderQueueTable();
+        showToast("目前尚未填入 Google 試算表 CSV 網址，顯示預設排單資料");
+      }
+      icon.classList.remove("fa-spin");
+    }
+
+    async function syncQueueFromGoogleSheet() {
+      const csvUrl = SITE_CONFIG.integrations.googleSheetCsvUrl;
+      if (!csvUrl) return;
+      try {
+        // 加上時間戳避免瀏覽器快取舊的 CSV
+        const separator = csvUrl.includes("?") ? "&" : "?";
+        const fetchUrl = `${csvUrl}${separator}_t=${Date.now()}`;
+        const res = await fetch(fetchUrl);
+        if (!res.ok) throw new Error("無法讀取試算表 CSV");
+        const csvText = await res.text();
+        const parsedRows = parseQueueCsv(csvText);
+        if (parsedRows.length > 0) {
+          activeQueueList = parsedRows;
+          document.getElementById("queue-source-text").textContent = "已即時同步 Google 試算表";
+          document.getElementById("queue-sync-dot").className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+          const now = new Date();
+          document.getElementById("queue-last-updated").textContent = `最後同步：${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+          showToast(`排單進度已同步更新（共 ${parsedRows.length} 筆）！`);
+        } else {
+          showToast("試算表讀取成功，但找不到符合的委託排單列");
+        }
+      } catch (err) {
+        console.error("CSV Sync Error:", err);
+        showToast("試算表同步失敗，暫時顯示本地排單資料");
+      }
+      renderQueueTable();
+    }
+
+    // 支援引號內逗號與換行的標準 CSV 拆解器
+    function splitCsvRows(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
+          if (char === "\r") i++;
+          currentRow.push(currentVal.trim());
+          rows.push(currentRow);
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += char;
+        }
+      }
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        rows.push(currentRow);
+      }
+      return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function parseQueueCsv(csvText) {
+      const allRows = splitCsvRows(csvText);
+      if (allRows.length < 2) return [];
+
+      // 放寬標題列偵測：只要同一列同時包含「委託」或「客戶/暱稱」以及「品項/項目/進度」即可識別
+      const headerIndex = allRows.findIndex(cols => {
+        const joined = cols.join("|");
+        const hasClient = joined.includes("委託人") || joined.includes("客戶") || joined.includes("暱稱");
+        const hasItemOrStatus = joined.includes("品項") || joined.includes("項目") || joined.includes("進度") || joined.includes("狀態");
+        return hasClient && hasItemOrStatus;
+      });
+
+      if (headerIndex === -1) return [];
+
+      const headers = allRows[headerIndex].map(h => h.replace(/\s+/g, ""));
+      const results = [];
+
+      // 依關鍵字順序優先找完全符合的標題，再找包含關鍵字的標題（避免「進度」誤抓到「付款狀態」）
+      const pickCol = (rowObj, keywords) => {
+        const keys = Object.keys(rowObj);
+        for (const kw of keywords) {
+          const exactKey = keys.find(k => k === kw && rowObj[k]);
+          if (exactKey) return rowObj[exactKey];
+        }
+        for (const kw of keywords) {
+          const partialKey = keys.find(k => k.includes(kw) && rowObj[k]);
+          if (partialKey) return rowObj[partialKey];
+        }
+        return "";
+      };
+
+      for (let i = headerIndex + 1; i < allRows.length; i++) {
+        const cols = allRows[i];
+        const rowObj = {};
+        headers.forEach((h, idx) => {
+          if (h) rowObj[h] = (cols[idx] || "").trim();
+        });
+
+        const clientName = pickCol(rowObj, ["委託人", "客戶", "暱稱"]);
+        if (!clientName) continue;
+
+        const orderDateText = pickCol(rowObj, ["委託日期", "申請日期", "日期"]) || "-";
+        let monthText = pickCol(rowObj, ["月", "月份", "排單月份"]);
+        if (!monthText && orderDateText && orderDateText !== "-") {
+          const dateMatch = orderDateText.match(/\d{4}[\/\-](\d{1,2})/);
+          if (dateMatch) monthText = `${Number(dateMatch[1])}月`;
+        }
+
+        const paymentStatusText = pickCol(rowObj, ["付款狀態", "付款", "款項"]) || "-";
+        const statusText = pickCol(rowObj, ["進度", "繪製進度", "工作進度"]) || "排單中";
+        let percent = 15;
+        if (statusText.includes("完成") || statusText.includes("交付") || statusText.includes("結案")) percent = 100;
+        else if (statusText.includes("完稿") || statusText.includes("上色") || statusText.includes("細化")) percent = 80;
+        else if (statusText.includes("線稿")) percent = 60;
+        else if (statusText.includes("草稿")) percent = 40;
+
+        results.push({
+          month: monthText || "-",
+          client: clientName,
+          item: pickCol(rowObj, ["委託品項", "品項", "項目", "類型"]) || "-",
+          orderDate: orderDateText,
+          etaDuration: pickCol(rowObj, ["預計工期", "工期"]) || "-",
+          startDate: pickCol(rowObj, ["開始繪製日", "開始繪製", "開工"]) || "-",
+          finishDate: pickCol(rowObj, ["完成日", "交稿"]) || "-",
+          usage: pickCol(rowObj, ["使用用途", "用途", "授權"]) || "-",
+          paymentStatus: paymentStatusText,
+          status: statusText,
+          progressPercent: percent,
+          note: pickCol(rowObj, ["備註", "說明"]) || "-"
+        });
+      }
+      return results;
+    }
+
+    function renderQueueTable() {
+      const tbody = document.getElementById("queue-table-body");
+      const emptyState = document.getElementById("queue-empty-state");
+
+      const filtered = activeQueueList.filter(row => {
+        const matchStatus = currentQueueStatusFilter === "all" || row.status.includes(currentQueueStatusFilter);
+        const matchQuery = !currentQueueSearchQuery ||
+          row.client.toLowerCase().includes(currentQueueSearchQuery) ||
+          row.item.toLowerCase().includes(currentQueueSearchQuery) ||
+          row.status.toLowerCase().includes(currentQueueSearchQuery) ||
+          (row.paymentStatus || "").toLowerCase().includes(currentQueueSearchQuery);
+        return matchStatus && matchQuery;
+      });
+
+      document.getElementById("queue-count-label").textContent = `共顯示 ${filtered.length} 筆委託紀錄`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      tbody.innerHTML = filtered.map(row => {
+        let badgeStyle = "bg-white/20 text-white border-white/30";
+        if (row.status.includes("完成")) badgeStyle = "bg-emerald-500/35 text-emerald-100 border-emerald-400/60";
+        else if (row.status.includes("完稿")) badgeStyle = "bg-sunset/40 text-white border-sunset";
+        else if (row.status.includes("草稿")) badgeStyle = "bg-pool/40 text-white border-pool";
+
+        const payText = row.paymentStatus || "-";
+        let payBadgeStyle = "bg-white/10 text-white/85 border-white/20";
+        if (payText.includes("已付")) payBadgeStyle = "bg-emerald-500/25 text-emerald-100 border-emerald-400/50";
+        else if (payText.includes("尾款")) payBadgeStyle = "bg-pool/30 text-white border-pool/60";
+        else if (payText.includes("未付")) payBadgeStyle = "bg-sunset/30 text-white border-sunset/60";
+
+        return `
+          <tr class="hover:bg-white/10 transition">
+            <td class="py-3.5 px-4 font-bold text-sunset whitespace-nowrap">${row.month || "-"}</td>
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">${row.client}</td>
+            <td class="py-3.5 px-4 text-white/95 whitespace-nowrap">${row.item}</td>
+            <td class="py-3.5 px-4 text-white/80 font-mono text-xs whitespace-nowrap">${row.orderDate}</td>
+            <td class="py-3.5 px-4 text-white/80 whitespace-nowrap">${row.etaDuration}</td>
+            <td class="py-3.5 px-4 text-white/80 font-mono text-xs whitespace-nowrap">${row.startDate}</td>
+            <td class="py-3.5 px-4 text-white/80 font-mono text-xs whitespace-nowrap">${row.finishDate}</td>
+            <td class="py-3.5 px-4 text-white/85 whitespace-nowrap">${row.usage}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${payBadgeStyle}">${payText}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${row.status}</span>
+                  <span class="text-[11px] font-mono text-white/75">${row.progressPercent}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-sunset via-pool to-white transition-all duration-500" style="width: ${row.progressPercent}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-white/80 text-xs max-w-[200px]">${row.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ========================================================================
+     * 5. 委託申請表單互動、動態加購計算與安全 Discord 中繼管道送出
+     * ========================================================================
+     */
+    function initCommissionForm() {
+      const itemSelect = document.getElementById("form-item-type");
+      const usageSelect = document.getElementById("form-usage-type");
+      const paymentSelect = document.getElementById("form-payment-method");
+
+      // 填入委託品項選單
+      itemSelect.innerHTML = SITE_CONFIG.commissionItems.map(item =>
+        `<option value="${item.id}" data-price="${item.price}" class="text-slate-900">${item.name}（NT$ ${item.price.toLocaleString()} 起）</option>`
+      ).join("");
+
+      // 填入使用用途選單
+      usageSelect.innerHTML = SITE_CONFIG.licenses.map(lic =>
+        `<option value="${lic.id}" data-multiplier="${lic.multiplier}" class="text-slate-900">${lic.name}（×${lic.multiplier.toFixed(1)}）</option>`
+      ).join("");
+
+      // 填入付款方式選單（讀取 SITE_CONFIG.paymentMethods）
+      paymentSelect.innerHTML = SITE_CONFIG.paymentMethods.map(method =>
+        `<option value="${method}" class="text-slate-900">${method}</option>`
+      ).join("");
+
+      itemSelect.addEventListener("change", () => {
+        renderFormAddonsForItem(itemSelect.value);
+        updateCommissionEstimate();
+      });
+      usageSelect.addEventListener("change", updateCommissionEstimate);
+
+      renderFormAddonsForItem(itemSelect.value);
+      updateCommissionEstimate();
+
+      // 表單送出處理
+      document.getElementById("commission-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msgBox = document.getElementById("form-validation-msg");
+        msgBox.classList.add("hidden");
+
+        const agreeTos = document.getElementById("form-agree-tos").checked;
+        const clientName = document.getElementById("form-client-name").value.trim();
+        const clientContact = document.getElementById("form-client-contact").value.trim();
+        const description = document.getElementById("form-description").value.trim();
+
+        if (!agreeTos) {
+          msgBox.textContent = "請先勾選確認「我已詳細閱讀並同意上述委託須知與授權規範」。";
+          msgBox.classList.remove("hidden");
+          document.getElementById("form-agree-tos").focus();
+          return;
+        }
+
+        if (!clientName || !clientContact || !description) {
+          msgBox.textContent = "請完整填寫必填欄位：委託人稱呼／暱稱、聯絡方式、角色與設定說明。";
+          msgBox.classList.remove("hidden");
+          return;
+        }
+
+        const itemLabel = itemSelect.options[itemSelect.selectedIndex].text.split("（")[0];
+        const usageLabel = usageSelect.options[usageSelect.selectedIndex].text.split("（")[0];
+        const paymentLabel = paymentSelect.value;
+        const publicPerm = document.getElementById("form-public-permission").value;
+        const deadline = document.getElementById("form-deadline").value.trim() || "無特殊指定";
+        const notes = document.getElementById("form-notes").value.trim() || "無";
+        const estimatedTotal = document.getElementById("calc-total-price").textContent;
+
+        const checkedAddons = Array.from(document.querySelectorAll(".form-addon-cb:checked")).map(cb => cb.dataset.name);
+        const addonsText = checkedAddons.length > 0 ? checkedAddons.join("、") : "無加購";
+
+        const summaryLines = [
+          "【之七 - 委託申請單】",
+          `■ 委託人稱呼／暱稱：${clientName}`,
+          `■ 聯絡方式：${clientContact}`,
+          `■ 委託品項：${itemLabel}`,
+          `■ 加購項目：${addonsText}`,
+          `■ 使用用途：${usageLabel}`,
+          `■ 付款方式：${paymentLabel}`,
+          `■ 是否公開繪製：${publicPerm}`,
+          `■ 期望交期／檔期：${deadline}`,
+          `■ 系統試算預估：NT$ ${estimatedTotal}`,
+          `■ 其他備註：${notes}`,
+          `■ 角色與設定說明：\n${description}`
+        ].join("\n");
+
+        document.getElementById("preview-summary-text").textContent = summaryLines;
+
+        // 純前端立即產生明細；若設定了 GAS 中繼網址則同步背景轉發至 Discord 與試算表，未設定則以一鍵複製明細為主
+        const hasGasRelay = Boolean(SITE_CONFIG.integrations.discordRelayGasUrl && SITE_CONFIG.integrations.discordRelayGasUrl.trim());
+        if (SITE_CONFIG.integrations.autoCopyOnSubmit) {
+          copyTextToClipboard(summaryLines, "委託申請明細");
+        }
+
+        // 透過安全 Google Apps Script 中繼管道發送至 Discord 頻道（隱藏 Webhook 網址）
+        const submitBtn = document.getElementById("form-submit-btn");
+        if (hasGasRelay) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 正在安全傳送至 Discord...`;
+
+          const sentOk = await dispatchSecureDiscordRelay({
+            clientName,
+            clientContact,
+            itemLabel,
+            addonsText,
+            usageLabel,
+            paymentLabel,
+            publicPerm,
+            deadline,
+            estimatedTotal,
+            notes,
+            description,
+            summaryText: summaryLines
+          });
+
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<i class="fa-regular fa-paper-plane"></i> 送出委託申請`;
+
+          if (sentOk) {
+            document.getElementById("preview-modal-title").textContent = "委託申請已安全傳送至 Discord！";
+            document.getElementById("preview-modal-desc").textContent = "已透過安全中繼轉發至繪師 Discord 頻道（並同步記錄），同時備份明細供您一鍵複製。";
+          } else {
+            document.getElementById("preview-modal-title").textContent = "中繼傳送失敗，請改用一鍵複製明細私訊";
+            document.getElementById("preview-modal-desc").textContent = "已為您產生完整委託申請明細，請點擊「一鍵複製委託明細」後透過 Discord 或 Email 傳送。";
+          }
+        } else {
+          document.getElementById("preview-modal-title").textContent = "純前端明細已產生";
+          document.getElementById("preview-modal-desc").textContent = "您可點擊下方「一鍵複製委託明細」按鈕複製內容，再貼上至 Discord 或 Email 傳送給之七。";
+        }
+
+        document.getElementById("commission-preview-modal").classList.remove("hidden");
+      });
+    }
+
+    function resetCommissionForm() {
+      const form = document.getElementById("commission-form");
+      if (form) form.reset();
+      const msgBox = document.getElementById("form-validation-msg");
+      if (msgBox) msgBox.classList.add("hidden");
+      const itemSelect = document.getElementById("form-item-type");
+      if (itemSelect) {
+        renderFormAddonsForItem(itemSelect.value);
+      }
+      updateCommissionEstimate();
+      showToast("已清空委託表單");
+    }
+
+    function renderFormAddonsForItem(itemId) {
+      const itemObj = getCommissionItemById(itemId);
+      const container = document.getElementById("form-addons-container");
+      if (!itemObj || !itemObj.addons || itemObj.addons.length === 0) {
+        container.innerHTML = `<p class="text-xs text-white/60">此項目無額外預設加購選項</p>`;
+        return;
+      }
+      container.innerHTML = itemObj.addons.map(addon => `
+        <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 cursor-pointer transition">
+          <div class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              value="${addon.price}"
+              data-name="${addon.name}"
+              onchange="updateCommissionEstimate()"
+              class="form-addon-cb w-4 h-4 rounded accent-sunset cursor-pointer"
+            />
+            <span class="text-xs text-white">${addon.name}</span>
+          </div>
+          <span class="text-xs font-bold text-sunset shrink-0">+NT$${addon.price}</span>
+        </label>
+      `).join("");
+    }
+
+    function updateCommissionEstimate() {
+      const itemSelect = document.getElementById("form-item-type");
+      const usageSelect = document.getElementById("form-usage-type");
+
+      const basePrice = Number(itemSelect.options[itemSelect.selectedIndex].dataset.price || 0);
+      const multiplier = Number(usageSelect.options[usageSelect.selectedIndex].dataset.multiplier || 1);
+
+      let addonsSum = 0;
+      document.querySelectorAll(".form-addon-cb:checked").forEach(cb => {
+        addonsSum += Number(cb.value || 0);
+      });
+
+      const total = Math.round((basePrice + addonsSum) * multiplier);
+
+      document.getElementById("calc-base-price").textContent = `NT$ ${basePrice.toLocaleString()}`;
+      document.getElementById("calc-addons-price").textContent = `+ NT$ ${addonsSum.toLocaleString()}`;
+      document.getElementById("calc-multiplier").textContent = `× ${multiplier.toFixed(1)}`;
+      document.getElementById("calc-total-price").textContent = total.toLocaleString();
+    }
+
+    // 透過 Google Apps Script 安全中繼管道轉發至 Discord Webhook（前端不直接暴露 Discord Webhook URL）
+    async function dispatchSecureDiscordRelay(payload) {
+      try {
+        const endpoint = (SITE_CONFIG.integrations.discordRelayGasUrl || "").trim();
+        if (!endpoint) return false;
+
+        // 驗證是否為合法的 Google Apps Script Web App 網址
+        const parsedUrl = new URL(endpoint);
+        if (parsedUrl.protocol !== "https:") return false;
+
+        await fetch(parsedUrl.toString(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            ...payload,
+            submittedAt: new Date().toISOString()
+          })
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function closePreviewModal() {
+      document.getElementById("commission-preview-modal").classList.add("hidden");
+    }
+
+    function copyCommissionSummary() {
+      const text = document.getElementById("preview-summary-text").textContent;
+      copyTextToClipboard(text, "委託申請明細");
+    }
+
+    /**
+     * ========================================================================
+     * 共用剪貼簿與浮動提示工具
+     * ========================================================================
+     */
+    function copyTextToClipboard(text, label) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(`已複製${label}！`);
+      } catch (e) {
+        showToast("複製失敗，請手動選取內容複製");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+  </script>
+</body>
+</html>
