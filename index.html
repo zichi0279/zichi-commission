@@ -349,13 +349,12 @@
             <div id="hero-slideshow-stage" class="relative w-full flex-1 min-h-[245px] sm:min-h-[300px] overflow-hidden">
               <!-- 由 JS 動態渲染輪放作品 -->
             </div>
-
-         <!-- 輪播外層容器需加上 group 類別，讓桌面版在滑鼠移入時顯示按鈕 -->
+<!-- 輪播外層容器加上 group，滑鼠移入時才顯示按鈕 -->
 <div class="group relative w-full h-80 overflow-hidden rounded-3xl">
   <!-- 輪播內容區 -->
   <div id="hero-slideshow-stage" class="w-full h-full"></div>
 
-  <!-- 左側中間按鈕：圓角方形 (rounded-xl)、半透明 (hero-translucent-btn)、滑鼠移入顯示 -->
+  <!-- 左側中間切換按鈕 -->
   <button
     type="button"
     onclick="stepHeroSlide(-1)"
@@ -365,7 +364,7 @@
     <i class="fa-solid fa-chevron-left text-xs"></i>
   </button>
 
-  <!-- 右側中間按鈕：圓角方形 (rounded-xl)、半透明 (hero-translucent-btn)、滑鼠移入顯示 -->
+  <!-- 右側中間切換按鈕 -->
   <button
     type="button"
     onclick="stepHeroSlide(1)"
