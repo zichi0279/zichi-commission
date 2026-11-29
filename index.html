@@ -350,24 +350,31 @@
               <!-- 由 JS 動態渲染輪放作品 -->
             </div>
 
-            <!-- 輪放左右切換按鈕 -->
-            <button
-              type="button"
-              onclick="stepHeroSlide(-1)"
-              aria-label="上一張輪放作品"
-              class="hero-translucent-btn w-9 h-9 rounded-full flex items-center justify-center absolute top-4 left-4 z-20"
-            >
-              <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <button
-              type="button"
-              onclick="stepHeroSlide(1)"
-              aria-label="下一張輪放作品"
-              class="hero-translucent-btn w-9 h-9 rounded-full flex items-center justify-center absolute top-4 right-4 z-20"
-            >
-              <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
-          </div>
+         <!-- 輪播外層容器需加上 group 類別，讓桌面版在滑鼠移入時顯示按鈕 -->
+<div class="group relative w-full h-80 overflow-hidden rounded-3xl">
+  <!-- 輪播內容區 -->
+  <div id="hero-slideshow-stage" class="w-full h-full"></div>
+
+  <!-- 左側中間按鈕：圓角方形 (rounded-xl)、半透明 (hero-translucent-btn)、滑鼠移入顯示 -->
+  <button
+    type="button"
+    onclick="stepHeroSlide(-1)"
+    aria-label="上一張輪放作品"
+    class="hero-translucent-btn w-10 h-10 rounded-xl flex items-center justify-center shadow-lg absolute top-1/2 -translate-y-1/2 left-4 z-20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+  >
+    <i class="fa-solid fa-chevron-left text-xs"></i>
+  </button>
+
+  <!-- 右側中間按鈕：圓角方形 (rounded-xl)、半透明 (hero-translucent-btn)、滑鼠移入顯示 -->
+  <button
+    type="button"
+    onclick="stepHeroSlide(1)"
+    aria-label="下一張輪放作品"
+    class="hero-translucent-btn w-10 h-10 rounded-xl flex items-center justify-center shadow-lg absolute top-1/2 -translate-y-1/2 right-4 z-20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+  >
+    <i class="fa-solid fa-chevron-right text-xs"></i>
+  </button>
+</div>
 
           <!-- 右下方：左側正方形頭像 + 右側名稱、社群列、個人介紹與委託申請（無塊狀外框） -->
           <div class="px-2 py-3 sm:px-3 sm:py-4 shrink-0 flex items-center min-h-[224px] sm:min-h-[256px]">
@@ -1138,7 +1145,7 @@
       },
       artist: {
         name: "之七",
-        statusText: "開放接單中",
+        statusText: "委託開放",
         intro: "日系插畫與角色委託繪師，擅長夕陽暖橘與深海池水交錯的夢核、池核光影氛圍，以及角色神情、服裝層次與敘事細節描繪。歡迎原創角色（OC）、實況／VTuber 視覺、雙人互動插畫與 Q 版立繪委託，期待與您一起把腦海中的畫面化為完整作品。",
         logoUrl: "",
         bannerUrl: "",
