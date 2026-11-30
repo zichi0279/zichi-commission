@@ -389,8 +389,8 @@
 
         <!-- 右側：上方「作品輪放」＋ 下方「頭像／名稱／社群／介紹與我要委託」＋ 置中版權行 -->
         <div class="flex-1 min-w-0 flex flex-col gap-5 p-3 sm:p-6">
-          <div id="hero-slideshow-container" class="hidden lg:flex group glass-surface rounded-3xl overflow-hidden shadow-2xl relative flex-col justify-between flex-1 min-h-[240px] sm:min-h-[350px] touch-pan-y">
-            <div id="hero-slideshow-stage" class="relative w-full flex-1 min-h-[220px] sm:min-h-[300px] overflow-hidden">
+          <div id="hero-slideshow-container" class="hidden lg:flex group glass-surface rounded-3xl overflow-hidden shadow-2xl relative flex-col justify-between shrink-0 h-[530px] touch-pan-y">
+            <div id="hero-slideshow-stage" class="relative w-full h-full overflow-hidden">
               <!-- 由 JS 動態渲染輪放作品 -->
             </div>
 
@@ -1072,10 +1072,10 @@
   <!-- ========================================================================
        價目項目詳情 Modal
        ======================================================================== -->
-  <div id="pricing-detail-modal" class="fixed inset-0 z-50 hidden bg-deepsea/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-    <div class="glass-surface rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/35">
+  <div id="pricing-detail-modal" class="fixed inset-0 z-50 hidden bg-deepsea/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="glass-surface rounded-3xl max-w-7xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-white/35">
       <div class="relative bg-deepsea/65">
-        <div id="pmodal-gallery-stage" class="w-full h-64 sm:h-[460px] md:h-[520px] flex items-center justify-center overflow-hidden relative">
+        <div id="pmodal-gallery-stage" class="w-full h-[55vh] sm:h-[74vh] flex items-center justify-center overflow-hidden relative">
           <!-- 大尺寸展示主圖由 JS 渲染 -->
         </div>
         <button type="button" onclick="closePricingDetailModal()" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-deepsea/80 hover:bg-sunset text-white flex items-center justify-center border border-white/30 shadow-lg transition" aria-label="關閉詳情">
@@ -1127,10 +1127,31 @@
   <!-- ========================================================================
        燈箱 Modal：檢視作品大圖與詳細說明
        ======================================================================== -->
-  <div id="artwork-lightbox" class="fixed inset-0 z-50 hidden bg-deepsea/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-surface rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/30">
-      <div id="lightbox-visual" class="w-full h-60 sm:h-96 flex items-center justify-center relative overflow-hidden">
-        <!-- 大圖或 SVG 佔位圖 -->
+  <div id="artwork-lightbox" class="fixed inset-0 z-50 hidden bg-deepsea/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-3">
+    <div class="glass-surface rounded-3xl max-w-7xl w-full max-h-[97vh] overflow-y-auto shadow-2xl border border-white/30">
+      <div class="relative bg-deepsea/60">
+        <div id="lightbox-visual" class="w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative overflow-hidden">
+          <!-- 大圖或 SVG 佔位圖 -->
+        </div>
+        <button
+          type="button"
+          onclick="stepLightbox(-1)"
+          aria-label="上一張作品"
+          class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 left-2.5 sm:left-5 z-20"
+        >
+          <i class="fa-solid fa-chevron-left text-base sm:text-xl pointer-events-none"></i>
+        </button>
+        <button
+          type="button"
+          onclick="stepLightbox(1)"
+          aria-label="下一張作品"
+          class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-5 z-20"
+        >
+          <i class="fa-solid fa-chevron-right text-base sm:text-xl pointer-events-none"></i>
+        </button>
+        <span id="lightbox-counter" class="absolute bottom-3 right-3 sm:bottom-4 sm:right-5 z-20 px-3.5 py-1 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-mono font-bold text-white shadow">
+          1 / 1
+        </span>
       </div>
       <div class="p-5 sm:p-6 space-y-3">
         <div class="flex items-start justify-between gap-4">
@@ -1146,11 +1167,21 @@
           </button>
         </div>
         <p id="lightbox-desc" class="text-sm text-white/85 leading-relaxed"></p>
-        <div class="pt-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-white/75 border-t border-white/15">
+        <div class="pt-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-white/75 border-t border-white/15">
           <span id="lightbox-spec"></span>
-          <a href="#/commission" data-route="/commission" onclick="closeLightbox()" class="text-sunset font-bold hover:underline">
-            委託同類型品項 ➔
-          </a>
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="stepLightbox(-1)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-chevron-left text-[11px]"></i> 上一張
+              </button>
+              <button type="button" onclick="stepLightbox(1)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold transition inline-flex items-center gap-1.5">
+                下一張 <i class="fa-solid fa-chevron-right text-[11px]"></i>
+              </button>
+            </div>
+            <a href="#/commission" data-route="/commission" onclick="closeLightbox()" class="text-sunset font-bold hover:underline">
+              委託同類型品項 ➔
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1278,12 +1309,26 @@
           galleryImages: [
             { commissioner: "模特：之七", url: "https://i.imgur.com/wJbQ8gc.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
             { commissioner: "模特：淑芬", url: "https://i.imgur.com/wtCYI1s.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
-            { commissioner: "模特：雪月(x@Yuzuki_O1O9)", url: "https://i.imgur.com/ExKoqUx.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
-            { commissioner: "模特：提比蘇", url: "https://i.imgur.com/IBg9XOK.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
-            { commissioner: "模特：雪月×微笑", url: "https://i.imgur.com/DfZSZcI.gif", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
-            { commissioner: "模特：雪月×講話", url: "https://i.imgur.com/KkSr5M6.gif", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
-            { commissioner: "模特：提比蘇×閉嘴", url: "https://i.imgur.com/vWz5SJd.gif", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
-            { commissioner: "模特：提比蘇×耳聾", url: "https://i.imgur.com/pk7t8PR.gif", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" }
+            {
+              commissioner: "模特：雪月(x@Yuzuki_O1O9)",
+              url: "https://i.imgur.com/ExKoqUx.jpg",
+              variants: [
+                { label: "雪月(x@Yuzuki_O1O9)", url: "https://i.imgur.com/ExKoqUx.jpg" },
+                { label: "雪月×微笑", url: "https://i.imgur.com/DfZSZcI.gif" },
+                { label: "雪月×講話", url: "https://i.imgur.com/KkSr5M6.gif" }
+              ],
+              gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+            },
+            {
+              commissioner: "模特：提比蘇",
+              url: "https://i.imgur.com/IBg9XOK.jpg",
+              variants: [
+                { label: "提比蘇", url: "https://i.imgur.com/IBg9XOK.jpg" },
+                { label: "提比蘇×閉嘴", url: "https://i.imgur.com/vWz5SJd.gif" },
+                { label: "提比蘇×耳聾", url: "https://i.imgur.com/pk7t8PR.gif" }
+              ],
+              gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+            }
           ],
           addons: [
             { id: "discord_jump_upgrade_dyn", name: "升級動態四件組", price: 200 },
@@ -1373,7 +1418,12 @@
           turnaround: "7 ~ 14 天",
           description: "表符驚喜包委託項目，適合聊天室與社群互動使用的表情表符組合。",
           galleryImages: [
-            { commissioner: "委託人：海月汐 (@kurage_shio)", url: "", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "夢向個人贈圖 (2024)", url: "https://i.imgur.com/TJYmZh6.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/Y0gHXyy.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/3SGIsMW.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/FKb3vRi.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/6agDACD.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/XEYPHoi.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" }
           ],
           addons: [
             { id: "emote_pack_extra", name: "追加表符數量", price: 300 }
@@ -1495,72 +1545,387 @@
       portfolio: [
         {
           id: 101,
-          title: "黃昏深水區的回聲",
-          categoryId: "bust",
+          title: "個人作品 藍點滴汽球",
+          categoryId: "full_illustration",
           year: "2026",
-          spec: "2200 × 2600 px ｜ 個人委託",
-          desc: "以夕陽暖橘與深海藍交錯的光影呈現角色半身構圖，強調水面折射的透明感與柔和空氣感。",
-          imageUrl: "",
+          spec: "全身插圖 ｜ 2026",
+          desc: "",
+          imageUrl: "https://i.imgur.com/J6zC15q.jpg",
           gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
         },
         {
           id: 102,
-          title: "玻璃溫室與潮汐",
-          categoryId: "gradient_qq",
-          year: "2025",
-          spec: "2000 × 2000 px ｜ 個人委託",
-          desc: "漸層光影 Q 版構圖，著重色彩過渡與神情刻畫。",
-          imageUrl: "",
+          title: "夢向雙人委託",
+          categoryId: "full_illustration",
+          year: "2022",
+          spec: "全身插圖 ｜ 2022",
+          desc: "",
+          imageUrl: "https://i.imgur.com/dDFAvXR.jpg",
           gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
         },
         {
           id: 103,
-          title: "午後水波光影半身",
+          title: "夢向雙人委託",
           categoryId: "halfbody",
-          year: "2026",
-          spec: "2400 × 3200 px ｜ 個人委託",
-          desc: "半身插圖姿態與光影細節描繪，搭配透明水波紋理背景。",
-          imageUrl: "",
+          year: "2024",
+          spec: "半身插圖 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/IVK5iRm.jpg",
           gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
         },
         {
           id: 104,
-          title: "藍調泳池畔的旅人",
-          categoryId: "fullbody",
-          year: "2026",
-          spec: "2500 × 4200 px ｜ 個人委託",
-          desc: "原創角色全身立繪設計，包含多層次服裝細節與透明去背 PNG 檔案交付。",
-          imageUrl: "",
+          title: "原創個人委託",
+          categoryId: "full_illustration",
+          year: "2022",
+          spec: "全身插圖 ｜ 2022",
+          desc: "",
+          imageUrl: "https://i.imgur.com/uxEulgM.jpg",
+          heroObjectPosition: "center 18%",
           gradient: "from-[#66BAB7] to-[#005CAF]"
         },
         {
           id: 105,
-          title: "深海時計觀測者",
-          categoryId: "full_illustration",
+          title: "夢向雙人委託",
+          categoryId: "halfbody",
           year: "2025",
-          spec: "2400 × 4000 px ｜ 全身插圖",
-          desc: "完整呈現角色全身構圖、服飾材質與環境氛圍。",
-          imageUrl: "",
+          spec: "半身插圖 ｜ 2025",
+          desc: "",
+          imageUrl: "https://i.imgur.com/6EGbnjr.jpg",
           gradient: "from-[#005CAF] to-[#66BAB7]"
         },
         {
           id: 106,
-          title: "夏末午後的無聲約定",
-          categoryId: "snack_time",
-          year: "2026",
-          spec: "3840 × 2400 px ｜ 點心時間",
-          desc: "點心時間主題創作，描繪輕鬆可愛的氛圍與光影。",
-          imageUrl: "",
+          title: "夢向雙人委託",
+          categoryId: "halfbody",
+          year: "2025",
+          spec: "半身插圖 ｜ 2025",
+          desc: "",
+          imageUrl: "https://i.imgur.com/Q2v9zmv.jpg",
           gradient: "from-[#FB9966] to-[#66BAB7]"
         },
         {
           id: 107,
-          title: "泳圈漂浮日常 Q 版",
+          title: "夢向個人贈圖",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/TJYmZh6.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 108,
+          title: "夢向雙人委託",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/Y0gHXyy.jpg",
+          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+        },
+        {
+          id: 109,
+          title: "夢向雙人委託",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/3SGIsMW.jpg",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 110,
+          title: "夢向雙人委託",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/FKb3vRi.jpg",
+          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 111,
+          title: "夢向雙人委託",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/6agDACD.jpg",
+          gradient: "from-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 112,
+          title: "夢向雙人委託",
+          categoryId: "emote_pack",
+          year: "2024",
+          spec: "表符驚喜包 ｜ 2024",
+          desc: "",
+          imageUrl: "https://i.imgur.com/XEYPHoi.jpg",
+          gradient: "from-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 201,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "ant_smile",
+          year: "",
+          spec: "螞蟻微笑",
+          desc: "",
+          imageUrl: "https://i.imgur.com/jyKaVpH.jpg",
+          gradient: "from-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 202,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "truck_stare",
+          year: "",
+          spec: "卡車凝視",
+          desc: "",
+          imageUrl: "https://i.imgur.com/Qr6LSIV.jpg",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 203,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "alien_huh",
+          year: "",
+          spec: "外星人HUH",
+          desc: "",
+          imageUrl: "https://i.imgur.com/wegEyAj.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 204,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "what_did_you_say",
+          year: "",
+          spec: "你說什麼？",
+          desc: "",
+          imageUrl: "https://i.imgur.com/pqJAH1W.jpg",
+          gradient: "from-[#FB9966] to-[#66BAB7]"
+        },
+        {
+          id: 205,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "papu_clown",
+          year: "",
+          spec: "叭噗小丑",
+          desc: "",
+          imageUrl: "https://i.imgur.com/2kzgL4n.jpg",
+          gradient: "from-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 206,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "yuck_short",
+          year: "",
+          spec: "矮噁",
+          desc: "",
+          imageUrl: "https://i.imgur.com/HnzH08T.jpg",
+          gradient: "from-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 207,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "italian_gesture",
+          year: "",
+          spec: "義大利手勢",
+          desc: "",
+          imageUrl: "https://i.imgur.com/3W9VzyD.jpg",
+          gradient: "from-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 208,
+          title: "模特：劉小魚(X@Fish_Liu6)",
+          categoryId: "italian_gesture",
+          year: "",
+          spec: "義大利手勢",
+          desc: "",
+          imageUrl: "https://i.imgur.com/0lTEEMH.jpg",
+          gradient: "from-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 209,
+          title: "模特：雪月(X@Yuzuki_O1O9)",
+          categoryId: "no_way_triple",
+          year: "",
+          spec: "我不要！！！",
+          desc: "",
+          imageUrl: "https://i.imgur.com/vRg4vn7.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 210,
+          title: "模特：祈(之七家看板娘)",
+          categoryId: "heart_potato",
+          year: "",
+          spec: "愛心馬鈴薯",
+          desc: "",
+          imageUrl: "https://i.imgur.com/MgsP29R.jpg",
+          gradient: "from-[#FB9966] to-[#66BAB7]"
+        },
+        {
+          id: 211,
+          title: "模特：緣(之七家看板郎)",
+          categoryId: "heart_potato",
+          year: "",
+          spec: "愛心馬鈴薯",
+          desc: "",
+          imageUrl: "https://i.imgur.com/M0yqBon.jpg",
+          gradient: "from-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 212,
+          title: "模特：Wish The Whale(X@@wishthewhale)",
+          categoryId: "heart_potato",
+          year: "",
+          spec: "愛心馬鈴薯",
+          desc: "",
+          imageUrl: "https://i.imgur.com/X2HoK1c.jpg",
+          gradient: "from-[#FB9966] to-[#66BAB7]"
+        },
+        {
+          id: 213,
+          title: "模特：Wish The Whale(X@@wishthewhale)",
+          categoryId: "heart_potato",
+          year: "",
+          spec: "愛心馬鈴薯",
+          desc: "",
+          imageUrl: "https://i.imgur.com/phKGrOQ.jpg",
+          gradient: "from-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 301,
+          title: "FB點圖：夜季",
+          categoryId: "gradient_qq",
+          year: "",
+          spec: "漸層QQ",
+          desc: "",
+          imageUrl: "https://i.imgur.com/63b4ook.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 302,
+          title: "FB點圖：Pika羅",
+          categoryId: "gradient_qq",
+          year: "",
+          spec: "漸層QQ",
+          desc: "",
+          imageUrl: "https://i.imgur.com/8UFb8t3.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 303,
+          title: "FB點圖：Pika羅",
+          categoryId: "gradient_qq",
+          year: "",
+          spec: "漸層QQ",
+          desc: "",
+          imageUrl: "https://i.imgur.com/X2ds50H.jpg",
+          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+        },
+        {
+          id: 304,
+          title: "FB點圖：狗排",
+          categoryId: "gradient_qq",
+          year: "",
+          spec: "漸層QQ",
+          desc: "",
+          imageUrl: "https://i.imgur.com/HPi8ewg.jpg",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 305,
+          title: "模特：李哲凱x宇文哲楷",
+          categoryId: "nsfw_qq",
+          year: "",
+          spec: "瑟瑟QQ ｜ R18",
+          desc: "",
+          isR18: true,
+          imageUrl: "https://i.imgur.com/WSQwRPC.jpg",
+          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
+        },
+        {
+          id: 306,
+          title: "FB點圖：葉阿碳",
+          categoryId: "nsfw_qq",
+          year: "",
+          spec: "瑟瑟QQ ｜ R18",
+          desc: "",
+          isR18: true,
+          imageUrl: "https://i.imgur.com/CO8pwOx.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 307,
+          title: "FB點圖：阿寰",
+          categoryId: "nsfw_qq",
+          year: "",
+          spec: "瑟瑟QQ ｜ R18",
+          desc: "",
+          isR18: true,
+          imageUrl: "https://i.imgur.com/TRlff8g.jpg",
+          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+        },
+        {
+          id: 308,
+          title: "FB點圖：淑芬",
+          categoryId: "nsfw_qq",
+          year: "",
+          spec: "瑟瑟QQ ｜ R18",
+          desc: "",
+          isR18: true,
+          imageUrl: "https://i.imgur.com/W6vJo6y.jpg",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 309,
+          title: "模特：之七",
           categoryId: "blink_discord_jump",
-          year: "2026",
-          spec: "2000 × 2000 px ｜ Discord跳跳",
-          desc: "2000×2000px 畫布規格，適合 Discord 互動使用的跳跳四件組。",
-          imageUrl: "",
+          year: "",
+          spec: "【眨眨眼】Discord跳跳",
+          desc: "",
+          imageUrl: "https://i.imgur.com/wJbQ8gc.jpg",
+          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+        },
+        {
+          id: 310,
+          title: "模特：淑芬",
+          categoryId: "blink_discord_jump",
+          year: "",
+          spec: "【眨眨眼】Discord跳跳",
+          desc: "",
+          imageUrl: "https://i.imgur.com/wtCYI1s.jpg",
+          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
+        },
+        {
+          id: 311,
+          title: "模特：雪月(x@Yuzuki_O1O9)",
+          categoryId: "blink_discord_jump",
+          year: "",
+          spec: "【眨眨眼】Discord跳跳",
+          desc: "",
+          imageUrl: "https://i.imgur.com/ExKoqUx.jpg",
+          galleryVariants: [
+            { label: "雪月(x@Yuzuki_O1O9)", url: "https://i.imgur.com/ExKoqUx.jpg" },
+            { label: "雪月×微笑", url: "https://i.imgur.com/DfZSZcI.gif" },
+            { label: "雪月×講話", url: "https://i.imgur.com/KkSr5M6.gif" }
+          ],
+          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
+        },
+        {
+          id: 312,
+          title: "模特：提比蘇",
+          categoryId: "blink_discord_jump",
+          year: "",
+          spec: "【眨眨眼】Discord跳跳",
+          desc: "",
+          imageUrl: "https://i.imgur.com/IBg9XOK.jpg",
+          galleryVariants: [
+            { label: "提比蘇", url: "https://i.imgur.com/IBg9XOK.jpg" },
+            { label: "提比蘇×閉嘴", url: "https://i.imgur.com/vWz5SJd.gif" },
+            { label: "提比蘇×耳聾", url: "https://i.imgur.com/pk7t8PR.gif" }
+          ],
           gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
         }
       ],
@@ -1670,8 +2035,11 @@
 
     let currentRoute = "/";
     let activePortfolioCategory = "all";
+    let activeLightboxArtId = null;
+    let activeLightboxVariantIndex = 0;
     let activePricingCategory = "all";
     let activePricingModalItemId = SITE_CONFIG.commissionItems[0].id;
+    let activePricingVariantIndex = 0;
     let activeTosPageIndex = 0;
     let activeQueueList = [...SITE_CONFIG.queueData];
     let currentQueueStatusFilter = "all";
@@ -1717,6 +2085,8 @@
           if (mobileMenu) mobileMenu.classList.toggle("hidden");
         });
       }
+
+      initLightboxNavigation();
     });
 
     function getRouteFromHash() {
@@ -1742,64 +2112,144 @@
       currentRoute = normalizedRoute;
       const targetViewId = routeMap[normalizedRoute];
 
-      document.querySelectorAll(".route-view").forEach(el => el.classList.remove("active"));
-      const activeView = document.getElementById(targetViewId);
-      if (activeView) activeView.classList.add("active");
-
-      document.querySelectorAll(".nav-item").forEach(link => {
-        if (link.dataset.route === normalizedRoute) {
-          link.classList.add("bg-white/25", "text-white", "font-bold", "shadow-sm");
-        } else {
-          link.classList.remove("bg-white/25", "text-white", "font-bold", "shadow-sm");
-        }
+      document.querySelectorAll(".route-view").forEach(view => {
+        view.classList.toggle("active", view.id === targetViewId);
       });
 
-      if (syncUrlHash) {
-        try {
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, "", "#" + normalizedRoute);
-          } else {
-            window.location.hash = normalizedRoute;
-          }
-        } catch (err) {
-          // 沙盒環境下忽略網址列變更
-        }
-      }
+      document.querySelectorAll(".nav-item").forEach(link => {
+        const isCurrent = link.getAttribute("data-route") === normalizedRoute;
+        link.classList.toggle("bg-white/20", isCurrent);
+        link.classList.toggle("text-white", isCurrent);
+        link.classList.toggle("font-bold", isCurrent);
+      });
 
       const mobileMenu = document.getElementById("mobile-menu");
       if (mobileMenu) mobileMenu.classList.add("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
 
-    function scrollToSection(sectionId) {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (syncUrlHash) {
+        try {
+          const desiredHash = `#${normalizedRoute}`;
+          if (window.location.hash !== desiredHash) {
+            window.location.hash = desiredHash;
+          }
+        } catch (_) {
+          // 忽略受限環境的 hash 設定限制
+        }
       }
+
+      if (normalizedRoute === "/queue" && SITE_CONFIG.integrations.googleSheetCsvUrl) {
+        syncQueueFromGoogleSheet();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderBrandLogo() {
       const logoBox = document.getElementById("site-logo-box");
       if (!logoBox) return;
-      logoBox.className = "w-14 h-14 sm:w-16 sm:h-16 overflow-hidden flex items-center justify-center group-hover:scale-105 transition";
-      if (SITE_CONFIG.artist.logoUrl) {
-        logoBox.innerHTML = `<img src="${SITE_CONFIG.artist.logoUrl}" alt="${SITE_CONFIG.artist.name} Logo" class="w-full h-full object-contain" onerror="this.style.display='none';" />`;
+      const logoUrl = SITE_CONFIG.artist.logoUrl;
+      if (logoUrl) {
+        logoBox.innerHTML = `<img src="${logoUrl}" alt="${SITE_CONFIG.artist.name}" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="hidden w-full h-full rounded-2xl bg-gradient-to-br from-sunset via-pool to-deepsea text-white font-serif font-bold text-lg items-center justify-center">之</span>`;
       } else {
-        logoBox.innerHTML = `
-          <svg viewBox="0 0 40 40" class="w-full h-full">
-            <defs>
-              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FB9966" />
-                <stop offset="50%" stop-color="#66BAB7" />
-                <stop offset="100%" stop-color="#005CAF" />
-              </linearGradient>
-            </defs>
-            <rect width="40" height="40" fill="url(#logoGrad)" />
-            <circle cx="20" cy="14" r="6" fill="#FFF8F0" opacity="0.9" />
-            <path d="M0 25 Q10 21 20 25 T40 25 L40 40 L0 40 Z" fill="#005CAF" opacity="0.45" />
+        logoBox.innerHTML = `<span class="w-full h-full rounded-2xl bg-gradient-to-br from-sunset via-pool to-deepsea text-white font-serif font-bold text-lg flex items-center justify-center">之</span>`;
+      }
+    }
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openLightbox(artId, variantIndex = 0) {
+      const visibleList = getVisiblePortfolioList();
+      const poolList = visibleList.some(item => item.id === artId) ? visibleList : SITE_CONFIG.portfolio;
+      const currentIndex = poolList.findIndex(item => item.id === artId);
+      const art = currentIndex !== -1 ? poolList[currentIndex] : SITE_CONFIG.portfolio.find(item => item.id === artId);
+      if (!art) return;
+      activeLightboxArtId = art.id;
+      const variants = Array.isArray(art.galleryVariants) && art.galleryVariants.length > 0
+        ? art.galleryVariants
+        : [{ label: art.title, url: art.imageUrl }];
+      const safeVarIndex = Math.min(Math.max(variantIndex, 0), variants.length - 1);
+      activeLightboxVariantIndex = safeVarIndex;
+      const activeVariant = variants[safeVarIndex];
+      const activeMediaUrl = activeVariant && activeVariant.url ? activeVariant.url : art.imageUrl;
+
+      const parentItem = getCommissionItemById(art.categoryId);
+      const isR18Item = Boolean(art.isR18 || art.categoryId === "nsfw_qq");
+      const lbBlurClass = isR18Item
+        ? "r18-target-media blur-2xl scale-105 transition duration-500"
+        : "transition duration-500";
+      const lbR18Overlay = isR18Item
+        ? `<div class="r18-overlay-shield absolute inset-0 bg-deepsea/55 backdrop-blur-md transition duration-500 flex flex-col items-center justify-center p-4 text-center cursor-pointer">
+             <span class="px-4 py-1.5 rounded-full bg-sunset text-white text-xs sm:text-sm font-mono font-bold tracking-wider shadow-lg pointer-events-none">R18 警告 · 限 18 歲以上</span>
+             <span class="text-xs sm:text-sm text-white/95 mt-2 font-medium pointer-events-none">點擊畫面即可解除霧面查看</span>
+           </div>`
+        : "";
+
+      const variantSwitcherHtml = variants.length > 1
+        ? `<div onclick="event.stopPropagation();" class="absolute bottom-3 left-3 sm:bottom-4 sm:left-5 z-20 flex flex-wrap items-center gap-1.5 bg-deepsea/80 backdrop-blur-md border border-white/25 p-1.5 rounded-2xl shadow">
+             ${variants.map((v, vIdx) => `
+               <button
+                 type="button"
+                 onclick="openLightbox(${art.id}, ${vIdx})"
+                 class="px-2.5 py-1 rounded-xl text-xs font-medium transition ${
+                   vIdx === safeVarIndex ? "bg-sunset text-white font-bold shadow" : "text-white/85 hover:bg-white/15"
+                 }"
+               >${v.label}</button>
+             `).join("")}
+           </div>`
+        : "";
+
+      const visualEl = document.getElementById("lightbox-visual");
+      if (activeMediaUrl) {
+        visualEl.className = "w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-deepsea/60 p-1 sm:p-2 cursor-pointer overflow-hidden";
+        visualEl.innerHTML = `<img src="${activeMediaUrl}" alt="${art.title}" class="max-h-full max-w-full object-contain select-none ${lbBlurClass}" onerror="this.style.display='none';" />${lbR18Overlay}${variantSwitcherHtml}`;
+      } else {
+        visualEl.className = `w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-gradient-to-br ${art.gradient} cursor-pointer overflow-hidden`;
+        visualEl.innerHTML = `
+          <svg viewBox="0 0 240 180" class="w-72 sm:w-96 h-56 sm:h-72 ${lbBlurClass}">
+            <circle cx="120" cy="68" r="38" fill="#FFFFFF" opacity="0.22" />
+            <circle cx="120" cy="68" r="22" fill="#FFF5EB" opacity="0.85" />
+            <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
+            <path d="M10 152 Q65 135 120 152 T230 152 L230 180 L10 180 Z" fill="#FFFFFF" opacity="0.28" />
           </svg>
+          ${lbR18Overlay}
+          ${variantSwitcherHtml}
         `;
       }
+
+      if (isR18Item && visualEl) {
+        const shield = visualEl.querySelector(".r18-overlay-shield");
+        const media = visualEl.querySelector(".r18-target-media");
+        if (shield && media) {
+          shield.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            shield.remove();
+            media.classList.remove("blur-2xl", "scale-105");
+            media.classList.add("blur-none", "scale-100");
+          });
+        }
+      }
+
+      const counterEl = document.getElementById("lightbox-counter");
+      if (counterEl) {
+        const displayIdx = currentIndex !== -1 ? currentIndex + 1 : 1;
+        counterEl.textContent = `${displayIdx} / ${poolList.length}`;
+      }
+
+      document.getElementById("lightbox-category").textContent = parentItem ? parentItem.name : "委託作品";
+      document.getElementById("lightbox-year").textContent = `完成年份：${art.year}`;
+      document.getElementById("lightbox-title").textContent = art.title;
+      const lightboxDescEl = document.getElementById("lightbox-desc");
+      if (lightboxDescEl) {
+        lightboxDescEl.textContent = art.desc || "";
+        lightboxDescEl.classList.toggle("hidden", !art.desc);
+      }
+      document.getElementById("lightbox-spec").textContent = art.spec;
+      document.getElementById("artwork-lightbox").classList.remove("hidden");
     }
 
     function renderHomeHeroAndProfile() {
@@ -1973,8 +2423,9 @@
       const stage = document.getElementById("hero-slideshow-stage");
       if (!stage) return;
 
+      const objectPosStyle = art.heroObjectPosition ? `style="object-position: ${art.heroObjectPosition};"` : "";
       const visualContent = art.imageUrl
-        ? `<img src="${art.imageUrl}" alt="${art.title}" class="w-full h-full object-cover" onerror="this.style.display='none';" />`
+        ? `<img src="${art.imageUrl}" alt="${art.title}" ${objectPosStyle} class="w-full h-full object-cover" onerror="this.style.display='none';" />`
         : `<div class="w-full h-full bg-gradient-to-br ${art.gradient} flex items-center justify-center">
              <svg viewBox="0 0 320 200" class="w-56 h-36 sm:w-80 sm:h-52 opacity-90">
                <circle cx="160" cy="75" r="40" fill="#FFFFFF" opacity="0.22" />
@@ -2059,15 +2510,55 @@
           portfolioGrid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-white/75">此分類目前尚無展示作品，可至價目表查看委託項目。</div>`;
           return;
         }
-        portfolioGrid.innerHTML = list.map(art => `
-          <div onclick="openLightbox(${art.id})" class="group cursor-pointer glass-card rounded-2xl overflow-hidden flex flex-col">
-            ${createArtVisualHTML(art, "h-52 sm:h-60")}
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center">
-              <h3 class="font-serif text-base sm:text-lg font-bold text-white group-hover:text-sunset transition">${art.title}</h3>
-              <p class="text-xs sm:text-sm text-white/85 mt-2 leading-relaxed">${art.desc}</p>
+        portfolioGrid.innerHTML = list.map(art => {
+          const itemObj = getCommissionItemById(art.categoryId);
+          const itemLabel = itemObj ? itemObj.name : "委託作品";
+          const isR18Item = Boolean(art.isR18 || art.categoryId === "nsfw_qq");
+          const blurImgClass = isR18Item
+            ? "blur-xl scale-105 transition duration-500"
+            : "group-hover:scale-105 transition duration-500";
+          const r18OverlayHtml = isR18Item
+            ? `<div class="absolute inset-0 bg-deepsea/55 backdrop-blur-md flex flex-col items-center justify-center p-3 text-center pointer-events-none">
+                 <span class="px-3 py-1 rounded-full bg-sunset text-white text-xs font-mono font-bold tracking-wider shadow">R18 警告</span>
+                 <span class="text-[11px] text-white/95 mt-1.5 font-medium">十八禁內容 · 點擊開啟後解除霧面查看</span>
+               </div>`
+            : "";
+
+          const cardVisualHtml = art.imageUrl
+            ? `<div class="h-52 sm:h-60 w-full relative overflow-hidden bg-deepsea/50">
+                 <img src="${art.imageUrl}" alt="${art.title}" class="w-full h-full object-cover ${blurImgClass}" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                 <div class="hidden w-full h-full bg-gradient-to-br ${art.gradient || "from-sunset via-pool to-deepsea"} items-center justify-center ${blurImgClass}">
+                   <svg viewBox="0 0 240 160" class="w-40 h-28 opacity-90">
+                     <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
+                     <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
+                     <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
+                   </svg>
+                 </div>
+                 ${r18OverlayHtml}
+               </div>`
+            : `<div class="h-52 sm:h-60 w-full relative overflow-hidden bg-gradient-to-br ${art.gradient || "from-sunset via-pool to-deepsea"} flex items-center justify-center ${blurImgClass}">
+                 <svg viewBox="0 0 240 160" class="w-44 h-32 opacity-90">
+                   <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
+                   <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
+                   <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
+                   <path d="M15 134 Q68 120 120 134 T225 134 L225 160 L15 160 Z" fill="#FFFFFF" opacity="0.24" />
+                 </svg>
+                 ${r18OverlayHtml}
+               </div>`;
+
+          return `
+            <div onclick="openLightbox(${art.id})" class="group cursor-pointer glass-card rounded-2xl overflow-hidden flex flex-col">
+              ${cardVisualHtml}
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sunset/35 border border-sunset/70 text-white font-bold">${itemLabel}</span>
+                  <span class="text-white/75 font-mono">${art.year}</span>
+                </div>
+                <h3 class="font-serif text-base sm:text-lg font-bold text-white group-hover:text-sunset transition">${art.title}</h3>
+              </div>
             </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
     }
 
@@ -2110,33 +2601,74 @@
       }
     }
 
-    function openLightbox(artId) {
-      const art = SITE_CONFIG.portfolio.find(item => item.id === artId);
-      if (!art) return;
-      const parentItem = getCommissionItemById(art.categoryId);
+    function getVisiblePortfolioList() {
+      if (activePortfolioCategory === "all") return SITE_CONFIG.portfolio;
+      const allowedItemIds = new Set(
+        SITE_CONFIG.commissionItems
+          .filter(item => item.category === activePortfolioCategory)
+          .map(item => item.id)
+      );
+      const filtered = SITE_CONFIG.portfolio.filter(art => allowedItemIds.has(art.categoryId));
+      return filtered.length > 0 ? filtered : SITE_CONFIG.portfolio;
+    }
 
+    function stepLightbox(delta) {
+      const list = getVisiblePortfolioList();
+      if (!list || list.length === 0) return;
+      const currentIdx = list.findIndex(item => item.id === activeLightboxArtId);
+      const baseIdx = currentIdx === -1 ? 0 : currentIdx;
+      const nextIdx = (baseIdx + delta + list.length) % list.length;
+      openLightbox(list[nextIdx].id);
+    }
+
+    function initLightboxNavigation() {
+      const lightbox = document.getElementById("artwork-lightbox");
       const visualEl = document.getElementById("lightbox-visual");
-      if (art.imageUrl) {
-        visualEl.className = "w-full h-60 sm:h-96 flex items-center justify-center relative bg-deepsea/60";
-        visualEl.innerHTML = `<img src="${art.imageUrl}" alt="${art.title}" class="max-h-full max-w-full object-contain" onerror="this.style.display='none';" />`;
-      } else {
-        visualEl.className = `w-full h-60 sm:h-96 flex items-center justify-center relative bg-gradient-to-br ${art.gradient}`;
-        visualEl.innerHTML = `
-          <svg viewBox="0 0 240 180" class="w-52 sm:w-60 h-40 sm:h-48">
-            <circle cx="120" cy="68" r="38" fill="#FFFFFF" opacity="0.22" />
-            <circle cx="120" cy="68" r="22" fill="#FFF5EB" opacity="0.85" />
-            <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
-            <path d="M10 152 Q65 135 120 152 T230 152 L230 180 L10 180 Z" fill="#FFFFFF" opacity="0.28" />
-          </svg>
-        `;
+      if (!lightbox || lightbox.dataset.navBound) return;
+      lightbox.dataset.navBound = "true";
+
+      if (visualEl) {
+        visualEl.addEventListener("click", (e) => {
+          const rect = visualEl.getBoundingClientRect();
+          const clickRatio = (e.clientX - rect.left) / rect.width;
+          stepLightbox(clickRatio < 0.3 ? -1 : 1);
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        visualEl.addEventListener("touchstart", (e) => {
+          if (!e.touches || e.touches.length === 0) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        visualEl.addEventListener("touchend", (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            e.preventDefault();
+            stepLightbox(dx < 0 ? 1 : -1);
+          }
+        });
       }
 
-      document.getElementById("lightbox-category").textContent = parentItem ? parentItem.name : "委託作品";
-      document.getElementById("lightbox-year").textContent = `完成年份：${art.year}`;
-      document.getElementById("lightbox-title").textContent = art.title;
-      document.getElementById("lightbox-desc").textContent = art.desc;
-      document.getElementById("lightbox-spec").textContent = art.spec;
-      document.getElementById("artwork-lightbox").classList.remove("hidden");
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.classList.contains("hidden")) return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepLightbox(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepLightbox(1);
+        } else if (e.key === "Escape") {
+          closeLightbox();
+        }
+      });
     }
 
     function closeLightbox() {
@@ -2241,10 +2773,13 @@
           const previewImg = (item.galleryImages && item.galleryImages[0]) || { gradient: "from-sunset via-pool to-deepsea", url: "" };
           const isBlurredItem = item.id === "nsfw_qq";
           const blurImgClass = isBlurredItem
-            ? "blur-xl scale-105 group-hover:blur-none group-hover:scale-100 transition duration-500"
+            ? "blur-xl scale-105 transition duration-500"
             : "group-hover:scale-105 transition duration-500";
           const blurOverlayHtml = isBlurredItem
-            ? `<div class="absolute inset-0 bg-deepsea/35 backdrop-blur-md group-hover:opacity-0 group-hover:backdrop-blur-none transition duration-500 pointer-events-none"></div>`
+            ? `<div class="absolute inset-0 bg-deepsea/55 backdrop-blur-md flex flex-col items-center justify-center p-3 text-center pointer-events-none">
+                 <span class="px-3 py-1 rounded-full bg-sunset text-white text-xs font-mono font-bold tracking-wider shadow">R18 警告</span>
+                 <span class="text-[11px] text-white/95 mt-1.5 font-medium">十八禁內容 · 點擊開啟後解除霧面查看</span>
+               </div>`
             : "";
 
           const thumbVisual = previewImg.url
@@ -2260,7 +2795,7 @@
           return `
             <div onclick="openPricingDetailModal('${item.id}')" class="group cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
               <div>
-                <div class="h-44 sm:h-48 relative overflow-hidden bg-deepsea/50">
+                <div class="h-56 sm:h-64 relative overflow-hidden bg-deepsea/50">
                   ${thumbVisual}
                   <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-deepsea/75 backdrop-blur-md border border-white/25 text-xs font-medium text-white">
                     點擊查看大圖與詳情
@@ -2343,54 +2878,88 @@
       document.getElementById("pmodal-price").textContent = `NT$ ${item.price.toLocaleString()} 起`;
       document.getElementById("pmodal-description").textContent = item.description;
 
-      document.getElementById("pmodal-meta-badges").innerHTML = `
-        <span class="px-3 py-1 rounded-full bg-white/15 text-white"><i class="fa-regular fa-clock mr-1.5 text-pool"></i>預計工期：${item.turnaround}</span>
-      `;
+      const metaBadges = document.getElementById("pmodal-meta-badges");
+      if (metaBadges) {
+        metaBadges.innerHTML = `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white/90">預計工期：${item.turnaround}</span>`;
+      }
 
-      document.getElementById("pmodal-addons-list").innerHTML = item.addons && item.addons.length > 0
-        ? item.addons.map(addon => `
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/20 flex items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm text-white font-medium">${addon.name}</span>
-              <span class="text-xs sm:text-sm font-bold text-sunset shrink-0">+ NT$ ${addon.price.toLocaleString()}</span>
+      const addonsList = document.getElementById("pmodal-addons-list");
+      if (addonsList) {
+        if (Array.isArray(item.addons) && item.addons.length > 0) {
+          addonsList.innerHTML = item.addons.map(addon => `
+            <div class="p-3 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="text-white">${addon.name}</span>
+              <span class="font-bold text-sunset shrink-0">+ NT$ ${Number(addon.price || 0).toLocaleString()}</span>
             </div>
-          `).join("")
-        : `<div class="col-span-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white/75">此項目無額外預設加購選項</div>`;
-
-      renderPricingModalGallery(item, 0);
+          `).join("");
+        } else {
+          addonsList.innerHTML = `<p class="text-xs text-white/65 col-span-full">此項目目前無額外加購選項</p>`;
+        }
+      }
 
       const applyBtn = document.getElementById("pmodal-apply-btn");
-      applyBtn.onclick = () => {
-        closePricingDetailModal();
-        jumpToCommissionWithItem(item.id);
-      };
+      if (applyBtn) {
+        applyBtn.onclick = () => {
+          closePricingDetailModal();
+          jumpToCommissionWithItem(item.id);
+        };
+      }
 
-      document.getElementById("pricing-detail-modal").classList.remove("hidden");
+      renderPricingModalGallery(item.id, 0, 0);
+      const modalEl = document.getElementById("pricing-detail-modal");
+      if (modalEl) modalEl.classList.remove("hidden");
     }
 
-    function renderPricingModalGallery(itemOrId, activeIndex = 0) {
+    function renderPricingModalGallery(itemOrId, activeIndex = 0, variantIndex = 0) {
       const item = typeof itemOrId === "string"
         ? getCommissionItemById(itemOrId)
         : (itemOrId || getCommissionItemById(activePricingModalItemId));
       const images = item.galleryImages || [];
       const safeIndex = images.length > 0 ? Math.min(Math.max(activeIndex, 0), images.length - 1) : 0;
       const currentImg = images[safeIndex] || { commissioner: item.name, url: "", gradient: "from-sunset via-pool to-deepsea" };
+      const variants = Array.isArray(currentImg.variants) && currentImg.variants.length > 0
+        ? currentImg.variants
+        : [{ label: currentImg.commissioner, url: currentImg.url }];
+      const safeVarIndex = Math.min(Math.max(variantIndex, 0), variants.length - 1);
+      const activeVariant = variants[safeVarIndex];
+      const activeMediaUrl = activeVariant && activeVariant.url ? activeVariant.url : currentImg.url;
+      activePricingVariantIndex = safeVarIndex;
+
       const stage = document.getElementById("pmodal-gallery-stage");
       const isBlurredItem = item.id === "nsfw_qq";
       const modalBlurClass = isBlurredItem
-        ? "blur-2xl scale-105 hover:blur-none hover:scale-100 transition duration-500"
+        ? "r18-modal-media blur-2xl scale-105 transition duration-500"
         : "transition duration-500";
       const modalBlurOverlay = isBlurredItem
-        ? `<div class="absolute inset-0 bg-deepsea/35 backdrop-blur-md hover:opacity-0 hover:backdrop-blur-none transition duration-500 pointer-events-none"></div>`
+        ? `<div class="r18-modal-shield absolute inset-0 bg-deepsea/55 backdrop-blur-md transition duration-500 flex flex-col items-center justify-center p-4 text-center cursor-pointer">
+             <span class="px-4 py-1.5 rounded-full bg-sunset text-white text-xs sm:text-sm font-mono font-bold tracking-wider shadow-lg pointer-events-none">R18 警告 · 限 18 歲以上</span>
+             <span class="text-xs sm:text-sm text-white/95 mt-2 font-medium pointer-events-none">點擊畫面即可解除霧面查看</span>
+           </div>`
         : "";
 
-      if (currentImg.url) {
+      const variantChipsHtml = variants.length > 1
+        ? `<div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex flex-wrap items-center gap-1.5 bg-deepsea/80 backdrop-blur-md border border-white/25 p-1.5 rounded-2xl shadow">
+             ${variants.map((v, vIdx) => `
+               <button
+                 type="button"
+                 onclick="renderPricingModalGallery('${item.id}', ${safeIndex}, ${vIdx})"
+                 class="px-2.5 py-1 rounded-xl text-xs font-medium transition ${
+                   vIdx === safeVarIndex ? "bg-sunset text-white font-bold shadow" : "text-white/85 hover:bg-white/15"
+                 }"
+               >${v.label}</button>
+             `).join("")}
+           </div>`
+        : "";
+
+      if (activeMediaUrl) {
         stage.innerHTML = `
           <div class="w-full h-full flex items-center justify-center relative overflow-hidden">
-            <img src="${currentImg.url}" alt="${currentImg.commissioner}" class="w-full h-full object-contain ${modalBlurClass}" onerror="this.style.display='none';" />
+            <img src="${activeMediaUrl}" alt="${currentImg.commissioner}" class="w-full h-full object-contain ${modalBlurClass}" onerror="this.style.display='none';" />
             ${modalBlurOverlay}
             <span class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 px-3.5 py-1.5 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-white shadow pointer-events-none">
               ${currentImg.commissioner}
             </span>
+            ${variantChipsHtml}
           </div>
         `;
       } else {
@@ -2407,8 +2976,22 @@
             <span class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 px-3.5 py-1.5 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-white shadow pointer-events-none">
               ${currentImg.commissioner}
             </span>
+            ${variantChipsHtml}
           </div>
         `;
+      }
+
+      if (isBlurredItem && stage) {
+        const modalShield = stage.querySelector(".r18-modal-shield");
+        const modalMedia = stage.querySelector(".r18-modal-media");
+        if (modalShield && modalMedia) {
+          modalShield.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            modalShield.remove();
+            modalMedia.classList.remove("blur-2xl", "scale-105");
+            modalMedia.classList.add("blur-none", "scale-100");
+          });
+        }
       }
 
       const thumbsEl = document.getElementById("pmodal-gallery-thumbs");
