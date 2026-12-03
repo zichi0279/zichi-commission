@@ -306,51 +306,33 @@
        ======================================================================== -->
   <header class="sticky top-0 z-40 glass-surface border-b border-white/20">
     <div class="w-full px-4 sm:px-8 h-16 flex items-center justify-between">
-      <!-- 品牌識別 -->
       <a href="#/" data-route="/" aria-label="返回首頁" class="flex items-center gap-3 group min-h-[44px]">
         <div id="site-logo-box" class="w-14 h-14 sm:w-16 sm:h-16 overflow-hidden flex items-center justify-center group-hover:scale-105 transition">
-          <!-- 由 JS 渲染 Logo 或預設三色幾何水波徽章 -->
+          <!-- 由 JS 渲染 Logo -->
         </div>
       </a>
 
-      <!-- 桌面版導覽連結 -->
       <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
-        <a href="#/" data-route="/" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
-          首頁
-        </a>
-        <a href="#/portfolio" data-route="/portfolio" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
-          作品展示
-        </a>
-        <a href="#/terms" data-route="/terms" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
-          委託須知
-        </a>
-        <a href="#/pricing" data-route="/pricing" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
-          價目表
-        </a>
-        <a href="#/queue" data-route="/queue" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">
-          排單查詢
-        </a>
-        <a href="#/commission" data-route="/commission" class="nav-item ml-2 px-4 py-2 rounded-full btn-pool-gradient text-white font-bold shadow-md border border-white/30">
-          我要委託
-        </a>
+        <a href="#/" data-route="/" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">首頁</a>
+        <a href="#/portfolio" data-route="/portfolio" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">作品展示</a>
+        <a href="#/terms" data-route="/terms" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">委託須知</a>
+        <a href="#/pricing" data-route="/pricing" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">價目表</a>
+        <a href="#/queue" data-route="/queue" class="nav-item px-3.5 py-2 rounded-full transition text-white/85 hover:text-white hover:bg-white/15">排單查詢</a>
+        <a href="#/commission" data-route="/commission" class="nav-item ml-2 px-4 py-2 rounded-full btn-pool-gradient text-white font-bold shadow-md border border-white/30">我要委託</a>
       </nav>
 
-      <!-- 手機版選單開關 -->
       <button type="button" id="mobile-menu-toggle" class="md:hidden p-3 rounded-xl text-white hover:bg-white/15 transition min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="切換選單">
         <i class="fa-solid fa-bars text-xl"></i>
       </button>
     </div>
 
-    <!-- 手機版折疊導覽 -->
     <div id="mobile-menu" class="hidden md:hidden glass-surface border-t border-white/20 px-4 pt-2 pb-4 space-y-1.5">
       <a href="#/" data-route="/" class="nav-item block py-3 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">首頁</a>
       <a href="#/portfolio" data-route="/portfolio" class="nav-item block py-3 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">作品展示</a>
       <a href="#/terms" data-route="/terms" class="nav-item block py-3 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">委託須知</a>
       <a href="#/pricing" data-route="/pricing" class="nav-item block py-3 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">價目表</a>
       <a href="#/queue" data-route="/queue" class="nav-item block py-3 px-4 rounded-xl text-white/90 hover:bg-white/15 font-medium">排單查詢</a>
-      <a href="#/commission" data-route="/commission" class="block py-3 px-4 rounded-xl btn-pool-gradient text-white text-center font-bold mt-2 shadow">
-        我要委託
-      </a>
+      <a href="#/commission" data-route="/commission" class="block py-3 px-4 rounded-xl btn-pool-gradient text-white text-center font-bold mt-2 shadow">我要委託</a>
     </div>
   </header>
 
@@ -359,37 +341,26 @@
        ======================================================================== -->
   <main class="relative z-10 w-full max-w-full px-3 sm:px-6 py-4 sm:py-6">
 
-    <!-- =====================================================================
-         分頁 1：首頁 (#/)
-         ===================================================================== -->
+    <!-- 分頁 1：首頁 (#/) -->
     <section id="view-home" class="route-view active">
       <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-4 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
-        <!-- 左側：直向主視覺 + 下半部半透明四個主要按鈕 -->
         <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 flex flex-col mobile-banner-quarter relative">
           <div id="hero-banner-box" class="w-full h-full flex-1 relative overflow-hidden bg-gradient-to-b from-sunset via-pool to-deepsea">
             <!-- 由 JS 渲染左側主視覺 -->
           </div>
           <div class="hidden lg:flex absolute inset-x-0 bottom-6 sm:bottom-12 z-20 items-end justify-center px-4 sm:px-5 pointer-events-none">
             <div class="flex flex-col items-center gap-3.5 w-auto pointer-events-auto">
-              <a href="#/portfolio" data-route="/portfolio" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">
-                作品展示
-              </a>
-              <a href="#/terms" data-route="/terms" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">
-                委託須知
-              </a>
-              <a href="#/pricing" data-route="/pricing" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">
-                價目表
-              </a>
-              <a href="#/queue" data-route="/queue" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">
-                排單查詢
-              </a>
+              <a href="#/portfolio" data-route="/portfolio" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">作品展示</a>
+              <a href="#/terms" data-route="/terms" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">委託須知</a>
+              <a href="#/pricing" data-route="/pricing" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">價目表</a>
+              <a href="#/queue" data-route="/queue" class="hero-translucent-btn py-3 px-7 rounded-2xl text-center text-base font-bold tracking-wider min-w-[148px]">排單查詢</a>
             </div>
           </div>
         </aside>
 
         <!-- 右側：上方「作品輪放」＋ 下方「頭像／名稱／社群／介紹與我要委託」＋ 置中版權行 -->
-        <div class="flex-1 min-w-0 flex flex-col gap-5 p-3 sm:p-6">
-          <div id="hero-slideshow-container" class="hidden lg:flex group glass-surface rounded-3xl overflow-hidden shadow-2xl relative flex-col justify-between shrink-0 h-[530px] touch-pan-y">
+        <div class="flex-1 min-w-0 flex flex-col justify-between gap-1.5 p-2 sm:p-3 lg:h-[calc(100vh-4rem)]">
+          <div id="hero-slideshow-container" class="hidden lg:flex group glass-surface rounded-3xl overflow-hidden shadow-2xl relative flex-col justify-between flex-1 min-h-[280px] max-h-[580px] xl:max-h-[640px] touch-pan-y">
             <div id="hero-slideshow-stage" class="relative w-full h-full overflow-hidden">
               <!-- 由 JS 動態渲染輪放作品 -->
             </div>
@@ -413,20 +384,18 @@
             </button>
           </div>
 
-          <div class="px-2 py-3 sm:px-3 sm:py-4 shrink-0 flex items-center min-h-[224px] sm:min-h-[256px]">
-            <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 sm:gap-7 w-full">
-              <div id="artist-avatar-box" class="w-36 h-36 sm:w-52 sm:h-52 shrink-0 overflow-hidden flex items-center justify-center rounded-3xl border border-white/25 shadow-xl">
+          <div class="px-2 py-1 sm:px-3 sm:py-1.5 shrink-0 flex items-center min-h-[152px] lg:min-h-[164px] xl:min-h-[178px]">
+            <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 w-full">
+              <div id="artist-avatar-box" class="w-32 h-32 sm:w-40 sm:h-40 xl:w-48 xl:h-48 shrink-0 overflow-hidden flex items-center justify-center rounded-3xl border border-white/25 shadow-xl">
                 <!-- 由 JS 渲染頭像 -->
               </div>
 
-              <div class="flex-1 w-full space-y-2.5 text-center sm:text-left">
+              <div class="flex-1 w-full space-y-1 xl:space-y-1.5 text-center sm:text-left">
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                  <h1 id="artist-name" class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white drop-shadow">
-                    之七
-                  </h1>
+                  <h1 id="artist-name" class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white drop-shadow">之七</h1>
                   <span id="artist-status-badge" class="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-pool/35 text-white border border-pool/75 shadow-[0_0_16px_rgba(102,186,183,0.45)]">
                     <span class="w-2 h-2 rounded-full bg-sunset animate-ping"></span>
-                    <span id="artist-status-text">開放接單中</span>
+                    <span id="artist-status-text">委託開放！</span>
                   </span>
                 </div>
 
@@ -434,11 +403,11 @@
                   <!-- 由 JS 渲染 -->
                 </div>
 
-                <div class="pt-2.5 border-t border-white/15 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                  <p id="artist-intro-text" class="text-base sm:text-lg text-white/85 leading-relaxed whitespace-pre-line max-w-3xl">
+                <div class="pt-2 border-t border-white/15 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+                  <p id="artist-intro-text" class="text-xs sm:text-sm text-white/85 leading-snug whitespace-pre-line max-w-xl">
                     <!-- 由 JS 渲染介紹文字 -->
                   </p>
-                  <a href="#/commission" data-route="/commission" class="py-3 px-6 rounded-2xl btn-pool-gradient border border-white/40 shadow-lg text-sm sm:text-base font-bold text-white shrink-0 inline-flex items-center justify-center gap-2 self-center xl:self-auto w-full sm:w-auto">
+                  <a href="#/commission" data-route="/commission" class="py-2.5 px-5 rounded-2xl btn-pool-gradient border border-white/40 shadow-lg text-xs sm:text-sm font-bold text-white shrink-0 inline-flex items-center justify-center gap-2 self-center xl:self-auto w-full sm:w-auto">
                     <i class="fa-regular fa-paper-plane"></i> 我要委託
                   </a>
                 </div>
@@ -446,28 +415,21 @@
             </div>
           </div>
 
-          <footer class="site-copyright-footer pt-2 text-center text-[11px] font-mono tracking-wider text-white/65 select-none">
+          <footer class="site-copyright-footer text-center text-[11px] font-mono tracking-wider text-white/65 select-none shrink-0">
             © 2026 <span class="copyright-artist-name">之七Zichi</span> · All Rights Reserved.
           </footer>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         分頁 2：作品展示 (#/portfolio)
-         ===================================================================== -->
+    <!-- 分頁 2：作品展示 (#/portfolio) -->
     <section id="view-portfolio" class="route-view">
       <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-4 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
         <div class="flex-1 min-w-0 p-3 sm:p-6 order-2 lg:order-1 flex flex-col justify-between">
           <div class="glass-surface rounded-3xl p-4 sm:p-8 space-y-6">
-            <div id="portfolio-active-item-banner" class="hidden glass-card rounded-2xl p-4 border border-sunset/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <!-- 由 JS 動態顯示目前篩選的委託項目資訊 -->
-            </div>
-            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
-              <!-- 由 JS 動態渲染作品卡片 -->
-            </div>
+            <div id="portfolio-active-item-banner" class="hidden glass-card rounded-2xl p-4 border border-sunset/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
           </div>
-
           <footer class="site-copyright-footer mt-5 text-center text-[11px] font-mono tracking-wider text-white/65 select-none">
             © 2026 <span class="copyright-artist-name">之七Zichi</span> · All Rights Reserved.
           </footer>
@@ -476,9 +438,7 @@
         <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-4 sm:px-8 pt-4 pb-5 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-4 sm:gap-5 order-1 lg:order-2">
           <div class="flex flex-col items-start lg:items-end">
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
-              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">
-                作品展示
-              </h1>
+              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">作品展示</h1>
               <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
                 精選委託成品與個人創作，點擊任一作品可放大檢視細節與委託規格。
               </p>
@@ -486,10 +446,7 @@
           </div>
 
           <div class="space-y-3 pt-1 flex flex-col items-center w-full">
-            <div id="portfolio-filter-bar" class="flex flex-wrap lg:flex-col items-center justify-center gap-2 sm:gap-3 w-full lg:max-w-[200px]">
-              <!-- 由 JS 動態生成分類按鈕 -->
-            </div>
-
+            <div id="portfolio-filter-bar" class="flex flex-wrap lg:flex-col items-center justify-center gap-2 sm:gap-3 w-full lg:max-w-[200px]"></div>
             <a href="#/commission" data-route="/commission" class="w-full max-w-[240px] lg:max-w-[200px] py-3 px-6 rounded-2xl btn-pool-gradient text-white text-center text-sm sm:text-base font-bold tracking-wider shadow border border-white/30 inline-flex items-center justify-center gap-2">
               <i class="fa-regular fa-paper-plane"></i> 我要委託
             </a>
@@ -498,18 +455,13 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         分頁 3：價目表 (#/pricing)
-         ===================================================================== -->
+    <!-- 分頁 3：價目表 (#/pricing) -->
     <section id="view-pricing" class="route-view">
       <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-4 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
         <div class="flex-1 min-w-0 p-3 sm:p-6 order-2 lg:order-1 flex flex-col justify-between">
           <div class="glass-surface rounded-3xl p-4 sm:p-8 space-y-6">
-            <div id="pricing-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
-              <!-- 由 JS 動態渲染價目卡片 -->
-            </div>
+            <div id="pricing-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
           </div>
-
           <footer class="site-copyright-footer mt-5 text-center text-[11px] font-mono tracking-wider text-white/65 select-none">
             © 2026 <span class="copyright-artist-name">之七Zichi</span> · All Rights Reserved.
           </footer>
@@ -518,9 +470,7 @@
         <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-4 sm:px-8 pt-4 pb-5 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-4 sm:gap-5 order-1 lg:order-2">
           <div class="flex flex-col items-start lg:items-end">
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
-              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">
-                價目表
-              </h1>
+              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">價目表</h1>
               <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
                 點擊任一委託項目可查看大圖成品展示、項目說明與專屬加購選項。
               </p>
@@ -529,21 +479,11 @@
 
           <div class="space-y-3 pt-1 flex flex-col items-center w-full">
             <div id="pricing-category-bar" class="flex flex-wrap lg:flex-col items-center justify-center gap-2 sm:gap-3 w-full lg:max-w-[200px]">
-              <button type="button" onclick="renderPricingCards('all')" data-pricing-cat="all" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider bg-white text-deepsea font-bold shadow text-center transition lg:w-full">
-                全部項目
-              </button>
-              <button type="button" onclick="renderPricingCards('chibi')" data-pricing-cat="chibi" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">
-                Q版項目
-              </button>
-              <button type="button" onclick="renderPricingCards('regular')" data-pricing-cat="regular" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">
-                正比項目
-              </button>
-              <button type="button" onclick="renderPricingCards('surprise')" data-pricing-cat="surprise" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">
-                驚喜包項目
-              </button>
-              <button type="button" onclick="renderPricingCards('emote')" data-pricing-cat="emote" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">
-                表情貼項目
-              </button>
+              <button type="button" onclick="renderPricingCards('all')" data-pricing-cat="all" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider bg-white text-deepsea font-bold shadow text-center transition lg:w-full">全部項目</button>
+              <button type="button" onclick="renderPricingCards('chibi')" data-pricing-cat="chibi" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">Q版項目</button>
+              <button type="button" onclick="renderPricingCards('regular')" data-pricing-cat="regular" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">正比項目</button>
+              <button type="button" onclick="renderPricingCards('surprise')" data-pricing-cat="surprise" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">驚喜包項目</button>
+              <button type="button" onclick="renderPricingCards('emote')" data-pricing-cat="emote" class="pricing-cat-btn py-2.5 lg:py-3 px-4 lg:px-6 rounded-2xl text-xs sm:text-base tracking-wider glass-card text-white font-bold text-center transition lg:w-full">表情貼項目</button>
             </div>
 
             <a href="#/commission" data-route="/commission" class="w-full max-w-[240px] lg:max-w-[200px] py-3 px-6 rounded-2xl btn-pool-gradient text-white text-center text-sm sm:text-base font-bold tracking-wider shadow border border-white/30 inline-flex items-center justify-center gap-2">
@@ -554,14 +494,11 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         分頁 4：委託須知 (#/terms)
-         ===================================================================== -->
+    <!-- 分頁 4：委託須知 (#/terms) -->
     <section id="view-terms" class="route-view">
       <div class="flex flex-col lg:flex-row lg:items-stretch -mx-3 sm:-mx-6 -my-4 sm:-my-6 lg:min-h-[calc(100vh-4rem)]">
         <div class="flex-1 min-w-0 p-3 sm:p-6 order-2 lg:order-1 flex flex-col justify-between">
           <div class="glass-surface rounded-3xl p-4 sm:p-8 space-y-10">
-            <!-- 委託須知（翻頁式公告） -->
             <div id="sec-tos" class="space-y-5 scroll-mt-24">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-3.5">
                 <h2 class="font-serif text-xl sm:text-2xl font-bold text-white flex items-center gap-3">
@@ -569,42 +506,26 @@
                   <span>委託前請注意</span>
                 </h2>
                 <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onclick="renderTosPagedView(activeTosPageIndex - 1)"
-                    aria-label="上一則委託前請注意"
-                    class="w-11 h-11 rounded-xl glass-card hover:bg-white/25 text-white flex items-center justify-center transition"
-                  >
+                  <button type="button" onclick="renderTosPagedView(activeTosPageIndex - 1)" aria-label="上一則委託前請注意" class="w-11 h-11 rounded-xl glass-card hover:bg-white/25 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-left text-sm"></i>
                   </button>
                   <span id="tos-page-indicator" class="text-xs sm:text-sm font-mono font-bold text-white/90 px-2">1 / 4</span>
-                  <button
-                    type="button"
-                    onclick="renderTosPagedView(activeTosPageIndex + 1)"
-                    aria-label="下一則委託前請注意"
-                    class="w-11 h-11 rounded-xl glass-card hover:bg-white/25 text-white flex items-center justify-center transition"
-                  >
+                  <button type="button" onclick="renderTosPagedView(activeTosPageIndex + 1)" aria-label="下一則委託前請注意" class="w-11 h-11 rounded-xl glass-card hover:bg-white/25 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-right text-sm"></i>
                   </button>
                 </div>
               </div>
-              <div id="tos-list-container" class="space-y-4">
-                <!-- 由 JS 動態渲染當前翻頁注意事項 -->
-              </div>
+              <div id="tos-list-container" class="space-y-4"></div>
             </div>
 
-            <!-- 委託流程 -->
             <div id="sec-process" class="space-y-4 scroll-mt-24">
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-white border-b border-white/20 pb-3 flex items-center gap-3">
                 <span class="w-1.5 h-6 sm:h-7 rounded-full bg-pool shrink-0 shadow-[0_0_12px_rgba(102,186,183,0.55)]" aria-hidden="true"></span>
                 <span>委託流程</span>
               </h2>
-              <div id="process-steps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- 由 JS 動態渲染 -->
-              </div>
+              <div id="process-steps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
 
-            <!-- 付款方式 -->
             <div id="sec-payment" class="space-y-4 scroll-mt-24">
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-white border-b border-white/20 pb-3 flex items-center gap-3">
                 <span class="w-1.5 h-6 sm:h-7 rounded-full bg-sunset shrink-0 shadow-[0_0_12px_rgba(251,153,102,0.55)]" aria-hidden="true"></span>
@@ -615,26 +536,20 @@
               </div>
             </div>
 
-            <!-- 委託授權 -->
             <div id="sec-license" class="space-y-4 scroll-mt-24">
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-white border-b border-white/20 pb-3 flex items-center gap-3">
                 <span class="w-1.5 h-6 sm:h-7 rounded-full bg-pool shrink-0 shadow-[0_0_12px_rgba(102,186,183,0.55)]" aria-hidden="true"></span>
                 <span>委託授權</span>
               </h2>
-              <div id="license-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- 由 JS 動態渲染 -->
-              </div>
+              <div id="license-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
 
-            <!-- 一般與商用買斷規範 -->
             <div id="sec-usage-rules" class="space-y-4 scroll-mt-24">
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-white border-b border-white/20 pb-3 flex items-center gap-3">
                 <span class="w-1.5 h-6 sm:h-7 rounded-full bg-sunset shrink-0 shadow-[0_0_12px_rgba(251,153,102,0.55)]" aria-hidden="true"></span>
                 <span>一般與商用買斷規範</span>
               </h2>
-              <div id="usage-rules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <!-- 由 JS 動態渲染 -->
-              </div>
+              <div id="usage-rules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
             </div>
           </div>
 
@@ -646,9 +561,7 @@
         <aside class="w-full lg:w-[23%] xl:w-[21%] shrink-0 lg:rounded-none border-b lg:border-b-0 lg:border-l border-white/20 px-4 sm:px-8 pt-4 pb-5 sm:pt-5 sm:pb-8 flex flex-col justify-start gap-4 sm:gap-5 order-1 lg:order-2">
           <div class="flex flex-col items-start lg:items-end">
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
-              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">
-                委託須知
-              </h1>
+              <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">委託須知</h1>
               <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
                 委託前請詳細閱讀承接規範、流程、付款與授權說明，送出表單即視為同意。
               </p>
@@ -671,9 +584,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         分頁 5：排單查詢 (#/queue)
-         ===================================================================== -->
+    <!-- 分頁 5：排單查詢 (#/queue) -->
     <section id="view-queue" class="route-view space-y-6">
       <div class="glass-surface rounded-3xl p-4 sm:p-8 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -695,19 +606,9 @@
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
             <div class="relative w-full sm:w-64">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-white/65 text-sm"></i>
-              <input
-                type="text"
-                id="queue-search-input"
-                placeholder="搜尋委託人、品項或進度..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/15 border border-white/30 text-white placeholder-white/60 text-sm focus:outline-none focus:border-sunset transition"
-              />
+              <input type="text" id="queue-search-input" placeholder="搜尋委託人、品項或進度..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/15 border border-white/30 text-white placeholder-white/60 text-sm focus:outline-none focus:border-sunset transition" />
             </div>
-            <button
-              type="button"
-              onclick="manualRefreshQueue()"
-              class="px-4 py-2.5 rounded-full glass-card text-xs sm:text-sm font-medium text-white flex items-center justify-center gap-2 shrink-0 min-h-[44px]"
-              title="從 Google 試算表抓取最新排單進度"
-            >
+            <button type="button" onclick="manualRefreshQueue()" class="px-4 py-2.5 rounded-full glass-card text-xs sm:text-sm font-medium text-white flex items-center justify-center gap-2 shrink-0 min-h-[44px]" title="從 Google 試算表抓取最新排單進度">
               <i id="queue-refresh-icon" class="fa-solid fa-arrows-rotate text-sunset"></i>
               <span>同步最新進度</span>
             </button>
@@ -747,9 +648,7 @@
               <th class="py-3.5 px-4">備註</th>
             </tr>
           </thead>
-          <tbody id="queue-table-body" class="divide-y divide-white/10 text-xs sm:text-sm">
-            <!-- 由 JS 動態渲染 -->
-          </tbody>
+          <tbody id="queue-table-body" class="divide-y divide-white/10 text-xs sm:text-sm"></tbody>
         </table>
       </div>
 
@@ -763,9 +662,7 @@
       </footer>
     </section>
 
-    <!-- =====================================================================
-         分頁 6：我要委託 (#/commission)
-         ===================================================================== -->
+    <!-- 分頁 6：我要委託 (#/commission) -->
     <section id="view-commission" class="route-view space-y-6 w-full">
       <div class="glass-surface rounded-3xl p-4 sm:p-10 w-full">
         <div class="w-full space-y-8">
@@ -790,11 +687,7 @@
 
             <div class="flex justify-end pt-1">
               <label class="inline-flex items-center gap-3 cursor-pointer select-none py-1">
-                <input
-                  type="checkbox"
-                  id="form-agree-tos"
-                  class="w-4 h-4 rounded accent-sunset cursor-pointer"
-                />
+                <input type="checkbox" id="form-agree-tos" class="w-4 h-4 rounded accent-sunset cursor-pointer" />
                 <span class="text-xs sm:text-sm font-bold text-white">
                   我看過了！ <span class="text-sunset">*</span>
                 </span>
@@ -803,31 +696,20 @@
           </div>
 
           <form id="commission-form" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8" novalidate>
-            <!-- 左側表單欄位 -->
             <div class="lg:col-span-2 space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label for="form-client-name" class="block text-xs font-bold text-white/90 mb-1.5">
                     委託人稱呼／暱稱 <span class="text-sunset">*</span>
                   </label>
-                  <input
-                    type="text"
-                    id="form-client-name"
-                    required
-                    placeholder="請輸入您的稱呼或暱稱"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
-                  />
+                  <input type="text" id="form-client-name" required placeholder="請輸入您的稱呼或暱稱" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition" />
                 </div>
 
                 <div>
                   <label for="form-contact-platform" class="block text-xs font-bold text-white/90 mb-1.5">
                     聯絡管道 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-contact-platform"
-                    onchange="updateContactInputPlaceholder()"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
+                  <select id="form-contact-platform" onchange="updateContactInputPlaceholder()" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition">
                     <option value="Discord" class="text-slate-900">Discord</option>
                     <option value="Twitter / X" class="text-slate-900">Twitter / X</option>
                     <option value="Facebook" class="text-slate-900">Facebook</option>
@@ -840,13 +722,7 @@
                   <label for="form-client-contact" class="block text-xs font-bold text-white/90 mb-1.5">
                     聯絡帳號／資訊 <span class="text-sunset">*</span>
                   </label>
-                  <input
-                    type="text"
-                    id="form-client-contact"
-                    required
-                    placeholder="例如：username 或 username#0000"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
-                  />
+                  <input type="text" id="form-client-contact" required placeholder="例如：username 或 username#0000" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition" />
                 </div>
               </div>
 
@@ -856,50 +732,30 @@
                     <span class="block text-xs font-bold text-white/90">
                       委託品項與數量 <span class="text-sunset">*</span>
                     </span>
-                    <button
-                      type="button"
-                      onclick="addCommissionItemRow()"
-                      class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white inline-flex items-center gap-1.5 transition"
-                    >
+                    <button type="button" onclick="addCommissionItemRow()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white inline-flex items-center gap-1.5 transition">
                       <i class="fa-solid fa-plus text-sunset"></i> 新增其他品項
                     </button>
                   </div>
 
-                  <div id="form-item-rows-container" class="space-y-2.5">
-                    <!-- 由 JS 動態渲染品項與數量列 -->
-                  </div>
+                  <div id="form-item-rows-container" class="space-y-2.5"></div>
                 </div>
 
                 <div>
                   <label for="form-usage-type" class="block text-xs font-bold text-white/90 mb-1.5">
                     使用用途 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-usage-type"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
-                    <!-- 由 JS 動態填入 -->
-                  </select>
+                  <select id="form-usage-type" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"></select>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-white/90 mb-1.5">
-                    委託總數量
-                  </label>
-                  <div id="form-total-item-qty" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-mono font-bold">
-                    1 件
-                  </div>
+                  <label class="block text-xs font-bold text-white/90 mb-1.5">委託總數量</label>
+                  <div id="form-total-item-qty" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-mono font-bold">1 件</div>
                 </div>
               </div>
 
-              <!-- 動態加購選項區 -->
               <div id="form-addons-wrapper" class="glass-card rounded-2xl p-4 space-y-2.5">
-                <span class="block text-xs font-bold text-white/90">
-                  已選品項可選加購項目（選填）
-                </span>
-                <div id="form-addons-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <!-- 由 JS 動態渲染 -->
-                </div>
+                <span class="block text-xs font-bold text-white/90">已選品項可選加購項目（選填）</span>
+                <div id="form-addons-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -907,22 +763,14 @@
                   <label for="form-payment-method" class="block text-xs font-bold text-white/90 mb-1.5">
                     付款方式 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-payment-method"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
-                    <!-- 由 JS 動態填入 -->
-                  </select>
+                  <select id="form-payment-method" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"></select>
                 </div>
 
                 <div>
                   <label for="form-public-permission" class="block text-xs font-bold text-white/90 mb-1.5">
                     是否公開繪製 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-public-permission"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
+                  <select id="form-public-permission" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition">
                     <option value="可公開繪製過程與成品" class="text-slate-900">可公開繪製過程與成品</option>
                     <option value="僅可公開完稿成品（不公開過程/直播）" class="text-slate-900">僅可公開完稿成品（不公開過程/直播）</option>
                     <option value="完全不公開" class="text-slate-900">完全不公開</option>
@@ -935,11 +783,7 @@
                   <label for="form-rush-option" class="block text-xs font-bold text-white/90 mb-1.5">
                     加急選項 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-rush-option"
-                    onchange="updateCommissionEstimate()"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
+                  <select id="form-rush-option" onchange="updateCommissionEstimate()" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition">
                     <option value="normal" data-fee="0" class="text-slate-900">一般排單（不加急，+ NT$ 0）</option>
                     <option value="rush_1000" data-fee="1000" class="text-slate-900">一般加急（+ NT$ 1,000）</option>
                     <option value="rush_2000" data-fee="2000" class="text-slate-900">特急件（+ NT$ 2,000）</option>
@@ -950,10 +794,7 @@
                   <label for="form-delivery-method" class="block text-xs font-bold text-white/90 mb-1.5">
                     收件方式 <span class="text-sunset">*</span>
                   </label>
-                  <select
-                    id="form-delivery-method"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-                  >
+                  <select id="form-delivery-method" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition">
                     <option value="Google 雲端連結" class="text-slate-900">Google 雲端連結</option>
                     <option value="Discord 檔案傳送" class="text-slate-900">Discord 檔案傳送</option>
                     <option value="Email 寄送" class="text-slate-900">Email 寄送</option>
@@ -965,43 +806,22 @@
                 <label for="form-description" class="block text-xs font-bold text-white/90 mb-1.5">
                   角色與設定說明（可附上設定集或參考圖雲端連結） <span class="text-sunset">*</span>
                 </label>
-                <textarea
-                  id="form-description"
-                  rows="4"
-                  required
-                  placeholder="請詳述角色外觀特徵、服裝配件、期望動作與畫面氛圍，並附上參考圖雲端連結..."
-                  class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
-                ></textarea>
+                <textarea id="form-description" rows="4" required placeholder="請詳述角色外觀特徵、服裝配件、期望動作與畫面氛圍，並附上參考圖雲端連結..." class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"></textarea>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="form-deadline" class="block text-xs font-bold text-white/90 mb-1.5">
-                    期望交期／檔期需求（選填）
-                  </label>
-                  <input
-                    type="text"
-                    id="form-deadline"
-                    placeholder="例如：無急件、或希望 12 月底前完成"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
-                  />
+                  <label for="form-deadline" class="block text-xs font-bold text-white/90 mb-1.5">期望交期／檔期需求（選填）</label>
+                  <input type="text" id="form-deadline" placeholder="例如：無急件、或希望 12 月底前完成" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition" />
                 </div>
 
                 <div>
-                  <label for="form-notes" class="block text-xs font-bold text-white/90 mb-1.5">
-                    其他備註（選填）
-                  </label>
-                  <input
-                    type="text"
-                    id="form-notes"
-                    placeholder="畫布尺寸特殊需求或其他補充事項"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition"
-                  />
+                  <label for="form-notes" class="block text-xs font-bold text-white/90 mb-1.5">其他備註（選填）</label>
+                  <input type="text" id="form-notes" placeholder="畫布尺寸特殊需求或其他補充事項" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm focus:outline-none focus:border-sunset transition" />
                 </div>
               </div>
             </div>
 
-            <!-- 右側即時預估金額試算小卡 -->
             <div class="lg:col-span-1">
               <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
                 <div class="border-b border-white/20 pb-3.5">
@@ -1041,19 +861,11 @@
 
                 <div id="form-validation-msg" class="hidden p-3 rounded-xl bg-sunset/35 border border-sunset text-white text-xs leading-relaxed"></div>
 
-                <button
-                  type="submit"
-                  id="form-submit-btn"
-                  class="w-full py-3 rounded-xl btn-pool-gradient text-white font-bold text-sm shadow-lg border border-white/35 flex items-center justify-center gap-2 min-h-[44px]"
-                >
+                <button type="submit" id="form-submit-btn" class="w-full py-3 rounded-xl btn-pool-gradient text-white font-bold text-sm shadow-lg border border-white/35 flex items-center justify-center gap-2 min-h-[44px]">
                   <i class="fa-regular fa-paper-plane"></i> 送出
                 </button>
 
-                <button
-                  type="button"
-                  onclick="resetCommissionForm()"
-                  class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white/85 text-xs font-medium flex items-center justify-center gap-2 transition min-h-[44px]"
-                >
+                <button type="button" onclick="resetCommissionForm()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white/85 text-xs font-medium flex items-center justify-center gap-2 transition min-h-[44px]">
                   <i class="fa-solid fa-rotate-left"></i> 清空重填表單
                 </button>
               </div>
@@ -1075,15 +887,11 @@
   <div id="pricing-detail-modal" class="fixed inset-0 z-50 hidden bg-deepsea/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
     <div class="glass-surface rounded-3xl max-w-7xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-white/35">
       <div class="relative bg-deepsea/65">
-        <div id="pmodal-gallery-stage" class="w-full h-[55vh] sm:h-[74vh] flex items-center justify-center overflow-hidden relative">
-          <!-- 大尺寸展示主圖由 JS 渲染 -->
-        </div>
+        <div id="pmodal-gallery-stage" class="w-full h-[55vh] sm:h-[74vh] flex items-center justify-center overflow-hidden relative"></div>
         <button type="button" onclick="closePricingDetailModal()" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-deepsea/80 hover:bg-sunset text-white flex items-center justify-center border border-white/30 shadow-lg transition" aria-label="關閉詳情">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
-        <div id="pmodal-gallery-thumbs" class="flex flex-wrap items-center justify-center gap-2.5 py-3.5 px-4 bg-deepsea/65 border-t border-white/15">
-          <!-- 由 JS 渲染 -->
-        </div>
+        <div id="pmodal-gallery-thumbs" class="flex flex-wrap items-center justify-center gap-2.5 py-3.5 px-4 bg-deepsea/65 border-t border-white/15"></div>
       </div>
 
       <div class="p-5 sm:p-8 space-y-6">
@@ -1100,16 +908,12 @@
         <div class="space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-pool">項目介紹與交付規格</h4>
           <p id="pmodal-description" class="text-sm sm:text-base text-white/90 leading-relaxed whitespace-pre-line"></p>
-          <div id="pmodal-meta-badges" class="flex flex-wrap gap-2 pt-2 text-xs">
-            <!-- 工期與修改次數徽章 -->
-          </div>
+          <div id="pmodal-meta-badges" class="flex flex-wrap gap-2 pt-2 text-xs"></div>
         </div>
 
         <div class="space-y-3 pt-4 border-t border-white/15">
           <h4 class="text-xs font-bold uppercase tracking-wider text-sunset">此項目專屬加購選項</h4>
-          <div id="pmodal-addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- 由 JS 渲染加購清單 -->
-          </div>
+          <div id="pmodal-addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
         <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row gap-3">
@@ -1130,23 +934,11 @@
   <div id="artwork-lightbox" class="fixed inset-0 z-50 hidden bg-deepsea/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-3">
     <div class="glass-surface rounded-3xl max-w-7xl w-full max-h-[97vh] overflow-y-auto shadow-2xl border border-white/30">
       <div class="relative bg-deepsea/60">
-        <div id="lightbox-visual" class="w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative overflow-hidden">
-          <!-- 大圖或 SVG 佔位圖 -->
-        </div>
-        <button
-          type="button"
-          onclick="stepLightbox(-1)"
-          aria-label="上一張作品"
-          class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 left-2.5 sm:left-5 z-20"
-        >
+        <div id="lightbox-visual" class="w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative overflow-hidden"></div>
+        <button type="button" onclick="stepLightbox(-1)" aria-label="上一張作品" class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 left-2.5 sm:left-5 z-20">
           <i class="fa-solid fa-chevron-left text-base sm:text-xl pointer-events-none"></i>
         </button>
-        <button
-          type="button"
-          onclick="stepLightbox(1)"
-          aria-label="下一張作品"
-          class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-5 z-20"
-        >
+        <button type="button" onclick="stepLightbox(1)" aria-label="下一張作品" class="carousel-mid-btn w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-5 z-20">
           <i class="fa-solid fa-chevron-right text-base sm:text-xl pointer-events-none"></i>
         </button>
         <span id="lightbox-counter" class="absolute bottom-3 right-3 sm:bottom-4 sm:right-5 z-20 px-3.5 py-1 rounded-full bg-deepsea/80 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-mono font-bold text-white shadow">
@@ -1245,7 +1037,7 @@
         intro: "我是之七，可以叫我之七、志強，聽得懂想怎麼叫都行。喜歡畫一些圖然後玩一點遊戲。我還喜歡在球池玩✌️ ",
         logoUrl: "https://i.imgur.com/EGRbdYE.jpg",
         bannerUrl: "https://i.imgur.com/J6zC15q.jpg",
-        avatarUrl: "",
+        avatarUrl: "https://i.imgur.com/VPnaV20.jpg",
         contacts: [
           { type: "link", label: "Twitter", icon: "fa-brands fa-x-twitter", url: "https://x.com/zichi_27" },
           { type: "link", label: "Twitch", icon: "fa-brands fa-twitch", url: "https://www.twitch.tv/zichi0227" },
@@ -1328,6 +1120,11 @@
                 { label: "提比蘇×耳聾", url: "https://i.imgur.com/pk7t8PR.gif" }
               ],
               gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
+            },
+            {
+              commissioner: "模特：希珞(Twitch@c1uopng)",
+              url: "https://i.imgur.com/QIhA1AB.jpg",
+              gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
             }
           ],
           addons: [
@@ -1340,11 +1137,11 @@
           id: "bust",
           category: "regular",
           name: "頭像",
-          price: 1500,
+          price: 1200,
           turnaround: "7 ~ 10 天",
           description: "正比頭像委託項目，著重臉部神情刻畫、眼神光影與角色氛圍呈現。",
           galleryImages: [
-            { commissioner: "委託人：白川霧 (@shirakawa_kiri)", url: "", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "委託展示", url: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
             { id: "bust_exp", name: "表情差分（單個）", price: 250 },
@@ -1355,13 +1152,16 @@
           id: "halfbody",
           category: "regular",
           name: "半身插圖",
-          price: 2500,
+          price: 2000,
           turnaround: "10 ~ 14 天",
-          description: "正比半身插圖委託項目，包含角色姿態、服裝剪裁與畫面光影氛圍。",
+          description: "正比半身插圖委託項目（單人基礎價格），包含角色姿態、服裝剪裁與畫面光影氛圍。",
           galleryImages: [
-            { commissioner: "委託人：林知夏 (@chinatsu_art)", url: "", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" }
+            { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/IVK5iRm.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+            { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/6EGbnjr.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+            { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/Q2v9zmv.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" }
           ],
           addons: [
+            { id: "half_add_person", name: "加一人（同畫面增加一位角色）", price: 1800 },
             { id: "half_exp", name: "表情差分（單個）", price: 300 },
             { id: "half_pet", name: "小型吉祥物／寵物入鏡", price: 500 }
           ]
@@ -1370,13 +1170,16 @@
           id: "full_illustration",
           category: "regular",
           name: "全身插圖",
-          price: 4500,
+          price: 3500,
           turnaround: "14 ~ 25 天",
-          description: "正比全身插圖委託項目，完整呈現角色全身構圖與環境氛圍。",
+          description: "正比全身插圖委託項目（單人基礎價格），完整呈現角色全身構圖與環境氛圍。",
           galleryImages: [
-            { commissioner: "委託人：@natsume_promise", url: "", gradient: "from-[#FB9966] to-[#66BAB7]" }
+            { commissioner: "個人作品 藍點滴汽球 (2026)", url: "https://i.imgur.com/J6zC15q.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+            { commissioner: "夢向雙人委託 (2022)", url: "https://i.imgur.com/dDFAvXR.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
+            { commissioner: "原創個人委託 (2022)", url: "https://i.imgur.com/uxEulgM.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
+            { id: "full_illu_add_person", name: "加一人（同畫面增加一位角色）", price: 3000 },
             { id: "full_illu_bg", name: "背景細節加購", price: 1200 },
             { id: "full_illu_exp", name: "表情差分（單個）", price: 350 }
           ]
@@ -1430,101 +1233,29 @@
           ]
         },
         {
-          id: "ant_smile",
+          id: "emote_template_bundle",
           category: "emote",
-          name: "螞蟻微笑",
+          name: "表情貼模板（單張 / 3張 / 6張 / 8張組合）",
           price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "",
+          turnaround: "3 ~ 10 天",
+          description: "可自由任選以下現有表情貼模板進行組合搭配：\n・單張：NT$ 350\n・3 張一組：NT$ 1,000（原價 NT$ 1,050）\n・6 張一組：NT$ 1,950（原價 NT$ 2,100）\n・8 張全套一組：NT$ 2,500（原價 NT$ 2,800）\n\n包含模板款式：螞蟻微笑、卡車凝視（貓咪可改其他動物）、外星人HUH、你說什麼？、叭噗小丑（表情可改）、矮噁、義大利手勢（表情可改）、我不要！！！。\n※ 選購表情貼模板系列時，加購「愛心馬鈴薯」享組合優惠價 NT$ 600（原價 NT$ 700）。",
           galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/jyKaVpH.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" }
+            { commissioner: "螞蟻微笑｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/jyKaVpH.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+            { commissioner: "卡車凝視｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/Qr6LSIV.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "外星人HUH｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/wegEyAj.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+            { commissioner: "你說什麼？｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/pqJAH1W.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
+            { commissioner: "叭噗小丑｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/2kzgL4n.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "矮噁｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/HnzH08T.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+            { commissioner: "義大利手勢｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/3W9VzyD.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "義大利手勢｜模特：劉小魚(X@Fish_Liu6)", url: "https://i.imgur.com/0lTEEMH.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+            { commissioner: "我不要！！！｜模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/vRg4vn7.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
           ],
-          addons: []
-        },
-        {
-          id: "truck_stare",
-          category: "emote",
-          name: "卡車凝視",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "模板貓咪可更改成其他動物",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/Qr6LSIV.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" }
-          ],
-          addons: []
-        },
-        {
-          id: "alien_huh",
-          category: "emote",
-          name: "外星人HUH",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/wegEyAj.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
-          ],
-          addons: []
-        },
-        {
-          id: "what_did_you_say",
-          category: "emote",
-          name: "你說什麼？",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/pqJAH1W.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" }
-          ],
-          addons: []
-        },
-        {
-          id: "papu_clown",
-          category: "emote",
-          name: "叭噗小丑",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "表情可做更改",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/2kzgL4n.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" }
-          ],
-          addons: []
-        },
-        {
-          id: "yuck_short",
-          category: "emote",
-          name: "矮噁",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/HnzH08T.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" }
-          ],
-          addons: []
-        },
-        {
-          id: "italian_gesture",
-          category: "emote",
-          name: "義大利手勢",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "表情可做更改",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/3W9VzyD.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
-            { commissioner: "模特：劉小魚(X@Fish_Liu6)", url: "https://i.imgur.com/0lTEEMH.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" }
-          ],
-          addons: []
-        },
-        {
-          id: "no_way_triple",
-          category: "emote",
-          name: "我不要！！！",
-          price: 350,
-          turnaround: "3 ~ 7 天",
-          description: "",
-          galleryImages: [
-            { commissioner: "模特：雪月(X@Yuzuki_O1O9)", url: "https://i.imgur.com/vRg4vn7.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
-          ],
-          addons: []
+          addons: [
+            { id: "emote_bundle_3", name: "升級 3 張一組（補差額，總計 NT$ 1,000）", price: 650 },
+            { id: "emote_bundle_6", name: "升級 6 張一組（補差額，總計 NT$ 1,950）", price: 1600 },
+            { id: "emote_bundle_8", name: "升級 8 張一組（補差額，總計 NT$ 2,500）", price: 2150 },
+            { id: "emote_addon_heart_potato", name: "優惠加購：愛心馬鈴薯（原價 NT$ 700 折價）", price: 600 }
+          ]
         },
         {
           id: "heart_potato",
@@ -1532,372 +1263,54 @@
           name: "愛心馬鈴薯",
           price: 700,
           turnaround: "3 ~ 7 天",
-          description: "",
+          description: "單獨委託價格為 NT$ 700；若搭配「表情貼模板」系列加購可享優惠價 NT$ 600。",
           galleryImages: [
             { commissioner: "模特：祈(之七家看板娘)", url: "https://i.imgur.com/MgsP29R.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
             { commissioner: "模特：緣(之七家看板郎)", url: "https://i.imgur.com/M0yqBon.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" },
             { commissioner: "模特：Wish The Whale(X@@wishthewhale)", url: "https://i.imgur.com/X2HoK1c.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
             { commissioner: "模特：Wish The Whale(X@@wishthewhale)", url: "https://i.imgur.com/phKGrOQ.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
-          addons: []
+          addons: [
+            { id: "heart_potato_discount_addon", name: "加購第 2 組愛心馬鈴薯（優惠折價）", price: 600 }
+          ]
         }
       ],
       portfolio: [
-        {
-          id: 101,
-          title: "個人作品 藍點滴汽球",
-          categoryId: "full_illustration",
-          year: "2026",
-          spec: "全身插圖 ｜ 2026",
-          desc: "",
-          imageUrl: "https://i.imgur.com/J6zC15q.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 102,
-          title: "夢向雙人委託",
-          categoryId: "full_illustration",
-          year: "2022",
-          spec: "全身插圖 ｜ 2022",
-          desc: "",
-          imageUrl: "https://i.imgur.com/dDFAvXR.jpg",
-          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 103,
-          title: "夢向雙人委託",
-          categoryId: "halfbody",
-          year: "2024",
-          spec: "半身插圖 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/IVK5iRm.jpg",
-          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
-        },
-        {
-          id: 104,
-          title: "原創個人委託",
-          categoryId: "full_illustration",
-          year: "2022",
-          spec: "全身插圖 ｜ 2022",
-          desc: "",
-          imageUrl: "https://i.imgur.com/uxEulgM.jpg",
-          heroObjectPosition: "center 18%",
-          gradient: "from-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 105,
-          title: "夢向雙人委託",
-          categoryId: "halfbody",
-          year: "2025",
-          spec: "半身插圖 ｜ 2025",
-          desc: "",
-          imageUrl: "https://i.imgur.com/6EGbnjr.jpg",
-          gradient: "from-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 106,
-          title: "夢向雙人委託",
-          categoryId: "halfbody",
-          year: "2025",
-          spec: "半身插圖 ｜ 2025",
-          desc: "",
-          imageUrl: "https://i.imgur.com/Q2v9zmv.jpg",
-          gradient: "from-[#FB9966] to-[#66BAB7]"
-        },
-        {
-          id: 107,
-          title: "夢向個人贈圖",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/TJYmZh6.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 108,
-          title: "夢向雙人委託",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/Y0gHXyy.jpg",
-          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
-        },
-        {
-          id: 109,
-          title: "夢向雙人委託",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/3SGIsMW.jpg",
-          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 110,
-          title: "夢向雙人委託",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/FKb3vRi.jpg",
-          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 111,
-          title: "夢向雙人委託",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/6agDACD.jpg",
-          gradient: "from-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 112,
-          title: "夢向雙人委託",
-          categoryId: "emote_pack",
-          year: "2024",
-          spec: "表符驚喜包 ｜ 2024",
-          desc: "",
-          imageUrl: "https://i.imgur.com/XEYPHoi.jpg",
-          gradient: "from-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 201,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "ant_smile",
-          year: "",
-          spec: "螞蟻微笑",
-          desc: "",
-          imageUrl: "https://i.imgur.com/jyKaVpH.jpg",
-          gradient: "from-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 202,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "truck_stare",
-          year: "",
-          spec: "卡車凝視",
-          desc: "",
-          imageUrl: "https://i.imgur.com/Qr6LSIV.jpg",
-          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 203,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "alien_huh",
-          year: "",
-          spec: "外星人HUH",
-          desc: "",
-          imageUrl: "https://i.imgur.com/wegEyAj.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 204,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "what_did_you_say",
-          year: "",
-          spec: "你說什麼？",
-          desc: "",
-          imageUrl: "https://i.imgur.com/pqJAH1W.jpg",
-          gradient: "from-[#FB9966] to-[#66BAB7]"
-        },
-        {
-          id: 205,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "papu_clown",
-          year: "",
-          spec: "叭噗小丑",
-          desc: "",
-          imageUrl: "https://i.imgur.com/2kzgL4n.jpg",
-          gradient: "from-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 206,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "yuck_short",
-          year: "",
-          spec: "矮噁",
-          desc: "",
-          imageUrl: "https://i.imgur.com/HnzH08T.jpg",
-          gradient: "from-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 207,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "italian_gesture",
-          year: "",
-          spec: "義大利手勢",
-          desc: "",
-          imageUrl: "https://i.imgur.com/3W9VzyD.jpg",
-          gradient: "from-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 208,
-          title: "模特：劉小魚(X@Fish_Liu6)",
-          categoryId: "italian_gesture",
-          year: "",
-          spec: "義大利手勢",
-          desc: "",
-          imageUrl: "https://i.imgur.com/0lTEEMH.jpg",
-          gradient: "from-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 209,
-          title: "模特：雪月(X@Yuzuki_O1O9)",
-          categoryId: "no_way_triple",
-          year: "",
-          spec: "我不要！！！",
-          desc: "",
-          imageUrl: "https://i.imgur.com/vRg4vn7.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 210,
-          title: "模特：祈(之七家看板娘)",
-          categoryId: "heart_potato",
-          year: "",
-          spec: "愛心馬鈴薯",
-          desc: "",
-          imageUrl: "https://i.imgur.com/MgsP29R.jpg",
-          gradient: "from-[#FB9966] to-[#66BAB7]"
-        },
-        {
-          id: 211,
-          title: "模特：緣(之七家看板郎)",
-          categoryId: "heart_potato",
-          year: "",
-          spec: "愛心馬鈴薯",
-          desc: "",
-          imageUrl: "https://i.imgur.com/M0yqBon.jpg",
-          gradient: "from-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 212,
-          title: "模特：Wish The Whale(X@@wishthewhale)",
-          categoryId: "heart_potato",
-          year: "",
-          spec: "愛心馬鈴薯",
-          desc: "",
-          imageUrl: "https://i.imgur.com/X2HoK1c.jpg",
-          gradient: "from-[#FB9966] to-[#66BAB7]"
-        },
-        {
-          id: 213,
-          title: "模特：Wish The Whale(X@@wishthewhale)",
-          categoryId: "heart_potato",
-          year: "",
-          spec: "愛心馬鈴薯",
-          desc: "",
-          imageUrl: "https://i.imgur.com/phKGrOQ.jpg",
-          gradient: "from-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 301,
-          title: "FB點圖：夜季",
-          categoryId: "gradient_qq",
-          year: "",
-          spec: "漸層QQ",
-          desc: "",
-          imageUrl: "https://i.imgur.com/63b4ook.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 302,
-          title: "FB點圖：Pika羅",
-          categoryId: "gradient_qq",
-          year: "",
-          spec: "漸層QQ",
-          desc: "",
-          imageUrl: "https://i.imgur.com/8UFb8t3.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 303,
-          title: "FB點圖：Pika羅",
-          categoryId: "gradient_qq",
-          year: "",
-          spec: "漸層QQ",
-          desc: "",
-          imageUrl: "https://i.imgur.com/X2ds50H.jpg",
-          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
-        },
-        {
-          id: 304,
-          title: "FB點圖：狗排",
-          categoryId: "gradient_qq",
-          year: "",
-          spec: "漸層QQ",
-          desc: "",
-          imageUrl: "https://i.imgur.com/HPi8ewg.jpg",
-          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 305,
-          title: "模特：李哲凱x宇文哲楷",
-          categoryId: "nsfw_qq",
-          year: "",
-          spec: "瑟瑟QQ ｜ R18",
-          desc: "",
-          isR18: true,
-          imageUrl: "https://i.imgur.com/WSQwRPC.jpg",
-          gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]"
-        },
-        {
-          id: 306,
-          title: "FB點圖：葉阿碳",
-          categoryId: "nsfw_qq",
-          year: "",
-          spec: "瑟瑟QQ ｜ R18",
-          desc: "",
-          isR18: true,
-          imageUrl: "https://i.imgur.com/CO8pwOx.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
-        {
-          id: 307,
-          title: "FB點圖：阿寰",
-          categoryId: "nsfw_qq",
-          year: "",
-          spec: "瑟瑟QQ ｜ R18",
-          desc: "",
-          isR18: true,
-          imageUrl: "https://i.imgur.com/TRlff8g.jpg",
-          gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]"
-        },
-        {
-          id: 308,
-          title: "FB點圖：淑芬",
-          categoryId: "nsfw_qq",
-          year: "",
-          spec: "瑟瑟QQ ｜ R18",
-          desc: "",
-          isR18: true,
-          imageUrl: "https://i.imgur.com/W6vJo6y.jpg",
-          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 309,
-          title: "模特：之七",
-          categoryId: "blink_discord_jump",
-          year: "",
-          spec: "【眨眨眼】Discord跳跳",
-          desc: "",
-          imageUrl: "https://i.imgur.com/wJbQ8gc.jpg",
-          gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        },
-        {
-          id: 310,
-          title: "模特：淑芬",
-          categoryId: "blink_discord_jump",
-          year: "",
-          spec: "【眨眨眼】Discord跳跳",
-          desc: "",
-          imageUrl: "https://i.imgur.com/wtCYI1s.jpg",
-          gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]"
-        },
+        { id: 101, title: "個人作品 藍點滴汽球", categoryId: "full_illustration", year: "2026", spec: "全身插圖 ｜ 2026", desc: "", imageUrl: "https://i.imgur.com/J6zC15q.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 102, title: "夢向雙人委託", categoryId: "full_illustration", year: "2022", spec: "全身插圖 ｜ 2022", desc: "", imageUrl: "https://i.imgur.com/dDFAvXR.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
+        { id: 103, title: "夢向雙人委託", categoryId: "halfbody", year: "2024", spec: "半身插圖 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/IVK5iRm.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+        { id: 104, title: "原創個人委託", categoryId: "full_illustration", year: "2022", spec: "全身插圖 ｜ 2022", desc: "", imageUrl: "https://i.imgur.com/uxEulgM.jpg", heroObjectPosition: "center 18%", gradient: "from-[#66BAB7] to-[#005CAF]" },
+        { id: 105, title: "夢向雙人委託", categoryId: "halfbody", year: "2025", spec: "半身插圖 ｜ 2025", desc: "", imageUrl: "https://i.imgur.com/6EGbnjr.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+        { id: 106, title: "夢向雙人委託", categoryId: "halfbody", year: "2025", spec: "半身插圖 ｜ 2025", desc: "", imageUrl: "https://i.imgur.com/Q2v9zmv.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
+        { id: 107, title: "夢向個人贈圖", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/TJYmZh6.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 108, title: "夢向雙人委託", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/Y0gHXyy.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+        { id: 109, title: "夢向雙人委託", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/3SGIsMW.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+        { id: 110, title: "夢向雙人委託", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/FKb3vRi.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
+        { id: 111, title: "夢向雙人委託", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/6agDACD.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+        { id: 112, title: "夢向雙人委託", categoryId: "emote_pack", year: "2024", spec: "表符驚喜包 ｜ 2024", desc: "", imageUrl: "https://i.imgur.com/XEYPHoi.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+        { id: 201, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 螞蟻微笑", desc: "", imageUrl: "https://i.imgur.com/jyKaVpH.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+        { id: 202, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 卡車凝視", desc: "", imageUrl: "https://i.imgur.com/Qr6LSIV.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+        { id: 203, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 外星人HUH", desc: "", imageUrl: "https://i.imgur.com/wegEyAj.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 204, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 你說什麼？", desc: "", imageUrl: "https://i.imgur.com/pqJAH1W.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
+        { id: 205, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 叭噗小丑", desc: "", imageUrl: "https://i.imgur.com/2kzgL4n.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+        { id: 206, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 矮噁", desc: "", imageUrl: "https://i.imgur.com/HnzH08T.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
+        { id: 207, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 義大利手勢", desc: "", imageUrl: "https://i.imgur.com/3W9VzyD.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+        { id: 208, title: "模特：劉小魚(X@Fish_Liu6)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 義大利手勢", desc: "", imageUrl: "https://i.imgur.com/0lTEEMH.jpg", gradient: "from-[#66BAB7] to-[#FB9966]" },
+        { id: 209, title: "模特：雪月(X@Yuzuki_O1O9)", categoryId: "emote_template_bundle", year: "", spec: "表情貼模板 ｜ 我不要！！！", desc: "", imageUrl: "https://i.imgur.com/vRg4vn7.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 210, title: "模特：祈(之七家看板娘)", categoryId: "heart_potato", year: "", spec: "愛心馬鈴薯", desc: "", imageUrl: "https://i.imgur.com/MgsP29R.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
+        { id: 211, title: "模特：緣(之七家看板郎)", categoryId: "heart_potato", year: "", spec: "愛心馬鈴薯", desc: "", imageUrl: "https://i.imgur.com/M0yqBon.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" },
+        { id: 212, title: "模特：Wish The Whale(X@@wishthewhale)", categoryId: "heart_potato", year: "", spec: "愛心馬鈴薯", desc: "", imageUrl: "https://i.imgur.com/X2HoK1c.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" },
+        { id: 213, title: "模特：Wish The Whale(X@@wishthewhale)", categoryId: "heart_potato", year: "", spec: "愛心馬鈴薯", desc: "", imageUrl: "https://i.imgur.com/phKGrOQ.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" },
+        { id: 301, title: "FB點圖：夜季", categoryId: "gradient_qq", year: "", spec: "漸層QQ", desc: "", imageUrl: "https://i.imgur.com/63b4ook.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 302, title: "FB點圖：Pika羅", categoryId: "gradient_qq", year: "", spec: "漸層QQ", desc: "", imageUrl: "https://i.imgur.com/8UFb8t3.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 303, title: "FB點圖：Pika羅", categoryId: "gradient_qq", year: "", spec: "漸層QQ", desc: "", imageUrl: "https://i.imgur.com/X2ds50H.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+        { id: 304, title: "FB點圖：狗排", categoryId: "gradient_qq", year: "", spec: "漸層QQ", desc: "", imageUrl: "https://i.imgur.com/HPi8ewg.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+        { id: 305, title: "模特：李哲凱x宇文哲楷", categoryId: "nsfw_qq", year: "", spec: "瑟瑟QQ ｜ R18", desc: "", isR18: true, imageUrl: "https://i.imgur.com/WSQwRPC.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
+        { id: 306, title: "FB點圖：葉阿碳", categoryId: "nsfw_qq", year: "", spec: "瑟瑟QQ ｜ R18", desc: "", isR18: true, imageUrl: "https://i.imgur.com/CO8pwOx.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 307, title: "FB點圖：阿寰", categoryId: "nsfw_qq", year: "", spec: "瑟瑟QQ ｜ R18", desc: "", isR18: true, imageUrl: "https://i.imgur.com/TRlff8g.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
+        { id: 308, title: "FB點圖：淑芬", categoryId: "nsfw_qq", year: "", spec: "瑟瑟QQ ｜ R18", desc: "", isR18: true, imageUrl: "https://i.imgur.com/W6vJo6y.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+        { id: 309, title: "模特：之七", categoryId: "blink_discord_jump", year: "", spec: "【眨眨眼】Discord跳跳", desc: "", imageUrl: "https://i.imgur.com/wJbQ8gc.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
+        { id: 310, title: "模特：淑芬", categoryId: "blink_discord_jump", year: "", spec: "【眨眨眼】Discord跳跳", desc: "", imageUrl: "https://i.imgur.com/wtCYI1s.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
         {
           id: 311,
           title: "模特：雪月(x@Yuzuki_O1O9)",
@@ -1927,7 +1340,9 @@
             { label: "提比蘇×耳聾", url: "https://i.imgur.com/pk7t8PR.gif" }
           ],
           gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]"
-        }
+        },
+        { id: 313, title: "模特：希珞(Twitch@c1uopng)", categoryId: "blink_discord_jump", year: "", spec: "【眨眨眼】Discord跳跳", desc: "", imageUrl: "https://i.imgur.com/QIhA1AB.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
+        { id: 314, title: "委託展示", categoryId: "bust", year: "", spec: "頭像", desc: "", imageUrl: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
       ],
       commissionNotices: [
         {
@@ -1952,53 +1367,17 @@
         }
       ],
       commissionProcess: [
-        {
-          title: "ꕤ開始委託",
-          desc: "可填寫表單或私訊FB、推特、Discord、Email...等方式委託。"
-        },
-        {
-          title: "ꕤ討論報價",
-          desc: "討論委託項目，提供人物、背景設定、參考資料...等，評估整體複雜度與使用用途後提供正式報價以及預計排單月份。"
-        },
-        {
-          title: "ꕤ付款排單",
-          desc: "確認價格後，超過3000台幣可選擇50%作為訂金且正式排單。"
-        },
-        {
-          title: "ꕤ草圖確認",
-          desc: "草稿可修稿至滿意，切記務必提出明確的修改需求。\n※請注意驚喜包項目是沒有確認過程的。"
-        },
-        {
-          title: "ꕤ線稿與底色確認",
-          desc: "線稿、底色可修稿次數為各一次\n※請注意驚喜包項目是沒有確認過程的。"
-        },
-        {
-          title: "ꕤ尾款與完稿",
-          desc: "選擇先支付訂金的委託人在確認完顏色後會給予一週時限支付剩餘尾款，支付完後才會繼續動工。完稿後會再給予一次的微調，確認完畢將使用雲端、信箱、Discord...等交稿。"
-        }
+        { title: "ꕤ開始委託", desc: "可填寫表單或私訊FB、推特、Discord、Email...等方式委託。" },
+        { title: "ꕤ討論報價", desc: "討論委託項目，提供人物、背景設定、參考資料...等，評估整體複雜度與使用用途後提供正式報價以及預計排單月份。" },
+        { title: "ꕤ付款排單", desc: "確認價格後，超過3000台幣可選擇50%作為訂金且正式排單。" },
+        { title: "ꕤ草圖確認", desc: "草稿可修稿至滿意，切記務必提出明確的修改需求。\n※請注意驚喜包項目是沒有確認過程的。" },
+        { title: "ꕤ線稿與底色確認", desc: "線稿、底色可修稿次數為各一次\n※請注意驚喜包項目是沒有確認過程的。" },
+        { title: "ꕤ尾款與完稿", desc: "選擇先支付訂金的委託人在確認完顏色後會給予一週時限支付剩餘尾款，支付完後才會繼續動工。完稿後會再給予一次的微調，確認完畢將使用雲端、信箱、Discord...等交稿。" }
       ],
       licenses: [
-        {
-          id: "personal",
-          name: "一般用",
-          multiplier: 1.0,
-          badge: "×1.0",
-          desc: "適用於個人使用、印製商品僅限於自收藏。"
-        },
-        {
-          id: "vtuber",
-          name: "商用",
-          multiplier: 1.5,
-          badge: "×1.5",
-          desc: "適用於直播、宣傳、贈送、30以下少量印製周邊...等等。"
-        },
-        {
-          id: "commercial",
-          name: "買斷",
-          multiplier: 3.0,
-          badge: "×3.0",
-          desc: "二改、周邊印製、轉售...等等，作品所有權都交給委託人。"
-        }
+        { id: "personal", name: "一般用", multiplier: 1.0, badge: "×1.0", desc: "適用於個人使用、印製商品僅限於自收藏。" },
+        { id: "vtuber", name: "商用", multiplier: 1.5, badge: "×1.5", desc: "適用於直播、宣傳、贈送、30以下少量印製周邊...等等。" },
+        { id: "commercial", name: "買斷", multiplier: 3.0, badge: "×3.0", desc: "二改、周邊印製、轉售...等等，作品所有權都交給委託人。" }
       ],
       usageRegulations: {
         general: {
@@ -2132,9 +1511,7 @@
           if (window.location.hash !== desiredHash) {
             window.location.hash = desiredHash;
           }
-        } catch (_) {
-          // 忽略受限環境的 hash 設定限制
-        }
+        } catch (_) {}
       }
 
       if (normalizedRoute === "/queue" && SITE_CONFIG.integrations.googleSheetCsvUrl) {
@@ -2162,96 +1539,6 @@
       }
     }
 
-    function openLightbox(artId, variantIndex = 0) {
-      const visibleList = getVisiblePortfolioList();
-      const poolList = visibleList.some(item => item.id === artId) ? visibleList : SITE_CONFIG.portfolio;
-      const currentIndex = poolList.findIndex(item => item.id === artId);
-      const art = currentIndex !== -1 ? poolList[currentIndex] : SITE_CONFIG.portfolio.find(item => item.id === artId);
-      if (!art) return;
-      activeLightboxArtId = art.id;
-      const variants = Array.isArray(art.galleryVariants) && art.galleryVariants.length > 0
-        ? art.galleryVariants
-        : [{ label: art.title, url: art.imageUrl }];
-      const safeVarIndex = Math.min(Math.max(variantIndex, 0), variants.length - 1);
-      activeLightboxVariantIndex = safeVarIndex;
-      const activeVariant = variants[safeVarIndex];
-      const activeMediaUrl = activeVariant && activeVariant.url ? activeVariant.url : art.imageUrl;
-
-      const parentItem = getCommissionItemById(art.categoryId);
-      const isR18Item = Boolean(art.isR18 || art.categoryId === "nsfw_qq");
-      const lbBlurClass = isR18Item
-        ? "r18-target-media blur-2xl scale-105 transition duration-500"
-        : "transition duration-500";
-      const lbR18Overlay = isR18Item
-        ? `<div class="r18-overlay-shield absolute inset-0 bg-deepsea/55 backdrop-blur-md transition duration-500 flex flex-col items-center justify-center p-4 text-center cursor-pointer">
-             <span class="px-4 py-1.5 rounded-full bg-sunset text-white text-xs sm:text-sm font-mono font-bold tracking-wider shadow-lg pointer-events-none">R18 警告 · 限 18 歲以上</span>
-             <span class="text-xs sm:text-sm text-white/95 mt-2 font-medium pointer-events-none">點擊畫面即可解除霧面查看</span>
-           </div>`
-        : "";
-
-      const variantSwitcherHtml = variants.length > 1
-        ? `<div onclick="event.stopPropagation();" class="absolute bottom-3 left-3 sm:bottom-4 sm:left-5 z-20 flex flex-wrap items-center gap-1.5 bg-deepsea/80 backdrop-blur-md border border-white/25 p-1.5 rounded-2xl shadow">
-             ${variants.map((v, vIdx) => `
-               <button
-                 type="button"
-                 onclick="openLightbox(${art.id}, ${vIdx})"
-                 class="px-2.5 py-1 rounded-xl text-xs font-medium transition ${
-                   vIdx === safeVarIndex ? "bg-sunset text-white font-bold shadow" : "text-white/85 hover:bg-white/15"
-                 }"
-               >${v.label}</button>
-             `).join("")}
-           </div>`
-        : "";
-
-      const visualEl = document.getElementById("lightbox-visual");
-      if (activeMediaUrl) {
-        visualEl.className = "w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-deepsea/60 p-1 sm:p-2 cursor-pointer overflow-hidden";
-        visualEl.innerHTML = `<img src="${activeMediaUrl}" alt="${art.title}" class="max-h-full max-w-full object-contain select-none ${lbBlurClass}" onerror="this.style.display='none';" />${lbR18Overlay}${variantSwitcherHtml}`;
-      } else {
-        visualEl.className = `w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-gradient-to-br ${art.gradient} cursor-pointer overflow-hidden`;
-        visualEl.innerHTML = `
-          <svg viewBox="0 0 240 180" class="w-72 sm:w-96 h-56 sm:h-72 ${lbBlurClass}">
-            <circle cx="120" cy="68" r="38" fill="#FFFFFF" opacity="0.22" />
-            <circle cx="120" cy="68" r="22" fill="#FFF5EB" opacity="0.85" />
-            <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
-            <path d="M10 152 Q65 135 120 152 T230 152 L230 180 L10 180 Z" fill="#FFFFFF" opacity="0.28" />
-          </svg>
-          ${lbR18Overlay}
-          ${variantSwitcherHtml}
-        `;
-      }
-
-      if (isR18Item && visualEl) {
-        const shield = visualEl.querySelector(".r18-overlay-shield");
-        const media = visualEl.querySelector(".r18-target-media");
-        if (shield && media) {
-          shield.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            shield.remove();
-            media.classList.remove("blur-2xl", "scale-105");
-            media.classList.add("blur-none", "scale-100");
-          });
-        }
-      }
-
-      const counterEl = document.getElementById("lightbox-counter");
-      if (counterEl) {
-        const displayIdx = currentIndex !== -1 ? currentIndex + 1 : 1;
-        counterEl.textContent = `${displayIdx} / ${poolList.length}`;
-      }
-
-      document.getElementById("lightbox-category").textContent = parentItem ? parentItem.name : "委託作品";
-      document.getElementById("lightbox-year").textContent = `完成年份：${art.year}`;
-      document.getElementById("lightbox-title").textContent = art.title;
-      const lightboxDescEl = document.getElementById("lightbox-desc");
-      if (lightboxDescEl) {
-        lightboxDescEl.textContent = art.desc || "";
-        lightboxDescEl.classList.toggle("hidden", !art.desc);
-      }
-      document.getElementById("lightbox-spec").textContent = art.spec;
-      document.getElementById("artwork-lightbox").classList.remove("hidden");
-    }
-
     function renderHomeHeroAndProfile() {
       try {
         const { artist } = SITE_CONFIG;
@@ -2263,7 +1550,7 @@
         if (statusTextEl) statusTextEl.textContent = artist.statusText;
         if (introEl) {
           introEl.textContent = artist.intro || "";
-          introEl.className = "text-base sm:text-lg text-white/85 leading-relaxed whitespace-pre-line max-w-3xl";
+          introEl.className = "text-xs sm:text-sm text-white/85 leading-snug whitespace-pre-line max-w-xl";
         }
 
         document.querySelectorAll(".copyright-artist-name").forEach(el => {
@@ -2423,10 +1710,43 @@
       const stage = document.getElementById("hero-slideshow-stage");
       if (!stage) return;
 
+      const parentItem = getCommissionItemById(art.categoryId);
+      const isSurpriseSlide = Boolean(parentItem && parentItem.category === "surprise");
+      const isChibiSlide = Boolean(parentItem && parentItem.category === "chibi");
+      const isCompactSlide =
+        art.categoryId === "bust" ||
+        isSurpriseSlide ||
+        isChibiSlide ||
+        (parentItem && parentItem.category === "emote");
+
       const objectPosStyle = art.heroObjectPosition ? `style="object-position: ${art.heroObjectPosition};"` : "";
-      const visualContent = art.imageUrl
-        ? `<img src="${art.imageUrl}" alt="${art.title}" ${objectPosStyle} class="w-full h-full object-cover" onerror="this.style.display='none';" />`
-        : `<div class="w-full h-full bg-gradient-to-br ${art.gradient} flex items-center justify-center">
+      const isR18Slide = Boolean(art.isR18 || art.categoryId === "nsfw_qq");
+      const slideBlurClass = isR18Slide ? "blur-2xl scale-105 transition duration-500" : "transition duration-500";
+      const slideR18Overlay = isR18Slide
+        ? `<div class="absolute inset-0 bg-deepsea/55 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center pointer-events-none z-10">
+             <span class="px-4 py-1.5 rounded-full bg-sunset text-white text-xs sm:text-sm font-mono font-bold tracking-wider shadow-lg">R18 警告 · 限 18 歲以上</span>
+             <span class="text-xs sm:text-sm text-white/95 mt-2 font-medium">十八禁內容 · 點擊開啟燈箱後可解除霧面查看</span>
+           </div>`
+        : "";
+
+      let visualContent = "";
+      if (art.imageUrl) {
+        if (isCompactSlide) {
+          const compactPaddingClass = isSurpriseSlide ? "p-2 sm:p-3" : (isChibiSlide ? "p-2.5 sm:p-4" : "p-2.5 sm:p-4");
+          const compactSizeClass = isSurpriseSlide
+            ? "max-w-[96%] max-h-[96%]"
+            : (isChibiSlide ? "max-w-[88%] max-h-[92%]" : "max-w-[90%] max-h-[92%]");
+          visualContent = `
+            <div class="w-full h-full relative flex items-center justify-center ${compactPaddingClass} overflow-hidden bg-deepsea/40">
+              <img src="${art.imageUrl}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110 pointer-events-none" />
+              <img src="${art.imageUrl}" alt="${art.title}" ${objectPosStyle} class="relative z-[1] ${compactSizeClass} w-auto h-auto object-contain rounded-3xl shadow-2xl border border-white/25 ${slideBlurClass}" onerror="this.style.display='none';" />
+            </div>
+          `;
+        } else {
+          visualContent = `<img src="${art.imageUrl}" alt="${art.title}" ${objectPosStyle} class="w-full h-full object-cover ${slideBlurClass}" onerror="this.style.display='none';" />`;
+        }
+      } else {
+        visualContent = `<div class="w-full h-full bg-gradient-to-br ${art.gradient} flex items-center justify-center ${slideBlurClass}">
              <svg viewBox="0 0 320 200" class="w-56 h-36 sm:w-80 sm:h-52 opacity-90">
                <circle cx="160" cy="75" r="40" fill="#FFFFFF" opacity="0.22" />
                <circle cx="160" cy="75" r="24" fill="#FFF5EB" opacity="0.86" />
@@ -2434,10 +1754,12 @@
                <path d="M15 168 Q88 150 160 168 T305 168 L305 200 L15 200 Z" fill="#FFFFFF" opacity="0.26" />
              </svg>
            </div>`;
+      }
 
       stage.innerHTML = `
-        <div onclick="openLightbox(${art.id})" class="w-full h-full cursor-pointer relative group/slide">
+        <div onclick="openLightbox(${art.id})" class="w-full h-full cursor-pointer relative group/slide overflow-hidden">
           ${visualContent}
+          ${slideR18Overlay}
         </div>
       `;
     }
@@ -2562,43 +1884,98 @@
       }
     }
 
-    function createArtVisualHTML(art, heightClass = "h-60") {
-      try {
-        const safeHeight = heightClass || "h-60";
-        if (art && art.imageUrl) {
-          return `
-            <div class="${safeHeight} w-full relative overflow-hidden bg-deepsea/50">
-              <img
-                src="${art.imageUrl}"
-                alt="${art.title || "作品展示"}"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-              />
-              <div class="hidden w-full h-full bg-gradient-to-br ${art.gradient || "from-sunset via-pool to-deepsea"} items-center justify-center">
-                <svg viewBox="0 0 240 160" class="w-40 h-28 opacity-90">
-                  <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
-                  <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
-                  <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
-                </svg>
-              </div>
-            </div>
-          `;
-        }
+    function openLightbox(artId, variantIndex = 0) {
+      const visibleList = getVisiblePortfolioList();
+      const poolList = visibleList.some(item => item.id === artId) ? visibleList : SITE_CONFIG.portfolio;
+      const currentIndex = poolList.findIndex(item => item.id === artId);
+      const art = currentIndex !== -1 ? poolList[currentIndex] : SITE_CONFIG.portfolio.find(item => item.id === artId);
+      if (!art) return;
+      activeLightboxArtId = art.id;
 
-        const gradientClass = (art && art.gradient) || "from-sunset via-pool to-deepsea";
-        return `
-          <div class="${safeHeight} w-full relative overflow-hidden bg-gradient-to-br ${gradientClass} flex items-center justify-center">
-            <svg viewBox="0 0 240 160" class="w-44 h-32 opacity-90 group-hover:scale-105 transition duration-500">
-              <circle cx="120" cy="60" r="28" fill="#FFFFFF" opacity="0.22" />
-              <circle cx="120" cy="60" r="16" fill="#FFF5EB" opacity="0.85" />
-              <path d="M15 118 Q68 102 120 118 T225 118 L225 160 L15 160 Z" fill="#005CAF" opacity="0.38" />
-              <path d="M15 134 Q68 120 120 134 T225 134 L225 160 L15 160 Z" fill="#FFFFFF" opacity="0.24" />
-            </svg>
-          </div>
+      const variants = Array.isArray(art.galleryVariants) && art.galleryVariants.length > 0
+        ? art.galleryVariants
+        : [{ label: art.title, url: art.imageUrl }];
+      const safeVarIndex = Math.min(Math.max(variantIndex, 0), variants.length - 1);
+      activeLightboxVariantIndex = safeVarIndex;
+      const activeVariant = variants[safeVarIndex];
+      const activeMediaUrl = activeVariant && activeVariant.url ? activeVariant.url : art.imageUrl;
+
+      const parentItem = getCommissionItemById(art.categoryId);
+      const isR18Item = Boolean(art.isR18 || art.categoryId === "nsfw_qq");
+      const lbBlurClass = isR18Item
+        ? "r18-target-media blur-2xl scale-105 transition duration-500"
+        : "transition duration-500";
+      const lbR18Overlay = isR18Item
+        ? `<div class="r18-overlay-shield absolute inset-0 bg-deepsea/55 backdrop-blur-md transition duration-500 flex flex-col items-center justify-center p-4 text-center cursor-pointer">
+             <span class="px-4 py-1.5 rounded-full bg-sunset text-white text-xs sm:text-sm font-mono font-bold tracking-wider shadow-lg pointer-events-none">R18 警告 · 限 18 歲以上</span>
+             <span class="text-xs sm:text-sm text-white/95 mt-2 font-medium pointer-events-none">點擊畫面即可解除霧面查看</span>
+           </div>`
+        : "";
+
+      const variantSwitcherHtml = variants.length > 1
+        ? `<div onclick="event.stopPropagation();" class="absolute bottom-3 left-3 sm:bottom-4 sm:left-5 z-20 flex flex-wrap items-center gap-1.5 bg-deepsea/80 backdrop-blur-md border border-white/25 p-1.5 rounded-2xl shadow">
+             ${variants.map((v, vIdx) => `
+               <button
+                 type="button"
+                 onclick="openLightbox(${art.id}, ${vIdx})"
+                 class="px-2.5 py-1 rounded-xl text-xs font-medium transition ${
+                   vIdx === safeVarIndex ? "bg-sunset text-white font-bold shadow" : "text-white/85 hover:bg-white/15"
+                 }"
+               >${v.label}</button>
+             `).join("")}
+           </div>`
+        : "";
+
+      const visualEl = document.getElementById("lightbox-visual");
+      if (activeMediaUrl) {
+        visualEl.className = "w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-deepsea/60 p-1 sm:p-2 cursor-pointer overflow-hidden";
+        visualEl.innerHTML = `<img src="${activeMediaUrl}" alt="${art.title}" class="max-h-full max-w-full object-contain select-none ${lbBlurClass}" onerror="this.style.display='none';" />${lbR18Overlay}${variantSwitcherHtml}`;
+      } else {
+        visualEl.className = `w-full h-[70vh] sm:h-[83vh] flex items-center justify-center relative bg-gradient-to-br ${art.gradient} cursor-pointer overflow-hidden`;
+        visualEl.innerHTML = `
+          <svg viewBox="0 0 240 180" class="w-72 sm:w-96 h-56 sm:h-72 ${lbBlurClass}">
+            <circle cx="120" cy="68" r="38" fill="#FFFFFF" opacity="0.22" />
+            <circle cx="120" cy="68" r="22" fill="#FFF5EB" opacity="0.85" />
+            <path d="M10 132 Q65 112 120 132 T230 132 L230 180 L10 180 Z" fill="#005CAF" opacity="0.4" />
+            <path d="M10 152 Q65 135 120 152 T230 152 L230 180 L10 180 Z" fill="#FFFFFF" opacity="0.28" />
+          </svg>
+          ${lbR18Overlay}
+          ${variantSwitcherHtml}
         `;
-      } catch (err) {
-        return `<div class="${heightClass || "h-60"} w-full bg-gradient-to-br from-sunset via-pool to-deepsea"></div>`;
       }
+
+      if (isR18Item && visualEl) {
+        const shield = visualEl.querySelector(".r18-overlay-shield");
+        const media = visualEl.querySelector(".r18-target-media");
+        if (shield && media) {
+          shield.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            shield.remove();
+            media.classList.remove("blur-2xl", "scale-105");
+            media.classList.add("blur-none", "scale-100");
+          });
+        }
+      }
+
+      const counterEl = document.getElementById("lightbox-counter");
+      if (counterEl) {
+        const displayIdx = currentIndex !== -1 ? currentIndex + 1 : 1;
+        counterEl.textContent = `${displayIdx} / ${poolList.length}`;
+      }
+
+      document.getElementById("lightbox-category").textContent = parentItem ? parentItem.name : "委託作品";
+      const yearEl = document.getElementById("lightbox-year");
+      if (yearEl) {
+        yearEl.textContent = art.year ? `完成年份：${art.year}` : "";
+      }
+      document.getElementById("lightbox-title").textContent = art.title;
+      const lightboxDescEl = document.getElementById("lightbox-desc");
+      if (lightboxDescEl) {
+        lightboxDescEl.textContent = art.desc || "";
+        lightboxDescEl.classList.toggle("hidden", !art.desc);
+      }
+      document.getElementById("lightbox-spec").textContent = art.spec || "";
+      document.getElementById("artwork-lightbox").classList.remove("hidden");
     }
 
     function getVisiblePortfolioList() {
@@ -2618,7 +1995,7 @@
       const currentIdx = list.findIndex(item => item.id === activeLightboxArtId);
       const baseIdx = currentIdx === -1 ? 0 : currentIdx;
       const nextIdx = (baseIdx + delta + list.length) % list.length;
-      openLightbox(list[nextIdx].id);
+      openLightbox(list[nextIdx].id, 0);
     }
 
     function initLightboxNavigation() {
@@ -3152,18 +2529,14 @@
             return { csvText: text, via: "CSV" };
           }
         }
-      } catch (_) {
-        // 改走備援通道
-      }
+      } catch (_) {}
 
       try {
         const gvizCsv = await parseCsvTextViaGvizJsonp(csvUrl);
         if (gvizCsv && gvizCsv.trim()) {
           return { csvText: gvizCsv, via: "GViz" };
         }
-      } catch (_) {
-        // 繼續嘗試備援
-      }
+      } catch (_) {}
 
       const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(fetchUrl)}`;
       const proxyRes = await fetch(proxyUrl, { cache: "no-store" });
@@ -3646,26 +3019,13 @@
 
       const safeQty = Math.max(1, parseInt(defaultQty, 10) || 1);
       row.innerHTML = `
-        <select
-          class="form-item-select flex-1 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition"
-        >
+        <select class="form-item-select flex-1 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm focus:outline-none focus:border-sunset transition">
           ${buildCommissionItemOptionsHtml(resolvedId)}
         </select>
         <div class="flex items-center gap-2 shrink-0">
           <span class="text-xs text-white/80 whitespace-nowrap">數量</span>
-          <input
-            type="number"
-            min="1"
-            max="99"
-            value="${safeQty}"
-            class="form-item-qty w-20 px-3 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm font-mono text-center focus:outline-none focus:border-sunset transition"
-          />
-          <button
-            type="button"
-            onclick="removeCommissionItemRow(this)"
-            aria-label="移除此品項"
-            class="form-remove-item-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-sunset/35 border border-white/20 text-white/80 hover:text-white text-xs transition"
-          >
+          <input type="number" min="1" max="99" value="${safeQty}" class="form-item-qty w-20 px-3 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-sm font-mono text-center focus:outline-none focus:border-sunset transition" />
+          <button type="button" onclick="removeCommissionItemRow(this)" aria-label="移除此品項" class="form-remove-item-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-sunset/35 border border-white/20 text-white/80 hover:text-white text-xs transition">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         </div>
@@ -3781,14 +3141,7 @@
         return `
           <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 cursor-pointer transition min-h-[44px]">
             <div class="flex items-center gap-2.5">
-              <input
-                type="checkbox"
-                value="${addon.price}"
-                data-name="${addon.name}"
-                ${checkedAttr}
-                onchange="updateCommissionEstimate()"
-                class="form-addon-cb w-4 h-4 rounded accent-sunset cursor-pointer shrink-0"
-              />
+              <input type="checkbox" value="${addon.price}" data-name="${addon.name}" ${checkedAttr} onchange="updateCommissionEstimate()" class="form-addon-cb w-4 h-4 rounded accent-sunset cursor-pointer shrink-0" />
               <span class="text-xs text-white">${addon.name}</span>
             </div>
             <span class="text-xs font-bold text-sunset shrink-0">+NT$${addon.price}</span>
@@ -3845,7 +3198,6 @@
         const rawEndpoint = (SITE_CONFIG.integrations.discordRelayGasUrl || "").trim();
         if (!rawEndpoint) return false;
 
-        // 若貼入的是 Apps Script 程式庫網址（/macros/library/d/...），嘗試對應為可能的 Web App 端點
         const libraryMatch = rawEndpoint.match(/\/macros\/library\/d\/([^\/?#]+)/i);
         const targetEndpoint = libraryMatch
           ? `https://script.google.com/macros/s/${libraryMatch[1]}/exec`
@@ -3860,8 +3212,6 @@
           submittedAt: new Date().toISOString()
         });
 
-        // Google Apps Script Web App 接收 POST 時會重新導向（302）至 script.googleusercontent.com，
-        // 瀏覽器跨網域讀取重新導向回應常會觸發 CORS 限制，因此先嘗試正常 POST，若遇 CORS 則改以 no-cors 發送
         try {
           const response = await fetch(parsedUrl.toString(), {
             method: "POST",
@@ -3877,18 +3227,14 @@
                 if (parsedJson.ok === false || parsedJson.success === false) {
                   return false;
                 }
-              } catch (_) {
-                // 非 JSON 純文字回覆視為正常接收
-              }
+              } catch (_) {}
             }
             return true;
           }
           if (response.status >= 400) {
             return false;
           }
-        } catch (_) {
-          // 跨域重新導向限制時改以 no-cors 發送
-        }
+        } catch (_) {}
 
         await fetch(parsedUrl.toString(), {
           method: "POST",
