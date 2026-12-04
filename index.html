@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>胡志強的大球池｜commission｜</title>
+  <title>胡志強的大球池｜委託commission｜</title>
 
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -472,7 +472,8 @@
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
               <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">價目表</h1>
               <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
-                點擊任一委託項目可查看大圖成品展示、項目說明與專屬加購選項。
+                點擊任一委託項目可查看成品圖與委託說明。
+如果沒有在價目表上面的都可以私訊詢問之七，我們一起討論！
               </p>
             </div>
           </div>
@@ -562,8 +563,9 @@
           <div class="flex flex-col items-start lg:items-end">
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
               <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">委託須知</h1>
-              <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
-                委託前請詳細閱讀承接規範、流程、付款與授權說明，送出表單即視為同意。
+              <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1 whitespace-pre-line">
+                委託前請先詳讀全部規範，後還有任何問題再詢問之七！
+                特別注意：送出表單即視為同意。
               </p>
             </div>
           </div>
@@ -589,8 +591,9 @@
       <div class="glass-surface rounded-3xl p-4 sm:p-8 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 flex-1">
-            <p class="text-xs sm:text-sm text-white/80 order-2 sm:order-1">
-              委託排單、進度查詢，會盡量即時更新！
+            <p class="text-xs sm:text-sm text-white/80 order-2 sm:order-1 whitespace-pre-line">
+              委託排單、進度查詢。因為是手動更新，會比較慢
+我會盡量即時更新的！
             </p>
             <div class="text-left sm:text-right order-1 sm:order-2 shrink-0">
               <div class="flex flex-wrap items-center justify-start sm:justify-end gap-2.5">
@@ -1041,7 +1044,7 @@
         contacts: [
           { type: "link", label: "Twitter", icon: "fa-brands fa-x-twitter", url: "https://x.com/zichi_27" },
           { type: "link", label: "Twitch", icon: "fa-brands fa-twitch", url: "https://www.twitch.tv/zichi0227" },
-          { type: "link", label: "Discord", icon: "fa-brands fa-discord", url: "https://discord.gg/h4UjHzMjtS" },
+          { type: "link", label: "Discord", icon: "fa-brands fa-discord", url: "https://discord.gg/8G6rqNyCG6" },
           { type: "copy", label: "Email", copyValue: "zichi0279@gmail.com", copyName: "Email (zichi0279@gmail.com)", icon: "fa-regular fa-envelope" }
         ]
       },
@@ -1061,9 +1064,9 @@
           id: "gradient_qq",
           category: "chibi",
           name: "漸層QQ",
-          price: 1200,
+          price: 400,
           turnaround: "7 ~ 10 天",
-          description: "漸層光影 Q 版委託項目，呈現柔和色彩過渡與可愛神情。",
+          description: "此Q版頭身約2頭身，上色為基本漸層。\n背景默認黑白，會附去背檔一張",
           galleryImages: [
             { commissioner: "FB點圖：夜季", url: "https://i.imgur.com/63b4ook.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
             { commissioner: "FB點圖：Pika羅", url: "https://i.imgur.com/8UFb8t3.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
@@ -1071,16 +1074,19 @@
             { commissioner: "FB點圖：狗排", url: "https://i.imgur.com/HPi8ewg.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" }
           ],
           addons: [
-            { id: "gradient_qq_exp", name: "表情差分（單個）", price: 200 }
+            { id: "gradient_qq_add_person", name: "加一人", price: 200 },
+            { id: "gradient_qq_outfit", name: "設計服裝", price: 150 },
+            { id: "gradient_qq_exp", name: "表情差分（單個）", price: 150 },
+            { id: "gradient_qq_bg", name: "背景（依複雜度而定）", price: 300 }
           ]
         },
         {
           id: "nsfw_qq",
           category: "chibi",
           name: "瑟瑟QQ",
-          price: 1400,
+          price: 500,
           turnaround: "7 ~ 14 天",
-          description: "瑟瑟 Q 版委託項目（需符合成年規範，細節依設定評估）。",
+          description: "此Q版頭身約2頭身，上色為基本漸層。\n背景默認黑白，會附去背檔一張",
           galleryImages: [
             { commissioner: "模特：李哲凱x宇文哲楷", url: "https://i.imgur.com/WSQwRPC.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
             { commissioner: "FB點圖：葉阿碳", url: "https://i.imgur.com/CO8pwOx.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
@@ -1088,7 +1094,10 @@
             { commissioner: "FB點圖：淑芬", url: "https://i.imgur.com/W6vJo6y.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" }
           ],
           addons: [
-            { id: "nsfw_qq_exp", name: "表情差分（單個）", price: 250 }
+            { id: "nsfw_qq_add_person", name: "加一人", price: 200 },
+            { id: "nsfw_qq_outfit", name: "設計服裝", price: 150 },
+            { id: "nsfw_qq_exp", name: "表情差分（單個）", price: 150 },
+            { id: "nsfw_qq_bg", name: "背景（依複雜度而定）", price: 300 }
           ]
         },
         {
@@ -1097,7 +1106,7 @@
           name: "【眨眨眼】Discord跳跳",
           price: 400,
           turnaround: "5 ~ 10 天",
-          description: "價格：動態 600 台幣，靜態 400 台幣。\n\n繪製畫布為2000×2000px，有微笑版本與臭臉版本。\n分成動態四件組與靜態四件組，靜態四件組可選擇睜眼或閉眼。\n不管選哪種你都會得到：微笑或臭臉、講話、閉嘴、耳聾，四張圖。\n\n耳聾的配件可以更改，如不需更改一律都是軟木塞。\n閉嘴的叉叉可選擇漸層色或是單色\n\n請注意此模板為坐姿所以會簡化服裝設定\n\n加購物件\n動態物件依複雜程度加價100至500不等\n靜態物件依複雜程度加價100至250不等",
+          description: "價格：動態 600 台幣，靜態 400 台幣。\n\n繪製畫布為2000×2000px，有微笑版本與臭臉版本。\n分成動態四件組與靜態四件組，靜態四件組可選擇睜眼或閉眼。\n不管選哪種你都會得到：微笑或臭臉、講話、閉嘴、耳聾，四張圖。\n動態四件組附有8張靜態圖。\n\n耳聾的配件可以更改，如不需更改一律都是軟木塞。\n閉嘴的叉叉可選擇漸層色或是單色\n\n請注意此模板為坐姿所以會簡化服裝設定\n\n加購物件\n動態物件依複雜程度加價100至500不等\n靜態物件依複雜程度加價100至250不等",
           galleryImages: [
             { commissioner: "模特：之七", url: "https://i.imgur.com/wJbQ8gc.jpg", gradient: "from-[#005CAF] via-[#66BAB7] to-[#FB9966]" },
             { commissioner: "模特：淑芬", url: "https://i.imgur.com/wtCYI1s.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
@@ -1129,74 +1138,76 @@
           ],
           addons: [
             { id: "discord_jump_upgrade_dyn", name: "升級動態四件組", price: 200 },
-            { id: "discord_jump_dyn_prop", name: "動態加購物件（100~500台幣）", price: 100 },
-            { id: "discord_jump_static_prop", name: "靜態加購物件（100~250台幣）", price: 100 }
+            { id: "discord_jump_dyn_prop", name: "加購動態物件（100~500台幣）", price: 100 },
+            { id: "discord_jump_static_prop", name: "加購靜態物件（100~250台幣）", price: 100 }
           ]
         },
         {
           id: "bust",
           category: "regular",
           name: "頭像",
-          price: 1200,
+          price: 800,
           turnaround: "7 ~ 10 天",
-          description: "正比頭像委託項目，著重臉部神情刻畫、眼神光影與角色氛圍呈現。",
+          description: "正比頭像範圍約頭頂到鎖骨處。\n畫布大小2000×2000px，背景默認為黑白。",
           galleryImages: [
-            { commissioner: "委託展示", url: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "模特：之七", url: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
-            { id: "bust_exp", name: "表情差分（單個）", price: 250 },
-            { id: "bust_hand", name: "增加單手入鏡動作", price: 300 }
+            { id: "bust_detail", name: "精細畫", price: 500 },
+            { id: "bust_hand", name: "手部入鏡", price: 300 },
+            { id: "bust_exp", name: "表情差分（單個）", price: 200 }
           ]
         },
         {
           id: "halfbody",
           category: "regular",
           name: "半身插圖",
-          price: 2000,
+          price: 1500,
           turnaround: "10 ~ 14 天",
-          description: "正比半身插圖委託項目（單人基礎價格），包含角色姿態、服裝剪裁與畫面光影氛圍。",
+          description: "半身範圍最大為頭頂到大腿上半部。\n背景默認為黑白。",
           galleryImages: [
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/IVK5iRm.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
             { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/6EGbnjr.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
             { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/Q2v9zmv.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" }
           ],
           addons: [
-            { id: "half_add_person", name: "加一人（同畫面增加一位角色）", price: 1800 },
-            { id: "half_exp", name: "表情差分（單個）", price: 300 },
-            { id: "half_pet", name: "小型吉祥物／寵物入鏡", price: 500 }
+            { id: "half_fine_detail", name: "精細畫", price: 1000 },
+            { id: "half_add_person", name: "加一人", price: 800 },
+            { id: "half_bg", name: "背景（依複雜度而定）", price: 800 }
           ]
         },
         {
           id: "full_illustration",
           category: "regular",
           name: "全身插圖",
-          price: 3500,
+          price: 2000,
           turnaround: "14 ~ 25 天",
-          description: "正比全身插圖委託項目（單人基礎價格），完整呈現角色全身構圖與環境氛圍。",
+          description: "全身插圖範圍為頭頂到腳掌（可能會切到小腿下半部）。\n背景默認為黑白。",
           galleryImages: [
             { commissioner: "個人作品 藍點滴汽球 (2026)", url: "https://i.imgur.com/J6zC15q.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
             { commissioner: "夢向雙人委託 (2022)", url: "https://i.imgur.com/dDFAvXR.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
             { commissioner: "原創個人委託 (2022)", url: "https://i.imgur.com/uxEulgM.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
-            { id: "full_illu_add_person", name: "加一人（同畫面增加一位角色）", price: 3000 },
-            { id: "full_illu_bg", name: "背景細節加購", price: 1200 },
-            { id: "full_illu_exp", name: "表情差分（單個）", price: 350 }
+            { id: "full_illu_detailed", name: "精細畫", price: 1000 },
+            { id: "full_illu_add_person", name: "加一人", price: 1000 },
+            { id: "full_illu_bg", name: "背景（依複雜度而定）", price: 800 }
           ]
         },
         {
           id: "fullbody",
           category: "regular",
           name: "全身立繪",
-          price: 4000,
+          price: 1800,
           turnaround: "14 ~ 21 天",
-          description: "完整呈現角色從頭飾到鞋履的全身服裝設計與設定，附去背圖檔。",
+          description: "全身立繪背景默認為黑白。",
           galleryImages: [
-            { commissioner: "委託人：星野朔夜 (@sakuya_hoshino)", url: "", gradient: "from-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "模特：之七", url: "", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
-            { id: "full_weapon", name: "大型武器／繁複隨身道具", price: 800 },
-            { id: "full_exp", name: "表情差分組（3 種表情）", price: 750 }
+            { id: "full_three_view", name: "三視圖（含三組表情）", price: 1000 },
+            { id: "full_chibi_standee", name: "Q版立繪", price: 800 },
+            { id: "full_layout_bg", name: "排版背景", price: 500 }
           ]
         },
         {
@@ -1207,19 +1218,21 @@
           turnaround: "5 ~ 10 天",
           description: "點心時間驚喜包委託項目，依角色設定繪製輕鬆可愛的點心主題畫面。",
           galleryImages: [
-            { commissioner: "委託人：@pool_bubble_99", url: "", gradient: "from-[#66BAB7] to-[#FB9966]" }
+            { commissioner: "委託人：", url: "", gradient: "from-[#66BAB7] to-[#FB9966]" }
           ],
           addons: [
-            { id: "snack_extra", name: "追加小點心／飲品物件", price: 150 }
+            { id: "snack_extra", name: "追加小點心／飲品物件", price: 150 },
+            { id: "snack_savory", name: "甜鹹時間（多一鹹食）", price: 350 },
+            { id: "snack_drink", name: "飲品", price: 200 }
           ]
         },
         {
           id: "emote_pack",
           category: "surprise",
           name: "表符驚喜包",
-          price: 1200,
+          price: 800,
           turnaround: "7 ~ 14 天",
-          description: "表符驚喜包委託項目，適合聊天室與社群互動使用的表情表符組合。",
+          description: "含1人物、背景、小物件\n表符驚喜包需要以下資料：\n1.人物設定\n2.三個表情符號\n3.可以許願姿勢、場景、服裝...等等\nꕤ 驚喜包沒有確認過程，匯款後開始動工。",
           galleryImages: [
             { commissioner: "夢向個人贈圖 (2024)", url: "https://i.imgur.com/TJYmZh6.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/Y0gHXyy.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
@@ -1229,7 +1242,7 @@
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/XEYPHoi.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" }
           ],
           addons: [
-            { id: "emote_pack_extra", name: "追加表符數量", price: 300 }
+            { id: "emote_pack_add_person", name: "加一人", price: 400 }
           ]
         },
         {
