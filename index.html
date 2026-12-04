@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>之七 | 個人委託與作品集</title>
+  <title>胡志強的大球池｜commission｜</title>
 
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -440,7 +440,7 @@
             <div class="flex flex-col lg:flex-row items-start gap-2 sm:gap-3 w-full lg:w-auto">
               <h1 class="vertical-title-group font-serif text-2xl sm:text-4xl font-bold text-white tracking-widest leading-tight lg:mt-4 order-1 lg:order-2">作品展示</h1>
               <p class="vertical-caption text-xs sm:text-sm text-white/85 leading-relaxed tracking-wider lg:max-h-[240px] lg:mt-10 order-2 lg:order-1">
-                精選委託成品與個人創作，點擊任一作品可放大檢視細節與委託規格。
+                委託成品與個人作品，點擊任一作品可放大檢視細節。
               </p>
             </div>
           </div>
@@ -590,7 +590,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 flex-1">
             <p class="text-xs sm:text-sm text-white/80 order-2 sm:order-1">
-              委託排單、進度查詢，會盡量即時更新！
+              委託排單、進度查詢。都是手動更新，盡量即時更新！
             </p>
             <div class="text-left sm:text-right order-1 sm:order-2 shrink-0">
               <div class="flex flex-wrap items-center justify-start sm:justify-end gap-2.5">
@@ -1139,64 +1139,65 @@
           name: "頭像",
           price: 1200,
           turnaround: "7 ~ 10 天",
-          description: "正比頭像委託項目，著重臉部神情刻畫、眼神光影與角色氛圍呈現。",
+          description: "正比頭像委託項目，範圍大概是頭頂到胸上",
           galleryImages: [
-            { commissioner: "委託展示", url: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "模特：之七", url: "https://i.imgur.com/K6FBrpe.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
             { id: "bust_exp", name: "表情差分（單個）", price: 250 },
-            { id: "bust_hand", name: "增加單手入鏡動作", price: 300 }
+            { id: "bust_hand", name: "增加手部物件", price: 300 }
           ]
         },
         {
           id: "halfbody",
           category: "regular",
           name: "半身插圖",
-          price: 2000,
+          price: 1400,
           turnaround: "10 ~ 14 天",
-          description: "正比半身插圖委託項目（單人基礎價格），包含角色姿態、服裝剪裁與畫面光影氛圍。",
+          description: "正比半身插圖委託項目（單人基礎價格）最大範圍是頭頂到大腿上半部區域，背景預設為黑白底",
           galleryImages: [
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/IVK5iRm.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
             { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/6EGbnjr.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" },
             { commissioner: "夢向雙人委託 (2025)", url: "https://i.imgur.com/Q2v9zmv.jpg", gradient: "from-[#FB9966] to-[#66BAB7]" }
           ],
           addons: [
-            { id: "half_add_person", name: "加一人（同畫面增加一位角色）", price: 1800 },
-            { id: "half_exp", name: "表情差分（單個）", price: 300 },
-            { id: "half_pet", name: "小型吉祥物／寵物入鏡", price: 500 }
+            { id: "half_add_person", name: "加一人（同畫面增加一位角色）", price: 800 },
+            { id: "half_exp", name: "表情差分（單個）", price: 250 },
+            { id: "half_pet", name: "背景為複雜度而定", price: 300 }
           ]
         },
         {
           id: "full_illustration",
           category: "regular",
           name: "全身插圖",
-          price: 3500,
+          price: 2300,
           turnaround: "14 ~ 25 天",
-          description: "正比全身插圖委託項目（單人基礎價格），完整呈現角色全身構圖與環境氛圍。",
+          description: "正比全身插圖委託項目（單人基礎價格）背景預設為黑白底。",
           galleryImages: [
             { commissioner: "個人作品 藍點滴汽球 (2026)", url: "https://i.imgur.com/J6zC15q.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
             { commissioner: "夢向雙人委託 (2022)", url: "https://i.imgur.com/dDFAvXR.jpg", gradient: "from-[#FB9966] via-[#005CAF] to-[#66BAB7]" },
             { commissioner: "原創個人委託 (2022)", url: "https://i.imgur.com/uxEulgM.jpg", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
-            { id: "full_illu_add_person", name: "加一人（同畫面增加一位角色）", price: 3000 },
-            { id: "full_illu_bg", name: "背景細節加購", price: 1200 },
-            { id: "full_illu_exp", name: "表情差分（單個）", price: 350 }
+            { id: "full_illu_add_person", name: "加一人（同畫面增加一位角色）", price: 1000 },
+            { id: "full_illu_bg", name: "背景為複雜度而定", price: 800 },
+            { id: "full_illu_exp", name: "表情差分（單個）", price: 250 }
           ]
         },
         {
           id: "fullbody",
           category: "regular",
           name: "全身立繪",
-          price: 4000,
+          price: 1800,
           turnaround: "14 ~ 21 天",
-          description: "完整呈現角色從頭飾到鞋履的全身服裝設計與設定，附去背圖檔。",
+          description: "基本角色立繪，附去背圖檔。",
           galleryImages: [
-            { commissioner: "委託人：星野朔夜 (@sakuya_hoshino)", url: "", gradient: "from-[#66BAB7] to-[#005CAF]" }
+            { commissioner: "模特：之七", url: "", gradient: "from-[#66BAB7] to-[#005CAF]" }
           ],
           addons: [
             { id: "full_weapon", name: "大型武器／繁複隨身道具", price: 800 },
             { id: "full_exp", name: "表情差分組（3 種表情）", price: 750 }
+            { id: "full_exp", name: "三視圖加購", price: 800 }
           ]
         },
         {
@@ -1205,21 +1206,22 @@
           name: "點心時間",
           price: 850,
           turnaround: "5 ~ 10 天",
-          description: "點心時間驚喜包委託項目，依角色設定繪製輕鬆可愛的點心主題畫面。",
+          description: "點心時間驚喜包委託項目，一個Q版+一個主甜點。所需資料為：人物設定、甜點品項（可隨機）",
           galleryImages: [
             { commissioner: "委託人：@pool_bubble_99", url: "", gradient: "from-[#66BAB7] to-[#FB9966]" }
           ],
           addons: [
-            { id: "snack_extra", name: "追加小點心／飲品物件", price: 150 }
+            { id: "snack_extra", name: "加一人（同畫面增加一位角色）", price: 400 }
+             { id: "snack_extra", name: "追加小點心／飲品物件", price: 150 }
           ]
         },
         {
           id: "emote_pack",
           category: "surprise",
           name: "表符驚喜包",
-          price: 1200,
+          price: 800,
           turnaround: "7 ~ 14 天",
-          description: "表符驚喜包委託項目，適合聊天室與社群互動使用的表情表符組合。",
+          description: "表符驚喜包委託項目。含：一個人物、背景、小物件表符驚喜包需要以下資料：\n・人物設定 \n・三個表情符號 \n・可以許願姿勢、場景、服裝...等等",
           galleryImages: [
             { commissioner: "夢向個人贈圖 (2024)", url: "https://i.imgur.com/TJYmZh6.jpg", gradient: "from-[#FB9966] via-[#66BAB7] to-[#005CAF]" },
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/Y0gHXyy.jpg", gradient: "from-[#66BAB7] via-[#005CAF] to-[#FB9966]" },
@@ -1229,7 +1231,7 @@
             { commissioner: "夢向雙人委託 (2024)", url: "https://i.imgur.com/XEYPHoi.jpg", gradient: "from-[#005CAF] to-[#66BAB7]" }
           ],
           addons: [
-            { id: "emote_pack_extra", name: "追加表符數量", price: 300 }
+            { id: "emote_pack_extra", name: "加一人（同畫面增加一位角色）", price: 400 }
           ]
         },
         {
